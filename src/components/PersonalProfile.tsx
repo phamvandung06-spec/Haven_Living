@@ -17,7 +17,7 @@ interface PersonalProfileProps {
   onOpenConsultModal: () => void;
 }
 
-export const PersonalProfile: React.FC<PersonalProfileProps> = ({ onOpenConsultModal }) => {
+export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
   return (
     <section id="chuyen-gia" className="text-[#F4ECDD] relative overflow-hidden">
       {/* ========================================================
@@ -126,14 +126,15 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = ({ onOpenConsultM
                   <span>Chat Zalo</span>
                 </a>
 
-                <button
-                  type="button"
-                  onClick={onOpenConsultModal}
+                <a
+                  href={PROJECT_DETAILS.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs uppercase tracking-wider bg-[#F4ECDD]/10 hover:bg-[#F4ECDD]/20 text-[#F4ECDD] border border-[#F4ECDD]/30 transition-colors cursor-pointer"
                 >
                   <span>Nhận Tư Vấn Trực Tiếp</span>
                   <ArrowRight className="w-4 h-4 text-[#D6B56A]" />
-                </button>
+                </a>
               </div>
             </div>
           </div>

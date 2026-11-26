@@ -1,6 +1,6 @@
 import React from 'react';
 import { Maximize2 } from 'lucide-react';
-import { MAP_IMAGES } from '../data/projectData';
+import { MAP_IMAGES, PROJECT_DETAILS } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 
 interface MasterPlanProps {
@@ -8,7 +8,7 @@ interface MasterPlanProps {
   onOpenImageModal: (url: string, title: string, caption?: string) => void;
 }
 
-export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenConsultModal, onOpenImageModal }) => {
+export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenImageModal }) => {
   return (
     <section id="mat-bang" className="py-20 bg-gradient-to-b from-[#2C1F14] via-[#3F2E1F] to-[#2C1F14] text-[#F4ECDD] relative overflow-hidden">
       <div className="absolute inset-0 ara-lattice-dark opacity-60 pointer-events-none"></div>
@@ -33,14 +33,14 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenConsultModal, onOp
           <div className="relative">
             <SafeImage
               src={MAP_IMAGES.masterPlan}
-              alt="Mặt bằng phân lô quy hoạch Khu Đô Thị ARA"
-              fallbackTitle="Sơ đồ mặt bằng Khu Đô Thị ARA"
+              alt="Mặt bằng tổng thể quy hoạch Khu Đô Thị ARA"
+              fallbackTitle="Mặt bằng tổng thể Khu Đô Thị ARA"
               aspectRatioClass="aspect-16/10"
               allowZoom={true}
               onZoom={() =>
                 onOpenImageModal(
                   MAP_IMAGES.masterPlan,
-                  'Sơ đồ phân lô Khu Đô Thị ARA (19,3 ha)',
+                  'Mặt Bằng Tổng Thể Khu Đô Thị ARA (19,3 ha)',
                   'Chi tiết phân khu nhà phố liền kề, shophouse thương mại và tiện ích công viên'
                 )
               }
@@ -53,7 +53,7 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenConsultModal, onOp
                 onClick={() =>
                   onOpenImageModal(
                     MAP_IMAGES.masterPlan,
-                    'Sơ đồ phân lô Khu Đô Thị ARA (19,3 ha)',
+                    'Mặt Bằng Tổng Thể Khu Đô Thị ARA (19,3 ha)',
                     'Chi tiết phân khu nhà phố liền kề, shophouse thương mại và tiện ích công viên'
                   )
                 }
@@ -66,20 +66,18 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenConsultModal, onOp
           </div>
 
           <div className="p-5 sm:p-6 bg-[#3F2E1F] border-t border-[#CDB083]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h4 className="text-lg font-serif font-semibold text-[#F4ECDD]">Sơ Đồ Phân Lô Khu Đô Thị ARA</h4>
-              <p className="text-xs text-[#E6D5B8] mt-0.5">
-                Quy mô 19,3 ha · 1.305 sản phẩm · Trục đường nội bộ 12m – 22m trải nhựa hoàn thiện điện âm
-              </p>
-            </div>
+            <p className="text-xs sm:text-sm text-[#E6D5B8]">
+              Quy mô 19,3 ha · 1.305 sản phẩm · Trục đường nội bộ 12m – 22m trải nhựa hoàn thiện điện âm
+            </p>
 
-            <button
-              type="button"
-              onClick={onOpenConsultModal}
+            <a
+              href={PROJECT_DETAILS.zaloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] hover:brightness-110 text-[#FAF6EE] font-semibold text-xs rounded-full shadow-lg transition-all shrink-0 cursor-pointer border border-[#D6B56A]/35"
             >
               <span>Liên Hệ Chọn Vị Trí Đẹp Nhất</span>
-            </button>
+            </a>
           </div>
         </div>
       </div>

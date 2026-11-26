@@ -117,8 +117,9 @@ export const Footer: React.FC<FooterProps> = ({ isArticlePage = false, onNavigat
 
             <div className="pt-3">
               <a
-                href={isArticlePage ? '/#dang-ky' : '#dang-ky'}
-                onClick={(e) => handleAnchorClick(e, '#dang-ky')}
+                href={PROJECT_DETAILS.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block py-3 px-6 bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] hover:brightness-110 text-[#FAF6EE] rounded-full text-xs font-semibold transition-all text-center shadow-lg border border-[#D6B56A]/35"
               >
                 Đăng Ký Nhận Bảng Giá Chính Thức

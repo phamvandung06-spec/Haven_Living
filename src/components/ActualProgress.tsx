@@ -1,6 +1,6 @@
 import React from 'react';
 import { Maximize2, Car } from 'lucide-react';
-import { ACTUAL_PROGRESS_PHOTOS } from '../data/projectData';
+import { ACTUAL_PROGRESS_PHOTOS, PROJECT_DETAILS } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 
 interface ActualProgressProps {
@@ -9,7 +9,6 @@ interface ActualProgressProps {
 }
 
 export const ActualProgress: React.FC<ActualProgressProps> = ({
-  onOpenConsultModal,
   onOpenImageModal,
 }) => {
   return (
@@ -59,14 +58,15 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
 
         {/* Free Tour CTA */}
         <div className="text-center pt-2">
-          <button
-            type="button"
-            onClick={onOpenConsultModal}
+          <a
+            href={PROJECT_DETAILS.zaloUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#3F2E1F] hover:bg-[#9A7340] text-[#F4ECDD] rounded-full text-xs sm:text-sm font-semibold transition-colors shadow-md cursor-pointer"
           >
             <Car className="w-4 h-4 text-[#D6B56A]" />
             <span>Đăng Ký Xe Đưa Đón Tham Quan Thực Tế Miễn Phí</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

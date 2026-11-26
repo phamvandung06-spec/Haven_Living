@@ -1,3 +1,4 @@
+import article1Img from '../assets/images/assets/aistudio/2A2_6dabf726.png';
 import parkImg from '../assets/images/regenerated_image_1794292413388.jpg';
 import townhouseImg from '../assets/images/regenerated_image_1793264401316.jpg';
 import constructionImg from '../assets/images/regenerated_image_1793264414471.jpg';
@@ -44,7 +45,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     title: 'Khu Đô Thị ARA 19,3ha: Dấu Ấn Quy Hoạch Xanh & 1.305 Sản Phẩm Đẳng Cấp',
     excerpt:
       'Khám phá quy hoạch bài bản 19,3ha với 1.305 căn nhà phố, shophouse hoàn thiện cùng hệ sinh thái tiện ích hiện đại tại Khu đô thị ARA.',
-    image: '/assets/aistudio/2A2_6dabf726.png',
+    image: article1Img,
     imageAlt: 'Phối cảnh đại lộ thương mại và dãy nhà phố 1 trệt 2 lầu tại Khu đô thị ARA',
     imageCaption: 'Đại lộ thương mại sầm uất với dãy nhà phố 1 trệt 2 lầu thiết kế hiện đại tại Khu đô thị ARA.',
     seoTitle: 'Khu Đô Thị ARA 19,3ha – Tổng Quan Quy Hoạch 1.305 Sản Phẩm Cao Cấp',
@@ -90,7 +91,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
       {
         heading: '3. Giá trị kép: Vừa an cư bền vững, vừa khai thác thương mại sinh lời',
         paragraphs: [
-          'Với mức giá chỉ từ 2,3 – 2,5 tỷ đồng cho một căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện, Khu đô thị ARA mở ra cơ hội hiếm có để các gia đình trẻ sở hữu bất động sản liền thổ có sổ hồng lâu dài trong một khu đô thị văn minh, an ninh.',
+          'Với mức giá chỉ từ 2,5 tỷ đồng cho một căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện, Khu đô thị ARA mở ra cơ hội hiếm có để các gia đình trẻ sở hữu bất động sản liền thổ có sổ hồng lâu dài trong một khu đô thị văn minh, an ninh.',
           'Đối với nhà đầu tư trung và dài hạn, sự hoàn thiện đồng bộ của tuyến Vành Đai 4 cùng tốc độ đô thị hóa mạnh mẽ quanh các khu công nghiệp lớn chính là bệ phóng gia tăng giá trị tài sản bền vững theo thời gian.',
         ],
       },
@@ -176,7 +177,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
       'Phân tích đòn bẩy tài chính 70%, cố định lãi suất 7,2%/năm trong 2 năm cùng chính sách cam kết thuê lại 10–15 triệu/tháng cho nhà đầu tư.',
     image: townhouseImg,
     imageAlt: 'Nhà phố 1 trệt 2 lầu hoàn thiện thực tế tại Khu đô thị ARA giá 2,5 tỷ đồng',
-    imageCaption: 'Mẫu nhà phố 1 trệt 2 lầu bàn giao hoàn thiện tại Khu đô thị ARA với mức giá chỉ từ 2,3 – 2,5 tỷ đồng.',
+    imageCaption: 'Mẫu nhà phố 1 trệt 2 lầu bàn giao hoàn thiện tại Khu đô thị ARA với mức giá chỉ từ 2,5 tỷ đồng.',
     seoTitle: 'Chính Sách Bán Hàng & Bài Toán Dòng Tiền Nhà Phố Khu Đô Thị ARA 2,5 Tỷ',
     seoDescription:
       'Phân tích chi tiết phương án vay 70%, lãi suất cố định 7,2%/năm trong 2 năm, chiết khấu 5–10% và cam kết thuê lại khi mua nhà phố Khu đô thị ARA.',
@@ -279,7 +280,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         heading: '3. Pháp lý chuẩn chỉnh – Sổ hồng riêng sở hữu lâu dài',
         paragraphs: [
           'Trong giai đoạn thị trường đề cao yếu tố an toàn, pháp lý minh bạch chính là "tấm khiên" vững chắc nhất bảo vệ tài sản của khách hàng. Khu đô thị ARA đã hoàn thiện đầy đủ hồ sơ pháp lý theo quy định của cơ quan nhà nước có thẩm quyền, đảm bảo đủ điều kiện giao dịch và cấp sổ hồng riêng sở hữu lâu dài.',
-          'Để trực tiếp kiểm chứng hạ tầng thực tế và xem bộ hồ sơ pháp lý gốc, quý khách có thể đăng ký xe đưa đón tham quan dự án miễn phí mỗi ngày qua Hotline 0972.114.877 hoặc điền thông tin tại biểu mẫu ngay bên dưới.',
+          'Để trực tiếp kiểm chứng hạ tầng thực tế và xem bộ hồ sơ pháp lý gốc, quý khách có thể đăng ký xe đưa đón tham quan dự án miễn phí mỗi ngày qua Hotline hoặc Zalo 0972.114.877.',
         ],
         highlightBox: {
           title: 'Tham quan thực tế miễn phí mỗi ngày',

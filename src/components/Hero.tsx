@@ -73,7 +73,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
             <p className="text-base sm:text-lg text-[#F4ECDD]/90 max-w-2xl leading-relaxed text-balance">
               Kiến tạo chuẩn sống xanh bền vững giữa trung tâm kết nối giao thương sầm uất.
               Quy hoạch đồng bộ <strong className="text-[#D6B56A]">19,3 ha</strong> với <strong className="text-[#D6B56A]">1.305 sản phẩm</strong> nhà phố hoàn thiện
-              1 trệt 2 lầu, hạ tầng điện âm hiện đại với mức giá chỉ từ <strong className="text-[#D6B56A]">2,3 Tỷ đồng</strong>.
+              1 trệt 2 lầu, hạ tầng điện âm hiện đại với mức giá chỉ từ <strong className="text-[#D6B56A]">2,5 Tỷ đồng</strong>.
             </p>
 
             {/* Location highlight */}
@@ -198,10 +198,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
             <span className="text-xs text-[#66513D] mt-1">Nhà phố & Shophouse thương mại</span>
           </div>
 
-          {/* Column 3: Chỉ 2,3 Tỷ */}
+          {/* Column 3: Chỉ 2,5 Tỷ */}
           <div className="flex flex-col lg:border-r border-[#CDB083]/70 lg:px-8 hover:-translate-y-0.5 transition-transform duration-300">
             <span className="text-3xl sm:text-4xl font-semibold text-[#9A7340] font-serif tracking-tight tabular-nums">
-              Chỉ 2,3 Tỷ
+              Chỉ 2,5 Tỷ
             </span>
             <span className="text-xs font-semibold text-[#3F2E1F] mt-2 uppercase tracking-[0.1em]">
               GIÁ BÁN DỰ KIẾN

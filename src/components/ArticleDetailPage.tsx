@@ -45,7 +45,6 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
   article,
   onNavigateHome,
   onSelectArticle,
-  onOpenConsultModal,
 }) => {
   const [copied, setCopied] = useState(false);
 
@@ -338,14 +337,15 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
               </p>
             </div>
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0 w-full md:w-auto">
-              <button
-                type="button"
-                onClick={onOpenConsultModal}
+              <a
+                href={PROJECT_DETAILS.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#D6B56A] hover:bg-[#CDB083] text-[#2C1F14] text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <FileText className="w-4 h-4" />
                 <span>Nhận Bảng Giá</span>
-              </button>
+              </a>
               <a
                 href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
                 className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#D6B56A]/60 hover:bg-[#3F2E1F] text-[#FAF6EE] text-xs font-semibold tracking-wider transition-colors whitespace-nowrap"

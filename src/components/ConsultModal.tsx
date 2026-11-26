@@ -159,7 +159,7 @@ export const ConsultModal: React.FC<ConsultModalProps> = ({ isOpen, onClose }) =
                   onChange={(e) => setInterest(e.target.value)}
                   className="w-full bg-[#FAF6EE] border border-[#CDB083] rounded-lg px-4 py-3 text-sm text-[#3F2E1F] focus:outline-none focus:ring-2 focus:ring-[#9A7340] focus:border-transparent transition-all"
                 >
-                  <option value="Nhà phố hoàn thiện 1 trệt 2 lầu">Nhà phố hoàn thiện (Từ 2,3 - 2,5 tỷ)</option>
+                  <option value="Nhà phố hoàn thiện 1 trệt 2 lầu">Nhà phố hoàn thiện (Từ 2,5 tỷ)</option>
                   <option value="Shophouse kinh doanh">Shophouse thương mại</option>
                   <option value="Đất nền phân lô">Đất nền phân lô</option>
                   <option value="Đăng ký đi xem thực tế">Đón xe tham quan thực tế dự án</option>

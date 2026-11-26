@@ -8,17 +8,17 @@ import {
   Calculator,
   ArrowRight,
   CheckCircle2,
+  Gift,
 } from 'lucide-react';
-import { SALES_POLICIES, MAP_IMAGES } from '../data/projectData';
-import { SafeImage } from './SafeImage';
+import { SALES_POLICIES, PROJECT_DETAILS } from '../data/projectData';
 import { GeometricPatternOverlay } from './ArchitecturalPatterns';
 
 interface PoliciesProps {
   onOpenConsultModal: () => void;
-  onOpenImageModal: (url: string, title: string, caption?: string) => void;
+  onOpenImageModal?: (url: string, title: string, caption?: string) => void;
 }
 
-export const Policies: React.FC<PoliciesProps> = ({ onOpenConsultModal, onOpenImageModal }) => {
+export const Policies: React.FC<PoliciesProps> = () => {
   // Calculator state: Giá nhà phố 1 trệt 2 lầu hoàn thiện 2,5 Tỷ đồng & lãi suất hỗ trợ 7,2%/năm cố định 2 năm
   const housePrice = 2500000000; // 2.5 tỷ VND
   const [downPaymentPercent, setDownPaymentPercent] = useState<number>(30); // 30%
@@ -122,34 +122,30 @@ export const Policies: React.FC<PoliciesProps> = ({ onOpenConsultModal, onOpenIm
             );
           })}
 
-          {/* Policy Banner Visual */}
-          <div className="rounded-xl overflow-hidden shadow-md border border-[#CDB083] bg-[#3F2E1F] flex flex-col justify-between">
-            <SafeImage
-              src={MAP_IMAGES.policyBanner}
-              alt="Chính sách ưu đãi Khu Đô Thị ARA"
-              fallbackTitle="Chính Sách Ưu Đãi Khu Đô Thị ARA"
-              aspectRatioClass="aspect-video"
-              allowZoom={true}
-              onZoom={() =>
-                onOpenImageModal(
-                  MAP_IMAGES.policyBanner,
-                  'Chính Sách Ưu Đãi Khu Đô Thị ARA',
-                  'Chiết khấu 5-10%, cam kết thuê lại 2 năm, hỗ trợ lãi suất 7,2%/năm cố định 2 năm'
-                )
-              }
-              className="w-full h-full object-cover"
-            />
-            <div className="p-4 bg-[#3F2E1F] text-[#F4ECDD] flex items-center justify-between border-t border-[#CDB083]/30">
-              <span className="text-xs font-medium text-[#E6D5B8]">
-                Cam kết hỗ trợ tài chính tốt nhất khu vực
-              </span>
-              <button
-                type="button"
-                onClick={onOpenConsultModal}
-                className="text-xs font-semibold text-[#D6B56A] hover:text-[#F4ECDD] underline underline-offset-4 cursor-pointer"
-              >
-                Nhận tư vấn
-              </button>
+          {/* 6th Card: Lucky Draw Promotion for First 200 Units (matching policy card style) */}
+          <div className="bg-[#FAF6EE] rounded-xl p-6 border border-[#CDB083]/80 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#9A7340] transition-all duration-300 flex flex-col justify-between group">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-12 h-12 rounded-lg bg-[#F4ECDD] border border-[#CDB083]/70 text-[#9A7340] flex items-center justify-center group-hover:bg-[#3F2E1F] group-hover:text-[#D6B56A] transition-colors">
+                  <Gift className="w-5 h-5" />
+                </div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9A7340]">
+                  200 Căn Đầu
+                </span>
+              </div>
+
+              <h4 className="text-xl font-serif font-semibold text-[#3F2E1F] group-hover:text-[#78572F] transition-colors mb-2">
+                Bốc Thăm Trúng Thưởng – Tổng Giải Lên Đến 2,4 Tỷ Đồng
+              </h4>
+
+              <p className="text-xs sm:text-sm text-[#66513D] leading-relaxed">
+                Chương trình bốc thăm trúng thưởng đặc biệt với tổng giá trị giải thưởng lên đến 2,4 tỷ đồng, áp dụng dành riêng cho 200 căn đầu tiên tại Khu Đô Thị ARA.
+              </p>
+            </div>
+
+            <div className="pt-4 mt-4 border-t border-[#CDB083]/50 flex items-center text-xs text-[#705B45]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#9A7340] mr-1.5" />
+              <span>Dành cho 200 căn đầu tiên</span>
             </div>
           </div>
         </div>
@@ -288,14 +284,15 @@ export const Policies: React.FC<PoliciesProps> = ({ onOpenConsultModal, onOpenIm
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={onOpenConsultModal}
+              <a
+                href={PROJECT_DETAILS.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full py-3.5 bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] hover:brightness-110 text-[#FAF6EE] font-semibold text-xs rounded-full shadow-lg transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer border border-[#D6B56A]/35"
               >
                 <span>Nhận Bảng Lập Lịch Trả Nợ Chi Tiết</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </a>
               </div>
             </div>
           </div>

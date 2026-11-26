@@ -2,9 +2,10 @@
  * Dữ liệu chính thức Khu Đô Thị ARA
  */
 import heroSlide1 from '../assets/images/regenerated_image_1793264382476.jpg';
-import heroSlide3 from '../assets/images/regenerated_image_1793264377625.jpg';
+import heroSlide2 from '../assets/images/regenerated_image_1795667592701.jpg';
+import heroSlide3 from '../assets/images/regenerated_image_1795667602647.png';
 import heroSlide4 from '../assets/images/regenerated_image_1793264417080.jpg';
-import heroSlide5 from '../assets/images/regenerated_image_1793264418940.jpg';
+import heroSlide5 from '../assets/images/regenerated_image_1795667597609.png';
 import overviewBannerImg from '../assets/images/regenerated_image_1793264387101.png';
 import locationMapImg from '../assets/images/regenerated_image_1793264392013.png';
 import amenitiesMapImg from '../assets/images/regenerated_image_1793264397652.png';
@@ -14,6 +15,7 @@ import progress3Img from '../assets/images/regenerated_image_1794292410330.jpg';
 import progress4Img from '../assets/images/regenerated_image_1793264411827.jpg';
 import progress5Img from '../assets/images/regenerated_image_1794292413388.jpg';
 import progress6Img from '../assets/images/regenerated_image_1793264414471.jpg';
+import masterPlanImg from '../assets/images/regenerated_image_1795668469581.jpg';
 
 export interface GalleryItem {
   id: string;
@@ -43,7 +45,7 @@ export const PROJECT_DETAILS = {
   productTypes: 'Nhà phố hoàn thiện (1 trệt 2 lầu), Shophouse thương mại, Nhà ở xã hội',
   landArea: 'Đa dạng từ 60m² – 100m² (linh hoạt tới 120m²)',
   houseSpec: 'Nhà 1 trệt 2 lầu bàn giao hoàn thiện',
-  expectedPrice: 'Chỉ từ 2,3 Tỷ đồng / căn nhà phố 1 trệt 2 lầu hoàn thiện',
+  expectedPrice: 'Chỉ từ 2,5 Tỷ đồng / căn nhà phố 1 trệt 2 lầu hoàn thiện',
   constructionDensity: '48% – 59,5% (dành tối đa diện tích cho cảnh quan cây xanh và tiện ích sinh thái)',
   legalStatus: 'Hoàn thiện minh bạch, sổ hồng sở hữu lâu dài',
   infrastructure: 'Điện âm 100%, nước máy tiêu chuẩn đô thị, đường trải nhựa 12m – 22m, vỉa hè rộng rợp bóng cây xanh',
@@ -74,8 +76,8 @@ export const CORE_PILLARS = [
   {
     index: '04',
     title: 'Sản Phẩm Hoàn Thiện – Giá Hợp Lý',
-    desc: 'Nhà phố 1 trệt 2 lầu bàn giao hoàn thiện với mức giá chỉ từ 2,3 tỷ đồng. Cơ hội sở hữu nhà liền thổ khang trang vừa an cư vừa khai thác kinh doanh cho thuê.',
-    highlight: 'Bàn giao hoàn thiện chỉ từ 2,3 tỷ',
+    desc: 'Nhà phố 1 trệt 2 lầu bàn giao hoàn thiện với mức giá chỉ từ 2,5 tỷ đồng. Cơ hội sở hữu nhà liền thổ khang trang vừa an cư vừa khai thác kinh doanh cho thuê.',
+    highlight: 'Bàn giao hoàn thiện chỉ từ 2,5 tỷ',
   },
 ];
 
@@ -160,7 +162,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'hero-2',
-    url: 'https://diaocachau.com.vn/media/photo/o42-524292.jpg',
+    url: heroSlide2,
     title: 'Dãy nhà phố thương mại hiện đại',
     category: 'render',
     caption: 'Kiến trúc nhà phố 1 trệt 2 lầu tinh tế, mặt tiền rộng thoáng, tối ưu kinh doanh và an cư.',
@@ -266,7 +268,7 @@ export const MAP_IMAGES = {
   overviewBanner: overviewBannerImg,
   locationMap: locationMapImg,
   amenitiesMap: amenitiesMapImg,
-  masterPlan: 'https://diaocachau.com.vn/media/uploads/uploads/s%C6%A1%20%C4%91%E1%BB%93%20haven%20living.jpg',
+  masterPlan: masterPlanImg,
   policyBanner: 'https://diaocachau.com.vn/media/uploads/uploads/chatgpt%20image%2010_20_04%2011%20thg%207,%202026.png',
 };
 
@@ -276,8 +278,8 @@ export const FAQ_LIST = [
     a: 'Dự án đã hoàn thiện pháp lý minh bạch, được cơ quan nhà nước có thẩm quyền phê duyệt chính thức. Toàn bộ hạ tầng điện âm, nước máy, đường giao thông đã hoàn thiện và đủ điều kiện pháp lý chuyển nhượng với sổ hồng riêng sở hữu lâu dài.',
   },
   {
-    q: 'Mức giá 2,3 tỷ đồng đã bao gồm nhà xây dựng hoàn thiện chưa?',
-    a: 'Đúng vậy. Mức giá chỉ từ 2,3 tỷ đồng là mức giá trọn gói cho căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện cơ bản từ ngoài vào trong, vật liệu xây dựng cao cấp, sẵn sàng dọn vào ở hoặc cho thuê sinh lời ngay.',
+    q: 'Mức giá 2,5 tỷ đồng đã bao gồm nhà xây dựng hoàn thiện chưa?',
+    a: 'Đúng vậy. Mức giá chỉ từ 2,5 tỷ đồng là mức giá trọn gói cho căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện cơ bản từ ngoài vào trong, vật liệu xây dựng cao cấp, sẵn sàng dọn vào ở hoặc cho thuê sinh lời ngay.',
   },
   {
     q: 'Chính sách cam kết thuê lại 2 năm được thực hiện như thế nào?',

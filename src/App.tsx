@@ -16,7 +16,6 @@ import { ActualProgress } from './components/ActualProgress';
 import { FAQSection } from './components/FAQSection';
 import { ArticlesSection } from './components/ArticlesSection';
 import { ArticleDetailPage } from './components/ArticleDetailPage';
-import { LeadForm } from './components/LeadForm';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { ImageModal } from './components/ImageModal';
@@ -174,11 +173,8 @@ export default function App() {
             {/* 9. Frequently Asked Questions */}
             <FAQSection />
 
-            {/* 10. SEO Articles & Project News (Immediately above Lead Form) */}
+            {/* 10. SEO Articles & Project News */}
             <ArticlesSection onSelectArticle={handleSelectArticle} />
-
-            {/* 11. High-converting Lead Registration Form */}
-            <LeadForm />
           </>
         )}
       </main>

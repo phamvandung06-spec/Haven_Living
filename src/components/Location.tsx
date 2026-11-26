@@ -5,7 +5,7 @@ import {
   ArrowRight,
   Maximize2,
 } from 'lucide-react';
-import { MAP_IMAGES } from '../data/projectData';
+import { MAP_IMAGES, PROJECT_DETAILS } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { GeometricPatternOverlay } from './ArchitecturalPatterns';
 
@@ -14,7 +14,7 @@ interface LocationProps {
   onOpenImageModal: (url: string, title: string, caption?: string) => void;
 }
 
-export const Location: React.FC<LocationProps> = ({ onOpenConsultModal, onOpenImageModal }) => {
+export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
   const routes = [
     {
       name: 'Tuyến ĐT741 Huyết Mạch',
@@ -131,14 +131,15 @@ export const Location: React.FC<LocationProps> = ({ onOpenConsultModal, onOpenIm
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenConsultModal}
+            <a
+              href={PROJECT_DETAILS.zaloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-full text-sm font-semibold bg-[#3F2E1F] hover:bg-[#9A7340] text-[#F4ECDD] transition-colors shadow-md cursor-pointer"
             >
               <span>Đăng Ký Đón Xe Tham Quan Vị Trí Thực Tế</span>
               <ArrowRight className="w-4 h-4 text-[#D6B56A]" />
-            </button>
+            </a>
           </div>
         </div>
       </div>
