@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -16,7 +15,7 @@ interface HeroProps {
   onOpenImageModal: (url: string, title: string, caption?: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
   // Use first 5 prominent render images for the hero slider
   const heroSlides = GALLERY_ITEMS.slice(0, 5);
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
@@ -32,8 +31,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
   const currentSlide = heroSlides[currentSlideIndex];
 
   return (
-    <section id="du-an-ara" className="relative min-h-screen bg-[#002f52] text-white flex flex-col justify-between pt-24 pb-12 overflow-hidden">
-      {/* Background Image Carousel with Scrim */}
+    <section id="du-an-ara" className="relative min-h-screen bg-[#3F2E1F] text-[#F4ECDD] flex flex-col justify-between pt-24 pb-12 overflow-hidden">
+      {/* Background Image Carousel with Warm Earth-Bronze Scrim (theara.vn) */}
       <div className="absolute inset-0 z-0">
         {heroSlides.map((slide, index) => (
           <div
@@ -48,9 +47,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
               fallbackTitle={slide.title}
               className="w-full h-full object-cover scale-105 transition-transform duration-10000"
             />
-            {/* Deep ocean teal gradient scrims */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#002f52]/90 via-[#054062]/75 to-[#002f52]/60"></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#002f52]/95 via-transparent to-black/30"></div>
+            {/* Warm deep earth & bronze architectural scrims */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#2C1F14]/90 via-[#3F2E1F]/75 to-[#3F2E1F]/50"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2C1F14]/95 via-transparent to-[#2C1F14]/35"></div>
           </div>
         ))}
       </div>
@@ -60,27 +59,26 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Value Proposition & Headlines */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f9df7b] bg-[#002f52]/80 px-4 py-1.5 rounded-full w-fit border border-[#d59732]/40 backdrop-blur-xs">
-              <span className="w-2 h-2 rounded-full bg-[#d59732] animate-pulse"></span>
-              <span>Kiến Tạo Giá Trị Sống</span>
-            </div>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6B56A]">
+              Kiến Tạo Giá Trị Sống
+            </span>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight font-serif text-balance drop-shadow-md">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-[#F4ECDD] leading-[1.06] font-serif text-balance drop-shadow-sm">
               KHU ĐÔ THỊ <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f9df7b] via-[#efa937] to-[#d59732]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F4ECDD] via-[#D6B56A] to-[#CDB083]">
                 ARA
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-stone-100 max-w-2xl leading-relaxed text-balance drop-shadow-xs">
+            <p className="text-base sm:text-lg text-[#F4ECDD]/90 max-w-2xl leading-relaxed text-balance">
               Kiến tạo chuẩn sống xanh bền vững giữa trung tâm kết nối giao thương sầm uất.
-              Quy hoạch đồng bộ <strong>19,3 ha</strong> với <strong>1.305 sản phẩm</strong> nhà phố hoàn thiện
-              1 trệt 2 lầu, hạ tầng điện âm hiện đại với mức giá chỉ từ <strong>2,3 Tỷ đồng</strong>.
+              Quy hoạch đồng bộ <strong className="text-[#D6B56A]">19,3 ha</strong> với <strong className="text-[#D6B56A]">1.305 sản phẩm</strong> nhà phố hoàn thiện
+              1 trệt 2 lầu, hạ tầng điện âm hiện đại với mức giá chỉ từ <strong className="text-[#D6B56A]">2,3 Tỷ đồng</strong>.
             </p>
 
             {/* Location highlight */}
-            <div className="flex items-center gap-2 text-stone-200 text-sm font-semibold">
-              <MapPin className="w-4 h-4 text-[#d59732] shrink-0" />
+            <div className="flex items-center gap-2 text-[#E6D5B8] text-sm font-medium">
+              <MapPin className="w-4 h-4 text-[#D6B56A] shrink-0" />
               <span>TP. Hồ Chí Minh (Liền kề VSIP 2 & Vành Đai 4)</span>
             </div>
 
@@ -88,24 +86,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm bg-gradient-to-r from-[#d59732] via-[#efa937] to-[#d59732] text-white shadow-xl shadow-[#d59732]/30 hover:brightness-110 transition-all hover:scale-105 hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] text-[#FAF6EE] shadow-xl shadow-black/30 hover:brightness-110 transition-all hover:-translate-y-0.5 cursor-pointer border border-[#D6B56A]/40"
                 title="Gọi Hotline tư vấn dự án trực tiếp"
               >
-                <Phone className="w-4 h-4 text-white animate-pulse" />
-                <span>Hotline: {PROJECT_DETAILS.hotlineDisplay}</span>
+                <Phone className="w-4 h-4 text-[#F4ECDD]" />
+                <span className="tabular-nums">Hotline: {PROJECT_DETAILS.hotlineDisplay}</span>
               </a>
             </div>
 
             {/* Legal trust note */}
-            <div className="flex items-center gap-3 text-xs text-stone-300 pt-1">
-              <ShieldCheck className="w-4 h-4 text-[#d59732] shrink-0" />
+            <div className="flex items-center gap-2.5 text-xs text-[#E6D5B8]/85 pt-1">
+              <ShieldCheck className="w-4 h-4 text-[#D6B56A] shrink-0" />
               <span>Pháp lý: Hoàn thiện minh bạch · Sổ hồng lâu dài</span>
             </div>
           </div>
 
-          {/* Right Column: Hero Visual Card with Slider Controls (No text description beneath) */}
+          {/* Right Column: Hero Visual Card with Slider Controls */}
           <div className="lg:col-span-5 flex flex-col gap-3">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-[#04365a] group transition-all duration-300 hover:shadow-[#d59732]/20">
+            <div className="relative rounded-xl overflow-hidden shadow-2xl border border-[#CDB083]/40 bg-[#2C1F14] group transition-all duration-300 hover:border-[#D6B56A]">
               <SafeImage
                 src={currentSlide.url}
                 alt={currentSlide.title}
@@ -118,7 +116,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
               <button
                 type="button"
                 onClick={() => onOpenImageModal(currentSlide.url, currentSlide.title)}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-[#d59732] text-white backdrop-blur-md transition-all shadow-md hover:scale-110"
+                className="absolute top-4 right-4 p-2.5 rounded-full bg-[#2C1F14]/75 hover:bg-[#9A7340] text-[#F4ECDD] backdrop-blur-md transition-colors shadow-md border border-[#CDB083]/30"
                 title="Phóng to ảnh"
               >
                 <Maximize2 className="w-4 h-4" />
@@ -131,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
                   onClick={() =>
                     setCurrentSlideIndex((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1))
                   }
-                  className="p-2.5 rounded-full bg-black/70 hover:bg-[#d59732] text-white pointer-events-auto backdrop-blur-md transition-all hover:scale-110"
+                  className="p-2.5 rounded-full bg-[#2C1F14]/80 hover:bg-[#9A7340] text-[#F4ECDD] pointer-events-auto backdrop-blur-md transition-colors border border-[#CDB083]/30"
                   aria-label="Ảnh trước"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -139,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
                 <button
                   type="button"
                   onClick={() => setCurrentSlideIndex((prev) => (prev + 1) % heroSlides.length)}
-                  className="p-2.5 rounded-full bg-black/70 hover:bg-[#d59732] text-white pointer-events-auto backdrop-blur-md transition-all hover:scale-110"
+                  className="p-2.5 rounded-full bg-[#2C1F14]/80 hover:bg-[#9A7340] text-[#F4ECDD] pointer-events-auto backdrop-blur-md transition-colors border border-[#CDB083]/30"
                   aria-label="Ảnh tiếp theo"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -147,17 +145,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
               </div>
             </div>
 
-            {/* Thumbnail Navigation Strip with hover glow */}
+            {/* Thumbnail Navigation Strip */}
             <div className="grid grid-cols-5 gap-2">
               {heroSlides.map((slide, idx) => (
                 <button
                   key={slide.id}
                   type="button"
                   onClick={() => setCurrentSlideIndex(idx)}
-                  className={`relative rounded-lg overflow-hidden h-14 border transition-all duration-300 hover:scale-105 ${
+                  className={`relative rounded-lg overflow-hidden h-14 border transition-all duration-300 ${
                     idx === currentSlideIndex
-                      ? 'border-[#d59732] ring-2 ring-[#d59732]/70 shadow-md scale-102'
-                      : 'border-white/20 opacity-70 hover:opacity-100'
+                      ? 'border-[#D6B56A] ring-2 ring-[#D6B56A]/60 shadow-md opacity-100'
+                      : 'border-[#CDB083]/30 opacity-65 hover:opacity-100'
                   }`}
                   aria-label={`Xem ảnh ${idx + 1}`}
                 >
@@ -175,51 +173,51 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultModal, onOpenImageModal
         </div>
       </div>
 
-      {/* Full-width KPI Strip below Hero Split - Exact match to user screenshot */}
+      {/* Full-width KPI Strip below Hero Split — theara.vn Travertine / Sand Luxury Bar */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-6">
-        <div className="bg-[#f8f9fa] sm:bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/80 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 text-slate-800">
+        <div className="bg-[#F4ECDD] rounded-xl p-6 sm:p-8 shadow-2xl border border-[#CDB083] grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 text-[#3F2E1F]">
           {/* Column 1: 19,3 ha */}
-          <div className="flex flex-col lg:border-r border-slate-200 lg:pr-8 hover:-translate-y-1 transition-all duration-300">
-            <span className="text-3xl sm:text-4xl font-extrabold text-[#005944] font-serif tracking-tight">
+          <div className="flex flex-col lg:border-r border-[#CDB083]/70 lg:pr-8 hover:-translate-y-0.5 transition-transform duration-300">
+            <span className="text-3xl sm:text-4xl font-semibold text-[#3F2E1F] font-serif tracking-tight tabular-nums">
               19,3 ha
             </span>
-            <span className="text-xs font-bold text-[#1f2937] mt-2 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#3F2E1F] mt-2 uppercase tracking-[0.1em]">
               QUY MÔ QUY HOẠCH
             </span>
-            <span className="text-xs text-slate-500 mt-1">Tổng diện tích 193.319m²</span>
+            <span className="text-xs text-[#66513D] mt-1">Tổng diện tích 193.319m²</span>
           </div>
 
           {/* Column 2: 1.305 */}
-          <div className="flex flex-col lg:border-r border-slate-200 lg:px-8 hover:-translate-y-1 transition-all duration-300">
-            <span className="text-3xl sm:text-4xl font-extrabold text-[#005944] font-serif tracking-tight">
+          <div className="flex flex-col lg:border-r border-[#CDB083]/70 lg:px-8 hover:-translate-y-0.5 transition-transform duration-300">
+            <span className="text-3xl sm:text-4xl font-semibold text-[#3F2E1F] font-serif tracking-tight tabular-nums">
               1.305
             </span>
-            <span className="text-xs font-bold text-[#1f2937] mt-2 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#3F2E1F] mt-2 uppercase tracking-[0.1em]">
               SẢN PHẨM ĐÔ THỊ
             </span>
-            <span className="text-xs text-slate-500 mt-1">Nhà phố & Shophouse thương mại</span>
+            <span className="text-xs text-[#66513D] mt-1">Nhà phố & Shophouse thương mại</span>
           </div>
 
           {/* Column 3: Chỉ 2,3 Tỷ */}
-          <div className="flex flex-col lg:border-r border-slate-200 lg:px-8 hover:-translate-y-1 transition-all duration-300">
-            <span className="text-3xl sm:text-4xl font-extrabold text-[#e67e22] font-serif tracking-tight">
+          <div className="flex flex-col lg:border-r border-[#CDB083]/70 lg:px-8 hover:-translate-y-0.5 transition-transform duration-300">
+            <span className="text-3xl sm:text-4xl font-semibold text-[#9A7340] font-serif tracking-tight tabular-nums">
               Chỉ 2,3 Tỷ
             </span>
-            <span className="text-xs font-bold text-[#1f2937] mt-2 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#3F2E1F] mt-2 uppercase tracking-[0.1em]">
               GIÁ BÁN DỰ KIẾN
             </span>
-            <span className="text-xs text-slate-500 mt-1">Nhà 1 trệt 2 lầu hoàn thiện</span>
+            <span className="text-xs text-[#66513D] mt-1">Nhà 1 trệt 2 lầu hoàn thiện</span>
           </div>
 
           {/* Column 4: 310 */}
-          <div className="flex flex-col lg:pl-8 hover:-translate-y-1 transition-all duration-300">
-            <span className="text-3xl sm:text-4xl font-extrabold text-[#005944] font-serif tracking-tight">
+          <div className="flex flex-col lg:pl-8 hover:-translate-y-0.5 transition-transform duration-300">
+            <span className="text-3xl sm:text-4xl font-semibold text-[#3F2E1F] font-serif tracking-tight tabular-nums">
               310
             </span>
-            <span className="text-xs font-bold text-[#1f2937] mt-2 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#3F2E1F] mt-2 uppercase tracking-[0.1em]">
               NHÀ Ở XÃ HỘI
             </span>
-            <span className="text-xs text-slate-500 mt-1">Nhà ở xã hội thấp tầng</span>
+            <span className="text-xs text-[#66513D] mt-1">Nhà ở xã hội thấp tầng</span>
           </div>
         </div>
       </div>

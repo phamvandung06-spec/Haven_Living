@@ -1,29 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  
-  --color-kienhung-primary: #054062;
-  --color-kienhung-dark: #002f52;
-  --color-kienhung-navy: #04365a;
-  --color-kienhung-gold: #d59732;
-  --color-kienhung-gold-light: #efa937;
-  --color-kienhung-gold-glow: #f9df7b;
-  --color-kienhung-soft: #f8f9fa;
-  --color-kienhung-cream: #fdf6ea;
+  --font-sans: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+
+  /* The ARA (theara.vn) Dubai Hills Color Concept */
+  --color-ara-sand: #F4ECDD;
+  --color-ara-travertine: #E6D5B8;
+  --color-ara-ivory: #FAF6EE;
+  --color-ara-sand-gold: #CDB083;
+  --color-ara-champagne: #D6B56A;
+  --color-ara-bronze: #9A7340;
+  --color-ara-bronze-deep: #78572F;
+  --color-ara-earth: #3F2E1F;
+  --color-ara-earth-deep: #2C1F14;
+  --color-ara-text-sub: #66513D;
+  --color-ara-text-muted: #705B45;
 }
 
-/* Custom smooth transitions and animations */
+/* Custom smooth transitions and base typography */
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
+  background-color: #F4ECDD;
+  color: #3F2E1F;
 }
 
 ::selection {
-  background-color: #054062;
-  color: #f9df7b;
+  background-color: #3F2E1F;
+  color: #D6B56A;
+}
+
+/* Subtle architectural lattice pattern inspired by theara.vn */
+.ara-lattice-bg {
+  background-image: radial-gradient(rgba(154, 115, 64, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ara-lattice-dark {
+  background-image: radial-gradient(rgba(214, 181, 106, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 /* Custom scrollbar for gallery thumbnails */
@@ -34,4 +51,3 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-

@@ -4,9 +4,11 @@ import { PROJECT_DETAILS } from '../data/projectData';
 
 interface NavbarProps {
   onOpenConsultModal: () => void;
+  isArticlePage?: boolean;
+  onNavigateHome?: (hash?: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ isArticlePage = false, onNavigateHome }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -26,41 +28,53 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
     { label: 'Mặt Bằng', href: '#mat-bang' },
     { label: 'Chính Sách', href: '#chinh-sach' },
     { label: 'Tiến Độ', href: '#tien-do' },
+    { label: 'Tin Tức', href: '#tin-tuc' },
   ];
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, hash?: string) => {
+    setMobileMenuOpen(false);
+    if (isArticlePage && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(hash);
+    } else if (!hash && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome();
+    }
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-md shadow-slate-900/5 py-3 border-b border-slate-200 text-[#054062]'
-          : 'bg-gradient-to-b from-[#002f52]/90 via-[#002f52]/40 to-transparent py-4 text-white'
+          ? 'bg-[#F4ECDD]/95 backdrop-blur-md shadow-sm shadow-[#3F2E1F]/10 py-3 border-[#CDB083] text-[#3F2E1F]'
+          : 'bg-[#F4ECDD]/90 backdrop-blur-md py-3.5 border-[#CDB083]/70 text-[#3F2E1F]'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Strict 3-Zone Top Bar Contract */}
-        <div className="flex items-center justify-between gap-8">
+        {/* 3-Zone Top Bar */}
+        <div className="flex items-center justify-between gap-6">
           {/* Zone 1: Official ARA Project Logo */}
           <a
-            href="#"
+            href="/"
+            onClick={(e) => handleLinkClick(e)}
             className="flex items-center gap-2 whitespace-nowrap shrink-0 group py-0.5"
             aria-label="Khu Đô Thị ARA - Về đầu trang"
           >
             <img
               src="/assets/aistudio/Logo_Ara_5db23274.png"
               alt="Logo Khu Đô Thị ARA"
-              className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-md"
+              className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </a>
 
           {/* Zone 2: Single-line clean text nav links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-xs font-semibold uppercase tracking-[0.07em]">
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                className={`transition-colors whitespace-nowrap shrink-0 hover:text-[#d59732] hover:underline underline-offset-8 decoration-2 decoration-[#d59732] ${
-                  isScrolled ? 'text-[#054062]' : 'text-stone-100'
-                }`}
+                href={isArticlePage ? `/${link.href}` : link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className="text-[#3F2E1F] transition-colors whitespace-nowrap shrink-0 hover:text-[#9A7340] hover:underline underline-offset-8 decoration-2 decoration-[#9A7340]"
               >
                 {link.label}
               </a>
@@ -71,11 +85,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
           <div className="hidden sm:flex items-center gap-3 shrink-0">
             <a
               href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#d59732] via-[#efa937] to-[#d59732] hover:brightness-110 rounded-full transition-all shadow-md shadow-[#d59732]/30 hover:shadow-[#d59732]/50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold tracking-wider text-[#F4ECDD] bg-[#3F2E1F] hover:bg-[#9A7340] rounded-full transition-colors shadow-sm whitespace-nowrap shrink-0 cursor-pointer border border-[#CDB083]/40"
               title="Gọi Hotline tư vấn trực tiếp"
             >
-              <Phone className="w-3.5 h-3.5 animate-pulse text-white" />
-              <span>Hotline: {PROJECT_DETAILS.hotlineDisplay}</span>
+              <Phone className="w-3.5 h-3.5 text-[#D6B56A]" />
+              <span className="tabular-nums">Hotline: {PROJECT_DETAILS.hotlineDisplay}</span>
             </a>
           </div>
 
@@ -83,16 +97,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
           <div className="flex sm:hidden items-center gap-2">
             <a
               href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-gradient-to-r from-[#d59732] to-[#efa937] text-white rounded-full whitespace-nowrap shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[#3F2E1F] text-[#F4ECDD] hover:bg-[#9A7340] rounded-full whitespace-nowrap shadow-sm transition-colors"
               title="Gọi Hotline"
             >
-              <Phone className="w-3 h-3" />
+              <Phone className="w-3 h-3 text-[#D6B56A]" />
               <span>Hotline</span>
             </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 transition-colors ${isScrolled ? 'text-[#054062] hover:text-[#d59732]' : 'text-white hover:text-[#f9df7b]'}`}
+              className="p-2 text-[#3F2E1F] hover:text-[#9A7340] transition-colors"
               aria-label="Mở menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -101,28 +115,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultModal }) => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (theara.vn sand theme) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#002f52] backdrop-blur-xl border-b border-[#054062] px-6 py-5 mt-2 transition-all shadow-2xl">
-          <nav className="flex flex-col gap-3 text-sm font-semibold">
+        <div className="lg:hidden bg-[#F4ECDD] border-b border-[#CDB083] px-6 py-5 mt-2 transition-all shadow-xl">
+          <nav className="flex flex-col gap-2 text-sm font-medium">
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-stone-100 hover:text-[#f9df7b] py-2 border-b border-[#054062]/60"
+                href={isArticlePage ? `/${link.href}` : link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className="font-serif text-lg font-semibold text-[#3F2E1F] hover:text-[#78572F] py-2 border-b border-[#CDB083]/50"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-3 flex flex-col gap-3">
+            <div className="pt-4 flex flex-col gap-3">
               <a
                 href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 py-3 text-sm font-bold text-white bg-gradient-to-r from-[#d59732] via-[#efa937] to-[#d59732] rounded-full shadow-lg shadow-[#d59732]/30"
+                className="flex items-center justify-center gap-2 py-3 text-sm font-semibold text-[#F4ECDD] bg-[#3F2E1F] hover:bg-[#9A7340] rounded-full shadow-md transition-colors"
               >
-                <Phone className="w-4 h-4 animate-pulse text-white" />
-                <span>Hotline Tư Vấn: {PROJECT_DETAILS.hotlineDisplay}</span>
+                <Phone className="w-4 h-4 text-[#D6B56A]" />
+                <span className="tabular-nums">Hotline Tư Vấn: {PROJECT_DETAILS.hotlineDisplay}</span>
               </a>
             </div>
           </nav>

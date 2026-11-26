@@ -96,8 +96,8 @@ export const SALES_POLICIES = [
   },
   {
     id: 3,
-    title: 'Hỗ Trợ Lãi Suất 8%/Năm Cố Định',
-    desc: 'Gói hỗ trợ tài chính đặc biệt cố định lãi suất chỉ 8%/năm trong 2 năm đầu tiên, xóa tan nỗi lo biến động lãi suất thị trường.',
+    title: 'Hỗ Trợ Lãi Suất 7,2%/Năm Cố Định',
+    desc: 'Gói hỗ trợ tài chính đặc biệt cố định lãi suất chỉ 7,2%/năm trong 2 năm đầu tiên, xóa tan nỗi lo biến động lãi suất thị trường.',
     badge: 'An tâm tài chính',
     icon: 'TrendingDown',
   },
@@ -285,6 +285,6 @@ export const FAQ_LIST = [
   },
   {
     q: 'Ngân hàng nào bảo lãnh và cho vay tại Khu đô thị ARA?',
-    a: 'Dự án có sự đồng hành của các ngân hàng thương mại uy tín hàng đầu, hỗ trợ cho vay tối đa 70% giá trị hợp đồng trong thời hạn lên đến 20 - 25 năm, cùng chính sách ưu đãi lãi suất chỉ 8%/năm trong 2 năm đầu.',
+    a: 'Dự án có sự đồng hành của các ngân hàng thương mại uy tín hàng đầu, hỗ trợ cho vay tối đa 70% giá trị hợp đồng trong thời hạn lên đến 20 - 25 năm, cùng chính sách ưu đãi lãi suất chỉ 7,2%/năm cố định trong 2 năm đầu.',
   },
 ];
