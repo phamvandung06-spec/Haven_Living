@@ -16,17 +16,16 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
       <div className="absolute inset-0 ara-lattice-bg opacity-40 pointer-events-none"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        {/* Section Header + AI Overview Direct Answer */}
+        <div className="max-w-4xl mx-auto text-center mb-14">
           <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
-            Thực Tế Công Trường & Hạ Tầng Hoàn Thiện
+            Thực Tế Công Trường &amp; Hạ Tầng Hoàn Thiện
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Hình Ảnh Thực Tế Tại Khu Đô Thị ARA
+            Tiến Độ Xây Dựng Thực Tế Tại Khu Đô Thị Ara Hiện Nay Ra Sao?
           </h2>
-          <p className="mt-4 text-[#66513D] text-sm sm:text-base leading-relaxed text-balance">
-            Hạ tầng kỹ thuật điện âm, đường nhựa nội bộ 12m – 22m, vỉa hè lát đá và hệ thống chiếu sáng đô thị
-            đã hiện hữu 100%, sẵn sàng bàn giao và đưa vào sử dụng.
+          <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE] border border-[#CDB083]/80 rounded-xl p-5 text-left shadow-xs">
+            <strong className="text-[#3F2E1F]">Tiến độ Khu Đô Thị Ara năm 2026</strong> đã hoàn thiện 100% hạ tầng kỹ thuật điện âm, nước máy tiêu chuẩn đô thị, đường trải nhựa rộng 12m – 22m, vỉa hè lát đá và công viên cây xanh. Các dãy nhà phố 1 trệt 2 lầu đang được thi công đồng bộ để sẵn sàng bàn giao từ Quý IV/2026 – 2027.
           </p>
         </div>
 
@@ -40,7 +39,7 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
             >
               <SafeImage
                 src={photo.url}
-                alt={photo.title}
+                alt={`${photo.title} - Tiến độ hạ tầng thực tế Khu Đô Thị Ara`}
                 fallbackTitle={photo.title}
                 aspectRatioClass="aspect-16/10"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"

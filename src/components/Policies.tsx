@@ -1,302 +1,572 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { motion } from 'motion/react';
 import {
+  Landmark,
   Percent,
-  Key,
-  TrendingDown,
-  Coins,
-  FileCheck2,
-  Calculator,
+  Hourglass,
+  Handshake,
   ArrowRight,
-  CheckCircle2,
   Gift,
+  Trophy,
+  Sparkles,
+  BadgePercent,
 } from 'lucide-react';
-import { SALES_POLICIES, PROJECT_DETAILS } from '../data/projectData';
+import { PROJECT_DETAILS } from '../data/projectData';
 import { GeometricPatternOverlay } from './ArchitecturalPatterns';
+import vf7PrizeImg from '../assets/images/vinfast_vf7_cool_1795749165101.jpg';
 
 interface PoliciesProps {
   onOpenConsultModal: () => void;
   onOpenImageModal?: (url: string, title: string, caption?: string) => void;
 }
 
-export const Policies: React.FC<PoliciesProps> = () => {
-  // Calculator state: Giá nhà phố 1 trệt 2 lầu hoàn thiện 2,5 Tỷ đồng & lãi suất hỗ trợ 7,2%/năm cố định 2 năm
-  const housePrice = 2500000000; // 2.5 tỷ VND
-  const [downPaymentPercent, setDownPaymentPercent] = useState<number>(30); // 30%
-  const [loanYears, setLoanYears] = useState<number>(20); // 20 năm
-  const interestRate = 0.072; // 7.2% / năm cố định 2 năm
-  const monthlyRentalIncome = 12000000; // 12 triệu VND cam kết thuê / tháng
+const RENTAL_LOAN_HIGHLIGHTS = [
+  {
+    icon: Landmark,
+    title: 'Vay đến 70%',
+    desc: 'Ngân hàng đối tác Vietbank',
+  },
+  {
+    icon: Percent,
+    title: 'Lãi 7,2%/năm',
+    desc: 'Cố định 24 tháng đầu',
+  },
+  {
+    icon: Hourglass,
+    title: 'Ân hạn gốc 36 tháng',
+    desc: '3 năm đầu chưa phải trả nợ gốc',
+  },
+  {
+    icon: Handshake,
+    title: 'Thuê lại 12 triệu/tháng',
+    desc: '24 tháng · từ khi nhận nhà & hoàn thiện nội thất',
+  },
+];
 
-  // Calculation formulas
-  const downPayment = (housePrice * downPaymentPercent) / 100;
-  const loanAmount = housePrice - downPayment;
-  const numberOfMonths = loanYears * 12;
-  const monthlyInterestRate = interestRate / 12;
+const PAYMENT_OPTIONS = [
+  {
+    id: 'fast-70',
+    title: 'Thanh toán nhanh 70%',
+    desc: 'Đạt 70% trong 10 ngày kể từ ngày mở bán',
+    paymentDiscount: 'Chiết khấu thanh toán: 6%',
+    totalDiscount: '7,5%',
+    featured: true,
+    badge: 'CAO NHẤT',
+  },
+  {
+    id: 'bank-loan',
+    title: 'Vay ngân hàng',
+    desc: 'Tự có 20% · Vietbank cho vay 70%',
+    paymentDiscount: 'Chiết khấu thanh toán: 3%',
+    totalDiscount: '4,5%',
+    featured: false,
+  },
+  {
+    id: 'fast-50',
+    title: 'Thanh toán nhanh 50%',
+    desc: 'Đạt 50% trong 10 ngày kể từ ngày mở bán',
+    paymentDiscount: 'Chiết khấu thanh toán: 2%',
+    totalDiscount: '3,5%',
+    featured: false,
+  },
+  {
+    id: 'standard',
+    title: 'Thanh toán chuẩn',
+    desc: '20 đợt theo tiến độ xây dựng',
+    paymentDiscount: 'Chiết khấu thanh toán: 0%',
+    totalDiscount: '1,5%',
+    featured: false,
+  },
+];
 
-  // Monthly payment (principal + interest estimated in fixed 2-year period)
-  const monthlyPrincipal = loanAmount / numberOfMonths;
-  const monthlyInterestFirstMonth = loanAmount * monthlyInterestRate;
-  const totalMonthlyPayment = Math.round(monthlyPrincipal + monthlyInterestFirstMonth);
+const LUCKY_DRAW_PRIZES = [
+  { rank: 'Giải đặc biệt', qty: '1', value: 'Ô tô VinFast VF7', highlight: true },
+  { rank: 'Giải nhất', qty: '1', value: 'Ô tô VinFast VF3', highlight: true },
+  { rank: 'Giải nhì', qty: '1', value: '100 triệu', highlight: false },
+  { rank: 'Giải ba', qty: '2', value: '50 triệu', highlight: false },
+  { rank: 'Khuyến khích cao', qty: '6', value: '25 triệu', highlight: false },
+  { rank: 'May mắn', qty: '10', value: '15 triệu', highlight: false },
+  { rank: 'Đồng hành', qty: '79', value: '10 triệu', highlight: false },
+];
 
-  // Net payment after rental income guarantee
-  const netMonthlyPayment = Math.max(0, totalMonthlyPayment - monthlyRentalIncome);
-
-  const formatVND = (num: number) => {
-    return new Intl.NumberFormat('vi-VN').format(Math.round(num)) + ' đ';
-  };
-
-  const getPolicyIcon = (index: number) => {
-    switch (index) {
-      case 0:
-        return Percent;
-      case 1:
-        return Key;
-      case 2:
-        return TrendingDown;
-      case 3:
-        return Coins;
-      default:
-        return FileCheck2;
-    }
-  };
-
+export const Policies: React.FC<PoliciesProps> = ({ onOpenImageModal }) => {
   return (
-    <section id="chinh-sach" className="py-20 bg-[#E6D5B8] text-[#3F2E1F] relative overflow-hidden border-b border-[#CDB083]">
+    <section
+      id="chinh-sach"
+      className="py-20 bg-[#E6D5B8] text-[#3F2E1F] relative overflow-hidden border-b border-[#CDB083]"
+    >
       {/* Họa tiết sao Hồi giáo chìm làm mờ nhẹ theo ảnh người dùng tải lên */}
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
         <img
           src="/assets/aistudio/H_a_ti_t_sao_H_i_gi_o_tr_n_n_n_kem_e020c81d.png"
-          alt=""
+          alt="Họa tiết kiến trúc nền mục giá bán và chính sách thanh toán Khu Đô Thị Ara"
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover opacity-35 mix-blend-multiply"
         />
         <div className="absolute inset-0 bg-[#E6D5B8]/45"></div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+        {/* Section Header + AI Overview Direct Answer */}
+        <div className="max-w-4xl mx-auto text-center">
           <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
-            Giải Pháp Tài Chính Vượt Trội
+            Bảng Giá &amp; Chính Sách Ưu Đãi 2026
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Chính Sách Bán Hàng & Ưu Đãi Khu Đô Thị ARA
+            Giá Bán Và Phương Thức Thanh Toán Khu Đô Thị Ara Ra Sao?
           </h2>
-          <p className="mt-4 text-[#66513D] text-sm sm:text-base leading-relaxed text-balance">
-            Sở hữu sản phẩm tại Khu Đô Thị ARA hôm nay, khách hàng không chỉ an tâm về pháp lý minh bạch hoàn thiện mà còn được
-            tận hưởng chính sách bán hàng hấp dẫn giúp tối ưu dòng tiền và bảo đảm lợi nhuận đầu tư.
+          <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE]/95 border border-[#CDB083] rounded-xl p-5 text-left shadow-xs">
+            <strong className="text-[#3F2E1F]">Giá bán Khu Đô Thị Ara</strong> dự kiến chỉ từ{' '}
+            <strong className="text-[#78572F]">2,5 tỷ đồng/căn</strong> nhà phố 1 trệt 2 lầu hoàn thiện. Khách hàng được Vietbank cho vay đến 70%, lãi suất cố định 7,2%/năm (24 tháng đầu), ân hạn gốc 36 tháng, cam kết thuê lại 12 triệu/tháng (50 căn đầu), chiết khấu thanh toán đến{' '}
+            <strong className="text-[#78572F]">7,5%</strong> và tham gia bốc thăm trúng xe VinFast VF7, VF3.
           </p>
         </div>
+        {/* ================================================================
+            PHẦN 1: TIỀN THUÊ LO TRỌN TIỀN LÃI
+        ================================================================ */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2C1F14] via-[#453120] to-[#2C1F14] border border-[#D6B56A]/65 shadow-2xl p-6 sm:p-8 lg:p-10 text-[#F4ECDD]"
+        >
+          <GeometricPatternOverlay variant="arch" tone="dark" opacityClass="opacity-[0.08]" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#D6B56A]/10 blur-3xl pointer-events-none" />
 
-        {/* 5 Core Policy Cards + Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {SALES_POLICIES.map((policy, idx) => {
-            const IconComponent = getPolicyIcon(idx);
-            return (
-              <div
-                key={policy.id}
-                className="bg-[#FAF6EE] rounded-xl p-6 border border-[#CDB083]/80 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#9A7340] transition-all duration-300 flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-[#F4ECDD] border border-[#CDB083]/70 text-[#9A7340] flex items-center justify-center group-hover:bg-[#3F2E1F] group-hover:text-[#D6B56A] transition-colors">
-                      <IconComponent className="w-5 h-5" />
-                    </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9A7340]">
-                      {policy.badge}
-                    </span>
-                  </div>
-
-                  <h4 className="text-xl font-serif font-semibold text-[#3F2E1F] group-hover:text-[#78572F] transition-colors mb-2">
-                    {policy.title}
-                  </h4>
-
-                  <p className="text-xs sm:text-sm text-[#66513D] leading-relaxed">
-                    {policy.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-[#CDB083]/50 flex items-center text-xs text-[#705B45]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#9A7340] mr-1.5" />
-                  <span>Áp dụng theo chính sách mới nhất</span>
-                </div>
-              </div>
-            );
-          })}
-
-          {/* 6th Card: Lucky Draw Promotion for First 200 Units (matching policy card style) */}
-          <div className="bg-[#FAF6EE] rounded-xl p-6 border border-[#CDB083]/80 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-[#9A7340] transition-all duration-300 flex flex-col justify-between group">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-lg bg-[#F4ECDD] border border-[#CDB083]/70 text-[#9A7340] flex items-center justify-center group-hover:bg-[#3F2E1F] group-hover:text-[#D6B56A] transition-colors">
-                  <Gift className="w-5 h-5" />
-                </div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9A7340]">
-                  200 Căn Đầu
-                </span>
-              </div>
-
-              <h4 className="text-xl font-serif font-semibold text-[#3F2E1F] group-hover:text-[#78572F] transition-colors mb-2">
-                Bốc Thăm Trúng Thưởng – Tổng Giải Lên Đến 2,4 Tỷ Đồng
-              </h4>
-
-              <p className="text-xs sm:text-sm text-[#66513D] leading-relaxed">
-                Chương trình bốc thăm trúng thưởng đặc biệt với tổng giá trị giải thưởng lên đến 2,4 tỷ đồng, áp dụng dành riêng cho 200 căn đầu tiên tại Khu Đô Thị ARA.
-              </p>
-            </div>
-
-            <div className="pt-4 mt-4 border-t border-[#CDB083]/50 flex items-center text-xs text-[#705B45]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#9A7340] mr-1.5" />
-              <span>Dành cho 200 căn đầu tiên</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Interactive Loan & Cashflow Calculator */}
-        <div className="bg-[#FAF6EE] rounded-2xl p-6 sm:p-10 border border-[#CDB083] shadow-lg mb-4">
-          <div className="max-w-2xl mb-8">
-            <div className="flex items-center gap-2 text-[#9A7340] text-xs font-semibold uppercase tracking-[0.16em] mb-2">
-              <Calculator className="w-4 h-4 text-[#9A7340]" />
-              <span>Công Cụ Dự Tính Dòng Tiền & Khoản Vay</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-semibold text-[#3F2E1F] font-serif">
-              Tính Toán Khoản Trả Góp Hàng Tháng
-            </h3>
-            <p className="text-xs sm:text-sm text-[#66513D] mt-1.5 leading-relaxed">
-              Căn cứ mức giá nhà phố 1 trệt 2 lầu hoàn thiện <strong className="text-[#3F2E1F]">2,5 Tỷ đồng</strong> cùng gói hỗ trợ lãi suất{' '}
-              <strong className="text-[#78572F]">7,2%/năm</strong> cố định trong 2 năm.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Controls */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              {/* Down payment selection */}
+          <div className="relative z-10">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-7 border-b border-[#CDB083]/25">
               <div>
-                <div className="flex justify-between text-xs sm:text-sm font-semibold mb-2.5">
-                  <span className="text-[#3F2E1F]">Tỷ lệ vốn tự có chuẩn bị ban đầu</span>
-                  <span className="text-[#78572F] font-bold tabular-nums">{downPaymentPercent}% ({formatVND(downPayment)})</span>
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B56A] mb-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D6B56A]" />
+                  <span>Điểm Nhấn Tài Chính Đột Phá</span>
                 </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {[20, 30, 50, 70].map((pct) => (
-                    <button
-                      key={pct}
-                      type="button"
-                      onClick={() => setDownPaymentPercent(pct)}
-                      className={`py-2.5 px-3 text-xs font-semibold rounded-full border transition-all cursor-pointer tabular-nums ${
-                        downPaymentPercent === pct
-                          ? 'bg-[#3F2E1F] text-[#F4ECDD] border-[#3F2E1F] shadow-sm'
-                          : 'bg-[#F4ECDD] text-[#66513D] border-[#CDB083]/70 hover:border-[#9A7340] hover:text-[#3F2E1F]'
-                      }`}
-                    >
-                      {pct}%
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Loan Term Selection */}
-              <div>
-                <div className="flex justify-between text-xs sm:text-sm font-semibold mb-2.5">
-                  <span className="text-[#3F2E1F]">Thời gian vay vốn ngân hàng</span>
-                  <span className="text-[#78572F] font-bold tabular-nums">{loanYears} Năm ({numberOfMonths} tháng)</span>
-                </div>
-                <div className="grid grid-cols-5 gap-2">
-                  {[5, 10, 15, 20, 25].map((years) => (
-                    <button
-                      key={years}
-                      type="button"
-                      onClick={() => setLoanYears(years)}
-                      className={`py-2.5 px-2 text-xs font-semibold rounded-full border transition-all cursor-pointer tabular-nums ${
-                        loanYears === years
-                          ? 'bg-[#3F2E1F] text-[#F4ECDD] border-[#3F2E1F] shadow-sm'
-                          : 'bg-[#F4ECDD] text-[#66513D] border-[#CDB083]/70 hover:border-[#9A7340] hover:text-[#3F2E1F]'
-                      }`}
-                    >
-                      {years} Năm
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Loan parameters reminder */}
-              <div className="p-4 sm:p-5 rounded-xl bg-[#F4ECDD] border border-[#CDB083] text-xs text-[#3F2E1F] space-y-2">
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#66513D]">Giá trị sản phẩm tham chiếu:</span>
-                  <strong className="font-bold text-[#3F2E1F] tabular-nums">{formatVND(housePrice)}</strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#66513D]">Số tiền ngân hàng cho vay:</span>
-                  <strong className="font-bold text-[#3F2E1F] tabular-nums">{formatVND(loanAmount)}</strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#66513D]">Lãi suất hỗ trợ ưu đãi:</span>
-                  <strong className="font-bold text-[#9A7340]">7,2% / năm (Cố định 2 năm)</strong>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#66513D]">Cam kết thuê lại 2 năm:</span>
-                  <strong className="font-bold text-[#3F2E1F] tabular-nums">~12.000.000 đ / tháng</strong>
-                </div>
-              </div>
-            </div>
-
-            {/* Results Card (Deep Earth Luxury Panel) */}
-            <div className="relative overflow-hidden lg:col-span-5 bg-gradient-to-br from-[#2C1F14] via-[#3F2E1F] to-[#2C1F14] text-[#F4ECDD] p-6 sm:p-7 rounded-xl shadow-xl border border-[#CDB083]/50">
-              <GeometricPatternOverlay variant="arch" tone="dark" opacityClass="opacity-[0.11]" />
-              <div className="relative z-10">
-                <span className="text-[11px] uppercase tracking-[0.16em] text-[#D6B56A] font-semibold block mb-1">
-                Kết Quả Dự Tính Tài Chính
-              </span>
-              <h4 className="text-xl font-serif font-semibold text-[#F4ECDD] mb-6">
-                Phương Án Sở Hữu Khu Đô Thị ARA
-              </h4>
-
-              <div className="space-y-4 mb-6">
-                <div className="flex justify-between items-center pb-3 border-b border-[#CDB083]/20">
-                  <span className="text-xs text-[#E6D5B8]">Vốn cần chuẩn bị ban đầu</span>
-                  <span className="text-sm font-bold text-[#D6B56A] tabular-nums">
-                    {formatVND(downPayment)}
-                  </span>
-                </div>
-
-                <div className="flex justify-between items-center pb-3 border-b border-[#CDB083]/20">
-                  <span className="text-xs text-[#E6D5B8]">Gốc + lãi ước tính hàng tháng</span>
-                  <span className="text-sm font-bold text-[#F4ECDD] tabular-nums">
-                    ~{formatVND(totalMonthlyPayment)}
-                  </span>
-                </div>
-
-                <div className="flex justify-between items-center pb-3 border-b border-[#CDB083]/20">
-                  <span className="text-xs text-[#E6D5B8]">Dòng tiền thuê bù trừ mỗi tháng</span>
-                  <span className="text-sm font-bold text-[#D6B56A] tabular-nums">
-                    - {formatVND(monthlyRentalIncome)}
-                  </span>
-                </div>
-
-                <div className="pt-2">
-                  <span className="text-xs text-[#E6D5B8] block mb-1 font-medium">
-                    Thực tế trả góp mỗi tháng sau khi bù trừ:
-                  </span>
-                  <div className="text-3xl sm:text-4xl font-semibold text-[#D6B56A] font-serif tabular-nums">
-                    {formatVND(netMonthlyPayment)}
-                  </div>
-                  <span className="text-[11px] text-[#CDB083]/85 block mt-1.5 leading-relaxed">
-                    *Ước tính căn cứ nhà phố 2,5 Tỷ đồng và gói lãi suất ưu đãi 7,2%/năm cố định 2 năm; mức thực tế tùy hồ sơ giải ngân từng ngân hàng.
-                  </span>
-                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold text-[#FAF6EE] tracking-tight leading-tight">
+                  TIỀN THUÊ LO TRỌN TIỀN LÃI
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E6D5B8] italic mt-1.5">
+                  Điểm nhấn số 1 – chỉ dành cho 50 căn đầu tiên
+                </p>
               </div>
 
               <a
                 href={PROJECT_DETAILS.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] hover:brightness-110 text-[#FAF6EE] font-semibold text-xs rounded-full shadow-lg transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer border border-[#D6B56A]/35"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D6B56A] via-[#E5C77B] to-[#C9A04F] hover:brightness-110 text-[#2C1F14] font-bold text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 cursor-pointer"
               >
-                <span>Nhận Bảng Lập Lịch Trả Nợ Chi Tiết</span>
+                <span>Giữ Suất 50 Căn Đầu Tiên</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
+            </div>
+
+            {/* 2-Column Content */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left: 4 Feature Rows with staggered animations */}
+              <div className="lg:col-span-6 space-y-4">
+                {RENTAL_LOAN_HIGHLIGHTS.map((item, idx) => {
+                  const IconComp = item.icon;
+                  return (
+                    <motion.div
+                      key={item.title}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.45, delay: idx * 0.1 }}
+                      whileHover={{ x: 6 }}
+                      className="flex items-center gap-4 p-3.5 rounded-xl bg-[#24180F]/55 border border-[#CDB083]/25 hover:border-[#D6B56A]/60 transition-colors group"
+                    >
+                      <div className="w-12 h-12 rounded-full border border-[#D6B56A]/65 bg-[#3A2718] text-[#E6BE6C] flex items-center justify-center shrink-0 shadow-inner group-hover:bg-[#D6B56A] group-hover:text-[#2C1F14] transition-colors">
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h4 className="text-base sm:text-lg font-bold text-[#FAF6EE] leading-snug">
+                          {item.title}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-[#E6D5B8]/85 mt-0.5">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Right: Animated Cashflow Comparison Box */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.55, delay: 0.15 }}
+                className="lg:col-span-6 rounded-2xl bg-[#24180F]/90 border border-[#D6B56A]/60 p-6 sm:p-8 shadow-2xl relative overflow-hidden"
+              >
+                <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-[#D6B56A]/10 blur-2xl pointer-events-none" />
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <span className="text-xs sm:text-sm font-medium text-[#E6D5B8]">
+                      Mỗi tháng (triệu đồng)
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#D6B56A]/15 border border-[#D6B56A]/40 text-[11px] font-semibold text-[#F0D48C]">
+                      Dòng tiền dương
+                    </span>
+                  </div>
+
+                  {/* Animated Comparison Bars */}
+                  <div className="space-y-5">
+                    {/* Bar 1: Tiền thuê lại = 12 */}
+                    <div className="grid grid-cols-12 items-center gap-3">
+                      <span className="col-span-4 text-xs sm:text-sm font-semibold text-[#FAF6EE]">
+                        Tiền thuê lại
+                      </span>
+                      <div className="col-span-6 h-10 rounded-lg bg-[#3A2718]/60 overflow-hidden p-0.5">
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true, amount: 0.5 }}
+                          transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ originX: 0 }}
+                          className="h-full w-full rounded-md bg-gradient-to-r from-[#C99B44] via-[#E2BA66] to-[#F0D48C] shadow-md"
+                        />
+                      </div>
+                      <span className="col-span-2 text-right font-serif text-2xl sm:text-3xl font-bold text-[#F0D48C] tabular-nums">
+                        12
+                      </span>
+                    </div>
+
+                    {/* Bar 2: Lãi vay = 10,5 */}
+                    <div className="grid grid-cols-12 items-center gap-3">
+                      <span className="col-span-4 text-xs sm:text-sm font-semibold text-[#E6D5B8]">
+                        Lãi vay
+                      </span>
+                      <div className="col-span-6 h-10 rounded-lg bg-[#3A2718]/60 overflow-hidden p-0.5">
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true, amount: 0.5 }}
+                          transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ originX: 0 }}
+                          className="h-full w-[87.5%] rounded-md bg-gradient-to-r from-[#D6C6B2] to-[#EFE5D6] shadow-sm"
+                        />
+                      </div>
+                      <span className="col-span-2 text-right font-serif text-2xl sm:text-3xl font-bold text-[#FAF6EE] tabular-nums">
+                        10,5
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Hero Surplus Metric */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                    className="mt-8 pt-6 border-t border-[#CDB083]/25 flex flex-wrap items-baseline gap-2.5"
+                  >
+                    <span className="font-serif text-5xl sm:text-6xl font-bold text-[#F0D48C] tracking-tight tabular-nums leading-none">
+                      +1,5
+                    </span>
+                    <span className="text-base sm:text-xl font-bold text-[#FAF6EE]">
+                      triệu/tháng dư ra
+                    </span>
+                  </motion.div>
+
+                  <p className="mt-4 text-xs text-[#E6D5B8]/80 italic">
+                    Minh họa: căn 2,5 tỷ, vay 70% = 1,75 tỷ × 7,2%/năm
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ================================================================
+            PHẦN 2: CHỌN THANH TOÁN – NHẬN ƯU ĐÃI
+        ================================================================ */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2C1F14] via-[#453120] to-[#2C1F14] border border-[#D6B56A]/65 shadow-2xl p-6 sm:p-8 lg:p-10 text-[#F4ECDD]"
+        >
+          <GeometricPatternOverlay variant="lattice" tone="dark" opacityClass="opacity-[0.08]" />
+
+          <div className="relative z-10">
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-9 border-b border-[#CDB083]/25">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B56A] mb-2">
+                  <BadgePercent className="w-3.5 h-3.5 text-[#D6B56A]" />
+                  <span>Phương Án Thanh Toán Linh Hoạt</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold text-[#FAF6EE] tracking-tight leading-tight">
+                  CHỌN THANH TOÁN – NHẬN ƯU ĐÃI
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E6D5B8] italic mt-1.5">
+                  Tổng chiết khấu = chiết khấu thanh toán + 1,5% ưu đãi mở bán
+                </p>
+              </div>
+
+              <a
+                href={PROJECT_DETAILS.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#D6B56A]/70 bg-[#24180F]/60 hover:bg-[#D6B56A] hover:text-[#2C1F14] text-[#F0D48C] font-semibold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer"
+              >
+                <span>Nhận Bảng Tính Chiết Khấu</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            {/* 4 Payment Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
+              {PAYMENT_OPTIONS.map((option, idx) => (
+                <motion.a
+                  key={option.id}
+                  href={PROJECT_DETAILS.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: idx * 0.09 }}
+                  whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                  className={`relative rounded-xl p-6 flex flex-col justify-between transition-shadow cursor-pointer group ${
+                    option.featured
+                      ? 'bg-gradient-to-b from-[#E5BF6E] via-[#D8AC53] to-[#C8973E] text-[#2C1F14] border-2 border-[#F8E4A8] shadow-xl shadow-black/30'
+                      : 'bg-[#2B1D12]/90 text-[#F4ECDD] border border-[#D6B56A]/45 hover:border-[#F0D48C] shadow-lg hover:shadow-2xl'
+                  }`}
+                >
+                  {/* Floating Best Badge */}
+                  {option.badge && (
+                    <span className="absolute -top-3.5 left-5 px-4 py-1 rounded-full bg-[#24180F] text-[#F0D48C] border border-[#F0D48C]/60 text-[10px] font-bold uppercase tracking-[0.18em] shadow-md">
+                      {option.badge}
+                    </span>
+                  )}
+
+                  <div className="mb-8">
+                    <h4
+                      className={`text-lg sm:text-xl font-bold leading-snug mb-3 ${
+                        option.featured ? 'text-[#24180F]' : 'text-[#FAF6EE] group-hover:text-[#F0D48C] transition-colors'
+                      }`}
+                    >
+                      {option.title}
+                    </h4>
+                    <p
+                      className={`text-xs sm:text-sm leading-relaxed ${
+                        option.featured ? 'text-[#3F2E1F] font-medium' : 'text-[#E6D5B8]/85'
+                      }`}
+                    >
+                      {option.desc}
+                    </p>
+                  </div>
+
+                  <div>
+                    <div
+                      className={`text-xs font-bold mb-2 pb-2 border-b ${
+                        option.featured
+                          ? 'text-[#2C1F14] border-[#3F2E1F]/20'
+                          : 'text-[#FAF6EE] border-[#CDB083]/20'
+                      }`}
+                    >
+                      {option.paymentDiscount}
+                    </div>
+                    <div
+                      className={`font-serif text-4xl sm:text-5xl font-bold tracking-tight tabular-nums leading-none mt-3 ${
+                        option.featured ? 'text-[#24180F]' : 'text-[#F0D48C]'
+                      }`}
+                    >
+                      {option.totalDiscount}
+                    </div>
+                    <span
+                      className={`block text-xs mt-1.5 font-medium ${
+                        option.featured ? 'text-[#3F2E1F]' : 'text-[#E6D5B8]/80'
+                      }`}
+                    >
+                      tổng chiết khấu
+                    </span>
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ================================================================
+            PHẦN 3: MUA ĐƯỢC NHÀ – ĐÓN LỘC ARA (Kèm hình ảnh VinFast VF7)
+        ================================================================ */}
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#2C1F14] via-[#453120] to-[#2C1F14] border border-[#D6B56A]/65 shadow-2xl p-6 sm:p-8 lg:p-10 text-[#F4ECDD]"
+        >
+          <GeometricPatternOverlay variant="arch" tone="dark" opacityClass="opacity-[0.09]" />
+
+          <div className="relative z-10">
+            {/* Compact Header Row */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-7 border-b border-[#CDB083]/25">
+              <div>
+                <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B56A] mb-2">
+                  <Trophy className="w-3.5 h-3.5 text-[#D6B56A]" />
+                  <span>Chương Trình Tri Ân Đặc Biệt</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-semibold text-[#FAF6EE] tracking-tight leading-tight">
+                  MUA ĐƯỢC NHÀ – ĐÓN LỘC ARA
+                </h3>
+                <p className="text-xs sm:text-sm text-[#E6D5B8] italic mt-1.5">
+                  Chương trình tri ân bốc thăm cho 200 căn ký HĐMB đầu tiên
+                </p>
+              </div>
+
+              <a
+                href={PROJECT_DETAILS.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D6B56A] via-[#E5C77B] to-[#C9A04F] hover:brightness-110 text-[#2C1F14] font-bold text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 cursor-pointer"
+              >
+                <span>Đăng Ký Giữ Mã Dự Thưởng</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            {/* 2-Column Compact Visual & Prize Structure Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+              {/* Left Column: New Cool VinFast VF7 Showcase + Golden Odds Highlight Card */}
+              <div className="lg:col-span-6 flex flex-col gap-5">
+                {/* VinFast VF7 Grand Prize Image */}
+                <motion.div
+                  whileHover={{ scale: 1.01 }}
+                  transition={{ duration: 0.3 }}
+                  onClick={() =>
+                    onOpenImageModal?.(
+                      vf7PrizeImg,
+                      'Giải Đặc Biệt: Ô tô VinFast VF7',
+                      'Chương trình Mua Được Nhà – Đón Lộc ARA dành cho 200 căn ký HĐMB đầu tiên'
+                    )
+                  }
+                  className="relative rounded-xl overflow-hidden border border-[#D6B56A]/60 shadow-2xl bg-[#1A110B] aspect-16/9 group cursor-pointer"
+                >
+                  <img
+                    src={vf7PrizeImg}
+                    alt="Giải Đặc Biệt Ô tô VinFast VF7 - Chương trình Mua Được Nhà Đón Lộc Khu Đô Thị Ara"
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#24180F]/95 via-[#24180F]/15 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
+                    <div>
+                      <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F0D48C]">
+                        Giải Đặc Biệt · 01 Xe
+                      </span>
+                      <div className="font-serif text-xl sm:text-2xl font-semibold text-[#FAF6EE] leading-tight">
+                        Ô tô VinFast VF7
+                      </div>
+                    </div>
+                    <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-[#2C1F14]/85 border border-[#D6B56A]/60 text-[11px] font-semibold text-[#F0D48C] backdrop-blur-sm">
+                      Giải Nhất: VinFast VF3
+                    </span>
+                  </div>
+                </motion.div>
+
+                {/* Golden Highlight Card */}
+                <div className="rounded-xl bg-gradient-to-br from-[#E2BC6B] via-[#D6AA51] to-[#C6953D] text-[#2C1F14] p-5 sm:p-6 shadow-lg border border-[#F5DF9E]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-1">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#3F2E1F] mb-1">
+                      <Gift className="w-4 h-4 text-[#2C1F14]" />
+                      <span>Cứ 2 căn</span>
+                    </div>
+                    <div className="font-serif text-3xl sm:text-4xl font-bold text-[#2C1F14] leading-none">
+                      có 1 giải
+                    </div>
+                    <p className="text-xs font-semibold text-[#3F2E1F] mt-2.5">
+                      100 giải · 200 mã dự thưởng · mỗi căn 1 mã
+                    </p>
+                  </div>
+
+                  <div className="sm:border-l border-[#3F2E1F]/25 sm:pl-5 pt-3 sm:pt-0 border-t sm:border-t-0">
+                    <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-[#3F2E1F]/85 mb-0.5">
+                      Tổng giá trị giải
+                    </span>
+                    <div className="font-serif text-2xl sm:text-3xl font-bold text-[#2C1F14] tabular-nums whitespace-nowrap">
+                      2,394 tỷ đồng
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Clean 7-Tier Prize Structure Table */}
+              <div className="lg:col-span-6 flex flex-col justify-between">
+                <div className="overflow-hidden rounded-xl border border-[#D6B56A]/45 shadow-lg bg-[#2C1F14]/70 flex-1 flex flex-col">
+                  <table className="w-full text-left border-collapse flex-1">
+                    <thead>
+                      <tr className="bg-[#F0D48C] text-[#2C1F14] text-xs font-bold uppercase tracking-wider">
+                        <th className="py-3.5 px-4 sm:px-5">Hạng giải</th>
+                        <th className="py-3.5 px-3 text-center">SL</th>
+                        <th className="py-3.5 px-4 sm:px-5 text-right">Giá trị mỗi giải</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-xs sm:text-sm divide-y divide-[#CDB083]/15">
+                      {LUCKY_DRAW_PRIZES.map((item, index) => (
+                        <tr
+                          key={item.rank}
+                          className={
+                            index % 2 === 0
+                              ? 'bg-[#4E3622]/70 hover:bg-[#5B4028]/85 transition-colors'
+                              : 'bg-[#342316]/80 hover:bg-[#46301F]/85 transition-colors'
+                          }
+                        >
+                          <td
+                            className={`py-3 px-4 sm:px-5 ${
+                              item.highlight
+                                ? 'font-bold text-[#F0D48C]'
+                                : 'font-medium text-[#F4ECDD]'
+                            }`}
+                          >
+                            {item.rank}
+                          </td>
+                          <td
+                            className={`py-3 px-3 text-center tabular-nums ${
+                              item.highlight
+                                ? 'font-bold text-[#F0D48C]'
+                                : 'font-semibold text-[#E6D5B8]'
+                            }`}
+                          >
+                            {item.qty}
+                          </td>
+                          <td
+                            className={`py-3 px-4 sm:px-5 text-right tabular-nums ${
+                              item.highlight
+                                ? 'font-bold text-[#F0D48C]'
+                                : 'font-semibold text-[#FAF6EE]'
+                            }`}
+                          >
+                            {item.value}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr className="bg-[#24180F] border-t border-[#D6B56A]/45 text-xs sm:text-sm font-bold text-[#F0D48C]">
+                        <td className="py-3.5 px-4 sm:px-5 uppercase tracking-wider text-[11px]">
+                          Tổng cộng cơ cấu giải
+                        </td>
+                        <td className="py-3.5 px-3 text-center tabular-nums">100</td>
+                        <td className="py-3.5 px-4 sm:px-5 text-right tabular-nums">2,394 tỷ đồng</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

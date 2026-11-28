@@ -43,7 +43,8 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
                 <div className="relative z-10 w-full flex justify-center">
                   <img
                     src="/assets/aistudio/dung_cutout_clean.png"
-                    alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh Khu đô thị ARA"
+                    alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh chuyên gia tư vấn dự án Khu Đô Thị Ara"
+                    decoding="async"
                     className="w-full max-w-[340px] sm:max-w-[400px] h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(20,12,6,0.65)] hover:scale-[1.02] transition-transform duration-500"
                   />
 
@@ -70,9 +71,9 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
               </div>
 
               <div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight font-serif text-[#F4ECDD] leading-tight">
+                <p className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight font-serif text-[#F4ECDD] leading-tight">
                   PHẠM VĂN DŨNG
-                </h1>
+                </p>
                 <p className="text-base sm:text-lg text-[#D6B56A] font-medium mt-2 flex items-center gap-3">
                   <span className="w-8 h-px bg-[#D6B56A]"></span>
                   <span>Phó Phòng Kinh Doanh – Khu đô thị ARA</span>

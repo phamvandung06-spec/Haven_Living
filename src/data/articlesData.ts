@@ -190,7 +190,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     ],
     keyTakeaways: [
       'Căn nhà phố 1 trệt 2 lầu hoàn thiện giá tham chiếu 2,5 tỷ đồng — vốn tự có ban đầu chỉ từ 30% (~750 triệu đồng).',
-      'Gói hỗ trợ tài chính cố định lãi suất 7,2%/năm trong suốt 2 năm đầu tiên, thời hạn vay lên đến 20 – 25 năm.',
+      'Gói hỗ trợ tài chính cố định lãi suất 7,2%/năm trong 2 năm đầu tiên và ân hạn nợ gốc trong 36 tháng, thời hạn vay lên đến 20 – 25 năm.',
       'Chính sách chiết khấu 5% – 10% kết hợp cam kết thuê lại 2 năm (10 – 15 triệu/tháng) giúp tối ưu dòng tiền ngay khi nhận nhà.',
     ],
     sections: [
@@ -207,22 +207,22 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         ],
       },
       {
-        heading: '2. Ưu đãi lãi suất cố định 7,2%/năm trong 2 năm đầu: Xóa tan áp lực tài chính',
+        heading: '2. Ưu đãi lãi suất cố định 7,2%/năm và ân hạn nợ gốc 36 tháng: Xóa tan áp lực tài chính',
         paragraphs: [
-          'Điểm cộng lớn nhất trong chính sách bán hàng Khu đô thị ARA là gói hỗ trợ lãi suất cố định 7,2%/năm xuyên suốt 24 tháng đầu tiên. Với mức lãi suất ưu đãi này, chi phí trả lãi cho khoản vay 1,75 tỷ đồng chỉ khoảng 10,5 triệu đồng/tháng — một con số cực kỳ dễ thở và dễ dàng hoạch định dòng tiền cố định cho gia đình.',
-          'Nếu lựa chọn kỳ hạn vay 20 năm theo phương thức dư nợ giảm dần, tổng gốc và lãi hàng tháng trong giai đoạn ưu đãi dao động khoảng 17,8 triệu đồng/tháng và giảm dần đều qua từng kỳ thanh toán.',
+          'Điểm cộng lớn nhất trong chính sách bán hàng Khu đô thị ARA là gói hỗ trợ lãi suất cố định 7,2%/năm xuyên suốt 24 tháng đầu tiên kết hợp ân hạn nợ gốc trong 36 tháng. Nhờ không phải trả gốc trong suốt 3 năm đầu, chi phí trả lãi cho khoản vay 1,75 tỷ đồng chỉ là 10,5 triệu đồng/tháng — cực kỳ nhẹ nhàng và dễ hoạch định dòng tiền.',
+          'Từ tháng thứ 37 trở đi, khi kết thúc giai đoạn ân hạn gốc 36 tháng, khách hàng mới bắt đầu trả gốc đều theo số tháng còn lại của kỳ hạn vay cùng tiền lãi tính trên dư nợ giảm dần.',
         ],
         highlightBox: {
-          title: 'Dòng tiền cho thuê hỗ trợ trực tiếp nghĩa vụ trả ngân hàng',
+          title: 'Dòng tiền cho thuê vượt cả tiền lãi vay trong 2 năm đầu',
           content:
-            'Khi kết hợp chính sách chủ đầu tư cam kết thuê lại trong 2 năm với mức thu nhập ổn định 10 – 15 triệu đồng/tháng, khoản tiền thuê gần như bù đắp toàn bộ phần lãi vay hàng tháng trong 2 năm đầu tiên!',
+            'Với tiền lãi 10,5 triệu đồng/tháng (ân hạn gốc 0 đ) và chính sách chủ đầu tư cam kết thuê lại 12 triệu đồng/tháng trong 2 năm đầu, nhà đầu tư không chỉ không phải bù thêm tiền mà còn dư dòng tiền thụ động khoảng 1,5 triệu đồng/tháng!',
         },
       },
       {
         heading: '3. Đặc quyền chiết khấu 5% – 10% cho khách hàng thanh toán sớm',
         paragraphs: [
           'Đối với khách hàng có sẵn nguồn tài chính nhàn rỗi và lựa chọn phương thức thanh toán nhanh, Khu đô thị ARA áp dụng mức chiết khấu trực tiếp hấp dẫn từ 5% đến 10% trên giá trị hợp đồng. Mức tiết kiệm ngay lập tức từ 125 triệu đến 250 triệu đồng giúp gia tăng biên độ an toàn và tỷ suất lợi nhuận ngay tại thời điểm xuống tiền.',
-          'Quý khách có thể trải nghiệm trực tiếp Công cụ Dự Tính Dòng Tiền & Khoản Vay ngay tại mục Chính Sách Bán Hàng trên website hoặc liên hệ Hotline 0972.114.877 để nhận bảng tính lịch trả nợ chi tiết theo từng mã căn.',
+          'Đặc biệt, 200 khách hàng ký HĐMB đầu tiên còn được tham gia chương trình tri ân bốc thăm "Mua Được Nhà – Đón Lộc ARA" với cơ cấu 100 giải thưởng tổng trị giá 2,394 tỷ đồng (Giải Đặc Biệt là ô tô VinFast VF7). Quý khách vui lòng liên hệ Hotline hoặc Zalo 0972.114.877 để nhận bảng tính lịch trả nợ chi tiết theo từng mã căn.',
         ],
       },
     ],

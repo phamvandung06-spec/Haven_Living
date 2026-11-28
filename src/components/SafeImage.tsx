@@ -49,9 +49,10 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       )}
       <img
         src={src}
-        alt={alt}
+        alt={alt || 'Phối cảnh dự án Khu Đô Thị Ara'}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={props.loading ?? 'lazy'}
+        decoding="async"
         onLoad={() => setIsLoading(false)}
         onError={() => {
           setHasError(true);

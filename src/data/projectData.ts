@@ -15,7 +15,6 @@ import progress3Img from '../assets/images/regenerated_image_1794292410330.jpg';
 import progress4Img from '../assets/images/regenerated_image_1793264411827.jpg';
 import progress5Img from '../assets/images/regenerated_image_1794292413388.jpg';
 import progress6Img from '../assets/images/regenerated_image_1793264414471.jpg';
-import masterPlanImg from '../assets/images/regenerated_image_1795668469581.jpg';
 
 export interface GalleryItem {
   id: string;
@@ -39,15 +38,17 @@ export const PROJECT_DETAILS = {
   slogan: 'Khu Đô Thị Sinh Thái – Kiến Tạo Giá Trị Sống',
   tagline: 'Không gian sống xanh lý tưởng với quy hoạch bài bản, hạ tầng đồng bộ và tiềm năng tăng trưởng bền vững',
   developer: 'Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh',
-  location: 'TP. Hồ Chí Minh',
+  location: 'Mặt tiền trục ĐT741 – NE3, liền kề KCN VSIP 2 & Vành Đai 4, TP. Hồ Chí Minh',
   scale: '193.319,7 m² (19,3 ha)',
   totalProducts: '1.305 sản phẩm',
-  productTypes: 'Nhà phố hoàn thiện (1 trệt 2 lầu), Shophouse thương mại, Nhà ở xã hội',
+  productTypes: 'Nhà phố hoàn thiện (1 trệt 2 lầu), Shophouse thương mại, Nhà ở xã hội thấp tầng (310 căn)',
   landArea: 'Đa dạng từ 60m² – 100m² (linh hoạt tới 120m²)',
   houseSpec: 'Nhà 1 trệt 2 lầu bàn giao hoàn thiện',
   expectedPrice: 'Chỉ từ 2,5 Tỷ đồng / căn nhà phố 1 trệt 2 lầu hoàn thiện',
   constructionDensity: '48% – 59,5% (dành tối đa diện tích cho cảnh quan cây xanh và tiện ích sinh thái)',
-  legalStatus: 'Hoàn thiện minh bạch, sổ hồng sở hữu lâu dài',
+  legalStatus: 'Quy hoạch chi tiết 1/500, giấy phép xây dựng đầy đủ, sổ hồng riêng sở hữu lâu dài',
+  internalAmenitiesSummary: 'Công viên sinh thái trung tâm, đại lộ shophouse thương mại, trường mầm non nội khu, khu vui chơi trẻ em, sân thể thao đa năng, an ninh 24/7',
+  handoverTime: 'Hạ tầng hoàn thiện 100% · Bàn giao nhà dự kiến theo phân khu từ Quý IV/2026 – 2027',
   infrastructure: 'Điện âm 100%, nước máy tiêu chuẩn đô thị, đường trải nhựa 12m – 22m, vỉa hè rộng rợp bóng cây xanh',
   hotline: '0972 114 877',
   hotlineDisplay: '0972.114.877',
@@ -98,8 +99,8 @@ export const SALES_POLICIES = [
   },
   {
     id: 3,
-    title: 'Hỗ Trợ Lãi Suất 7,2%/Năm Cố Định',
-    desc: 'Gói hỗ trợ tài chính đặc biệt cố định lãi suất chỉ 7,2%/năm trong 2 năm đầu tiên, xóa tan nỗi lo biến động lãi suất thị trường.',
+    title: 'Hỗ Trợ Lãi Suất 7,2%/Năm Cố Định & Ân Hạn Gốc 36 Tháng',
+    desc: 'Gói hỗ trợ tài chính đặc biệt cố định lãi suất chỉ 7,2%/năm trong 2 năm đầu tiên kết hợp ân hạn nợ gốc trong 36 tháng, giúp nhẹ gánh tài chính tối đa.',
     badge: 'An tâm tài chính',
     icon: 'TrendingDown',
   },
@@ -268,25 +269,29 @@ export const MAP_IMAGES = {
   overviewBanner: overviewBannerImg,
   locationMap: locationMapImg,
   amenitiesMap: amenitiesMapImg,
-  masterPlan: masterPlanImg,
+  masterPlan: '/assets/aistudio/So____ARA_a55bd82d.jpg',
   policyBanner: 'https://diaocachau.com.vn/media/uploads/uploads/chatgpt%20image%2010_20_04%2011%20thg%207,%202026.png',
 };
 
 export const FAQ_LIST = [
   {
-    q: 'Dự án Khu đô thị ARA đã có đầy đủ pháp lý chưa?',
-    a: 'Dự án đã hoàn thiện pháp lý minh bạch, được cơ quan nhà nước có thẩm quyền phê duyệt chính thức. Toàn bộ hạ tầng điện âm, nước máy, đường giao thông đã hoàn thiện và đủ điều kiện pháp lý chuyển nhượng với sổ hồng riêng sở hữu lâu dài.',
+    q: 'Vị trí Khu Đô Thị Ara ở đâu và kết nối giao thông như thế nào?',
+    a: 'Khu Đô Thị Ara tọa lạc tại mặt tiền trục giao thông huyết mạch ĐT741 và đường NE3 (lộ giới 22m), liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3 thuộc khu vực phát triển năng động của TP. Hồ Chí Minh. Từ dự án chỉ mất khoảng 5 phút đến KCN VSIP 2, 8 phút đến Thành phố Mới và kết nối trực tiếp tuyến Vành Đai 4 liên kết 5 tỉnh thành vùng kinh tế trọng điểm phía Nam.',
   },
   {
-    q: 'Mức giá 2,5 tỷ đồng đã bao gồm nhà xây dựng hoàn thiện chưa?',
-    a: 'Đúng vậy. Mức giá chỉ từ 2,5 tỷ đồng là mức giá trọn gói cho căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện cơ bản từ ngoài vào trong, vật liệu xây dựng cao cấp, sẵn sàng dọn vào ở hoặc cho thuê sinh lời ngay.',
+    q: 'Pháp lý dự án Khu Đô Thị Ara đã hoàn thiện chưa, có sổ hồng riêng không?',
+    a: 'Dự án Khu Đô Thị Ara (tên pháp lý: Khu nhà ở Bình Minh) đã hoàn thiện đầy đủ bộ hồ sơ pháp lý gồm phê duyệt quy hoạch chi tiết tỷ lệ 1/500, giấy phép xây dựng và nghiệm thu hạ tầng kỹ thuật điện âm – nước máy – đường nhựa 12m–22m. Toàn bộ sản phẩm nhà phố và shophouse được cấp sổ hồng riêng từng căn, sở hữu lâu dài theo quy định pháp luật.',
   },
   {
-    q: 'Chính sách cam kết thuê lại 2 năm được thực hiện như thế nào?',
-    a: 'Ngay sau khi nhận bàn giao nhà, khách hàng có thể ký hợp đồng ủy thác cho thuê với chủ đầu tư để nhận dòng tiền thụ động ổn định cam kết từ 10 - 15 triệu/tháng trong suốt 24 tháng liên tục.',
+    q: 'Giá bán Khu Đô Thị Ara là bao nhiêu và đã bao gồm nhà hoàn thiện chưa?',
+    a: 'Giá bán dự kiến tại Khu Đô Thị Ara chỉ từ 2,5 tỷ đồng/căn, đã bao gồm đất và nhà phố xây sẵn kết cấu 1 trệt 2 lầu bàn giao hoàn thiện đồng bộ mặt ngoài cùng vật liệu tiêu chuẩn cao. Khách hàng mua đợt đầu còn được hưởng tổng chiết khấu lên đến 7,5% khi thanh toán nhanh 70% và cơ hội bốc thăm trúng ô tô VinFast VF7, VF3.',
   },
   {
-    q: 'Ngân hàng nào bảo lãnh và cho vay tại Khu đô thị ARA?',
-    a: 'Dự án có sự đồng hành của các ngân hàng thương mại uy tín hàng đầu, hỗ trợ cho vay tối đa 70% giá trị hợp đồng trong thời hạn lên đến 20 - 25 năm, cùng chính sách ưu đãi lãi suất chỉ 7,2%/năm cố định trong 2 năm đầu.',
+    q: 'Chính sách vay ngân hàng và cam kết thuê lại tại Khu Đô Thị Ara ra sao?',
+    a: 'Ngân hàng đối tác Vietbank hỗ trợ cho vay lên đến 70% giá trị hợp đồng với lãi suất cố định 7,2%/năm trong 24 tháng đầu và ân hạn nợ gốc tới 36 tháng. Đặc biệt, 50 căn đầu tiên được áp dụng chính sách cam kết thuê lại 12 triệu đồng/tháng trong 24 tháng (vượt mức tiền lãi khoảng 10,5 triệu/tháng, dư dòng tiền +1,5 triệu/tháng cho căn minh họa 2,5 tỷ).',
+  },
+  {
+    q: 'Chủ đầu tư Khu Đô Thị Ara là ai và thời gian bàn giao dự kiến khi nào?',
+    a: 'Chủ đầu tư dự án Khu Đô Thị Ara là Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh. Hiện toàn bộ hạ tầng giao thông trải nhựa, điện âm 100%, cây xanh và cảnh quan đã hiện hữu thực tế tại công trường; các dãy nhà phố đang thi công khẩn trương để bàn giao theo từng phân khu dự kiến từ Quý IV/2026 đến năm 2027.',
   },
 ];

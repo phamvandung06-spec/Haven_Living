@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ isArticlePage = false, onNavigat
     { href: '#tong-quan', label: 'Tổng quan quy mô 19,3 ha' },
     { href: '#vi-tri', label: 'Vị trí kết nối ĐT741 & Vành Đai 4' },
     { href: '#tien-ich', label: 'Hệ sinh thái tiện ích xanh' },
-    { href: '#mat-bang', label: 'Mặt bằng quy hoạch Khu Đô Thị ARA' },
+    { href: '#mat-bang', label: 'Mặt bằng tổng thể Khu Đô Thị Ara' },
     { href: '#chinh-sach', label: 'Chính sách ưu đãi & gói vay 7,2%' },
     { href: '#tien-do', label: 'Hình ảnh thực tế hạ tầng điện âm' },
     { href: '#tin-tuc', label: 'Tin tức & Bài viết dự án ARA' },
@@ -42,7 +42,9 @@ export const Footer: React.FC<FooterProps> = ({ isArticlePage = false, onNavigat
             <div className="flex items-center gap-3">
               <img
                 src="/assets/aistudio/Logo_Ara_5db23274.png"
-                alt="Logo Khu Đô Thị ARA"
+                alt="Logo chính thức dự án Khu Đô Thị Ara TP. Hồ Chí Minh"
+                loading="lazy"
+                decoding="async"
                 className="h-16 sm:h-20 w-auto object-contain"
               />
             </div>

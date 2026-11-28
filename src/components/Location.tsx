@@ -33,17 +33,17 @@ export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
       <GeometricPatternOverlay variant="compass" tone="light" opacityClass="opacity-[0.18]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        {/* Section Header + AI Overview Direct Answer */}
+        <div className="max-w-4xl mx-auto text-center mb-14">
           <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
             Tâm Điểm Kết Nối Hạ Tầng
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Vị Trí Đắc Địa – Đón Đầu Làn Sóng Hạ Tầng Đột Phá
+            Vị Trí Khu Đô Thị Ara Ở Đâu?
           </h2>
-          <p className="mt-4 text-[#66513D] text-sm sm:text-base leading-relaxed text-balance">
-            Tọa lạc tại vị trí chiến lược ngay cửa ngõ giao thương năng động của TP. Hồ Chí Minh,
-            kết nối thông suốt đến các trung tâm đô thị hiện đại và các đại khu công nghiệp lớn.
+          <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE]/95 border border-[#CDB083] rounded-xl p-5 text-left shadow-xs">
+            <strong className="text-[#3F2E1F]">Vị trí Khu Đô Thị Ara</strong> tọa lạc ngay mặt tiền trục giao thông huyết mạch{' '}
+            <strong className="text-[#78572F]">ĐT741 và đường NE3 rộng 22m</strong>, liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3 thuộc khu vực phát triển trọng điểm của TP. Hồ Chí Minh. Từ dự án chỉ mất 5 phút đến VSIP 2, 8 phút tới Thành phố Mới và kết nối trực tiếp đại lộ Vành Đai 4.
           </p>
         </div>
 
@@ -54,8 +54,8 @@ export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
             <div className="relative rounded-xl overflow-hidden shadow-lg border border-[#CDB083] bg-[#FAF6EE] group">
               <SafeImage
                 src={MAP_IMAGES.locationMap}
-                alt="Sơ đồ vị trí kết nối giao thông Khu Đô Thị ARA"
-                fallbackTitle="Sơ đồ vị trí dự án Khu Đô Thị ARA"
+                alt="Bản đồ vị trí Khu Đô Thị Ara kết nối trục ĐT741, Vành Đai 4 và KCN VSIP 2"
+                fallbackTitle="Sơ đồ vị trí dự án Khu Đô Thị Ara"
                 aspectRatioClass="aspect-16/10"
                 allowZoom={true}
                 onZoom={() =>

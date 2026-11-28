@@ -58,17 +58,16 @@ export const Amenities: React.FC<AmenitiesProps> = ({ onOpenImageModal }) => {
       <div className="absolute inset-0 ara-lattice-bg opacity-40 pointer-events-none"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-14">
+        {/* Section Header + AI Overview Direct Answer */}
+        <div className="max-w-4xl mx-auto text-center mb-14">
           <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
-            Hệ Thống Tiện Ích Đỉnh Cao
+            Hệ Thống Tiện Ích Nội Khu &amp; Ngoại Khu
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Tiện Ích Trọn Vẹn – Sống Xanh An Lành Từng Giây Phút
+            Tiện Ích Khu Đô Thị Ara Có Gì Nổi Bật?
           </h2>
-          <p className="mt-4 text-[#66513D] text-sm sm:text-base leading-relaxed text-balance">
-            Sở hữu vị trí chiến lược với mạng lưới tiện ích hiện hữu chỉ trong vài phút di chuyển,
-            kết hợp hoàn mỹ cùng các tiện ích sinh thái nội khu khép kín hiện đại.
+          <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE] border border-[#CDB083]/80 rounded-xl p-5 text-left shadow-xs">
+            <strong className="text-[#3F2E1F]">Hệ thống tiện ích Khu Đô Thị Ara</strong> tích hợp trọn vẹn mô hình đô thị xanh khép kín với công viên sinh thái trung tâm, đại lộ shophouse thương mại, trường mầm non nội khu, khu vui chơi trẻ em, sân thể thao đa năng và hạ tầng điện âm an ninh 24/7. Chỉ 3 – 8 phút di chuyển kết nối ngay KCN VSIP 2, Thành phố Mới, AEON Mall và bệnh viện lớn.
           </p>
 
           {/* Interactive Toggle Tabs */}

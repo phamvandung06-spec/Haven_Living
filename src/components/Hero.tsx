@@ -43,8 +43,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
           >
             <SafeImage
               src={slide.url}
-              alt={slide.title}
+              alt={`${slide.title} - Phối cảnh tổng thể Khu Đô Thị Ara`}
               fallbackTitle={slide.title}
+              loading={index === 0 ? 'eager' : 'lazy'}
               className="w-full h-full object-cover scale-105 transition-transform duration-10000"
             />
             {/* Warm deep earth & bronze architectural scrims */}
@@ -63,10 +64,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
               Kiến Tạo Giá Trị Sống
             </span>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-[#F4ECDD] leading-[1.06] font-serif text-balance drop-shadow-sm">
-              KHU ĐÔ THỊ <br />
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-semibold tracking-tight text-[#F4ECDD] leading-[1.08] font-serif text-balance drop-shadow-sm">
+              Khu Đô Thị{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F4ECDD] via-[#D6B56A] to-[#CDB083]">
-                ARA
+                Ara
+              </span>
+              <span className="sr-only"> - </span>
+              <span className="block mt-2.5 text-xl sm:text-2xl md:text-[28px] font-medium text-[#E6D5B8] tracking-normal leading-snug">
+                Thông Tin Quy Hoạch, Vị Trí &amp; Bảng Giá
               </span>
             </h1>
 
@@ -106,7 +111,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
             <div className="relative rounded-xl overflow-hidden shadow-2xl border border-[#CDB083]/40 bg-[#2C1F14] group transition-all duration-300 hover:border-[#D6B56A]">
               <SafeImage
                 src={currentSlide.url}
-                alt={currentSlide.title}
+                alt={`${currentSlide.title} - Hình ảnh thực tế & phối cảnh Khu Đô Thị Ara`}
                 fallbackTitle={currentSlide.title}
                 aspectRatioClass="aspect-4/3"
                 className="w-full h-80 sm:h-96 object-cover"
@@ -161,7 +166,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
                 >
                   <SafeImage
                     src={slide.url}
-                    alt={slide.title}
+                    alt={`${slide.title} - Góc nhìn ${idx + 1} Khu Đô Thị Ara`}
                     fallbackTitle={`Góc ${idx + 1}`}
                     aspectRatioClass="h-full"
                     className="w-full h-full object-cover"

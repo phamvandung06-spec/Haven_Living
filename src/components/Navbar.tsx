@@ -62,7 +62,8 @@ export const Navbar: React.FC<NavbarProps> = ({ isArticlePage = false, onNavigat
           >
             <img
               src="/assets/aistudio/Logo_Ara_5db23274.png"
-              alt="Logo Khu Đô Thị ARA"
+              alt="Logo Khu Đô Thị Ara - Kiến Tạo Giá Trị Sống"
+              decoding="async"
               className="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </a>

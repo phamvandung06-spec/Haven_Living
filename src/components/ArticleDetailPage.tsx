@@ -24,11 +24,11 @@ interface ArticleDetailPageProps {
 }
 
 const DEFAULT_SEO = {
-  title: 'Khu Đô Thị ARA – Quy Mô 19,3ha Với 1.305 Sản Phẩm Cao Cấp',
+  title: 'Khu Đô Thị Ara - Bảng Giá, Vị Trí, Mặt Bằng & Pháp Lý Mới Nhất 2026',
   description:
-    'Khu đô thị ARA quy mô 19,3ha tại TP.HCM với 1.305 sản phẩm cao cấp. Không gian sống hiện đại, tiện ích đồng bộ, tiềm năng sinh lời cao. Xem ngay bảng giá!',
-  url: 'https://www.khudothiara.com.vn',
-  image: '/assets/aistudio/2A2_6dabf726.png',
+    'Khu Đô Thị Ara: vị trí đắc địa, quy hoạch 19,3 ha đồng bộ tiện ích, pháp lý minh bạch, bảng giá & chính sách ưu đãi mới nhất 2026. Hotline: 0972.114.877!',
+  url: 'https://www.khudothiara.com.vn/',
+  image: '/assets/aistudio/_nh___i_di_n_web_fa707f2d.png',
 };
 
 function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
