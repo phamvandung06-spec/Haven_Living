@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PROJECT_DETAILS } from '../data/projectData';
 import { GeometricPatternOverlay } from './ArchitecturalPatterns';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface PersonalProfileProps {
   onOpenConsultModal: () => void;
@@ -42,8 +43,11 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
                 {/* Cutout portrait */}
                 <div className="relative z-10 w-full flex justify-center">
                   <img
-                    src="/assets/aistudio/dung_cutout_clean.png"
-                    alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh chuyên gia tư vấn dự án Khu Đô Thị Ara"
+                    src="/images/chuyen-gia-tu-van-ara-pham-van-dung.webp"
+                    alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh chuyên gia tư vấn dự án Khu Đô Thị ARA Bình Minh"
+                    width={400}
+                    height={500}
+                    fetchPriority="high"
                     decoding="async"
                     className="w-full max-w-[340px] sm:max-w-[400px] h-auto object-contain filter drop-shadow-[0_20px_35px_rgba(20,12,6,0.65)] hover:scale-[1.02] transition-transform duration-500"
                   />
@@ -111,6 +115,7 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
+                  onClick={() => trackSeoEvent('click_hotline', { source_section: 'personal_profile' })}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs uppercase tracking-wider bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] text-[#FAF6EE] shadow-lg shadow-black/25 transition-all hover:brightness-110"
                 >
                   <Phone className="w-4 h-4 text-[#F4ECDD]" />
@@ -120,7 +125,8 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
                 <a
                   href={PROJECT_DETAILS.zaloUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  onClick={() => trackSeoEvent('click_zalo', { source_section: 'personal_profile' })}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs uppercase tracking-wider bg-[#2C1F14] hover:bg-[#4A3522] text-[#F4ECDD] border border-[#CDB083]/50 shadow-md transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-[#D6B56A]" />
@@ -131,6 +137,7 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
                   href={PROJECT_DETAILS.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackSeoEvent('click_zalo', { source_section: 'personal_profile_consult' })}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs uppercase tracking-wider bg-[#F4ECDD]/10 hover:bg-[#F4ECDD]/20 text-[#F4ECDD] border border-[#F4ECDD]/30 transition-colors cursor-pointer"
                 >
                   <span>Nhận Tư Vấn Trực Tiếp</span>

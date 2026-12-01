@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Trees, Image as ImageIcon, ZoomIn } from 'lucide-react';
+import { Trees, ZoomIn } from 'lucide-react';
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackTitle?: string;
@@ -10,16 +10,16 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 
 export const SafeImage: React.FC<SafeImageProps> = ({
   src,
-  alt = 'Khu Đô Thị ARA',
+  alt = 'Hình ảnh dự án Khu Đô Thị ARA Bình Minh',
   fallbackTitle,
   allowZoom = false,
   onZoom,
   aspectRatioClass = 'aspect-video',
   className = '',
+  loading,
   ...props
 }) => {
   const [hasError, setHasError] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
 
   if (hasError || !src) {
     return (
@@ -34,7 +34,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
           {fallbackTitle || alt}
         </p>
         <span className="relative z-10 text-[#D6B56A] text-xs mt-1 font-medium">
-          Khu Đô Thị ARA
+          Khu Đô Thị ARA Bình Minh
         </span>
       </div>
     );
@@ -42,22 +42,13 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   return (
     <div className={`relative group overflow-hidden ${className}`}>
-      {isLoading && (
-        <div className="absolute inset-0 bg-[#3F2E1F]/25 backdrop-blur-xs animate-pulse flex items-center justify-center z-10">
-          <ImageIcon className="w-6 h-6 text-[#9A7340]/60" />
-        </div>
-      )}
       <img
         src={src}
-        alt={alt || 'Phối cảnh dự án Khu Đô Thị Ara'}
+        alt={alt}
         referrerPolicy="no-referrer"
-        loading={props.loading ?? 'lazy'}
+        loading={loading ?? 'lazy'}
         decoding="async"
-        onLoad={() => setIsLoading(false)}
-        onError={() => {
-          setHasError(true);
-          setIsLoading(false);
-        }}
+        onError={() => setHasError(true)}
         className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
           allowZoom ? 'group-hover:scale-105 cursor-pointer' : ''
         }`}

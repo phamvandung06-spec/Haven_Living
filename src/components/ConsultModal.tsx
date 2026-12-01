@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send, Phone, CheckCircle, ShieldCheck } from 'lucide-react';
 import { PROJECT_DETAILS } from '../data/projectData';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface ConsultModalProps {
   isOpen: boolean;
@@ -49,6 +50,10 @@ export const ConsultModal: React.FC<ConsultModalProps> = ({ isOpen, onClose }) =
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
+      trackSeoEvent('submit_consult_form', {
+        source_section: 'consult_modal',
+        interest_type: interest,
+      });
     }, 600);
   };
 

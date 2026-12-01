@@ -8,6 +8,7 @@ import {
 import { MAP_IMAGES, PROJECT_DETAILS } from '../data/projectData';
 import { SafeImage } from './SafeImage';
 import { GeometricPatternOverlay } from './ArchitecturalPatterns';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface LocationProps {
   onOpenConsultModal: () => void;
@@ -39,11 +40,11 @@ export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
             Tâm Điểm Kết Nối Hạ Tầng
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Vị Trí Khu Đô Thị Ara Ở Đâu?
+            Vị Trí Khu Đô Thị ARA Bình Minh Ở Đâu?
           </h2>
           <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE]/95 border border-[#CDB083] rounded-xl p-5 text-left shadow-xs">
-            <strong className="text-[#3F2E1F]">Vị trí Khu Đô Thị Ara</strong> tọa lạc ngay mặt tiền trục giao thông huyết mạch{' '}
-            <strong className="text-[#78572F]">ĐT741 và đường NE3 rộng 22m</strong>, liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3 thuộc khu vực phát triển trọng điểm của TP. Hồ Chí Minh. Từ dự án chỉ mất 5 phút đến VSIP 2, 8 phút tới Thành phố Mới và kết nối trực tiếp đại lộ Vành Đai 4.
+            <strong className="text-[#3F2E1F]">Vị trí Khu Đô Thị ARA Bình Minh</strong> tọa lạc tại khu vực Chánh Phú Hòa, mặt tiền trục giao thông huyết mạch{' '}
+            <strong className="text-[#78572F]">ĐT741 và đường NE3 rộng 22m</strong>, liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3. Từ dự án di chuyển khoảng 5 phút đến VSIP 2, 8 phút tới Thành phố Mới và kết nối trực tiếp đại lộ Vành Đai 4.
           </p>
         </div>
 
@@ -54,15 +55,17 @@ export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
             <div className="relative rounded-xl overflow-hidden shadow-lg border border-[#CDB083] bg-[#FAF6EE] group">
               <SafeImage
                 src={MAP_IMAGES.locationMap}
-                alt="Bản đồ vị trí Khu Đô Thị Ara kết nối trục ĐT741, Vành Đai 4 và KCN VSIP 2"
-                fallbackTitle="Sơ đồ vị trí dự án Khu Đô Thị Ara"
+                alt="Bản đồ vị trí Khu Đô Thị ARA Bình Minh tại Chánh Phú Hòa kết nối trục ĐT741, Vành Đai 4 và KCN VSIP 2"
+                fallbackTitle="Sơ đồ vị trí dự án Khu Đô Thị ARA Bình Minh"
                 aspectRatioClass="aspect-16/10"
+                width={1200}
+                height={750}
                 allowZoom={true}
                 onZoom={() =>
                   onOpenImageModal(
                     MAP_IMAGES.locationMap,
-                    'Sơ đồ vị trí Khu Đô Thị ARA',
-                    'Vị trí chiến lược kết nối ĐT741 và Vành Đai 4'
+                    'Sơ đồ vị trí Khu Đô Thị ARA Bình Minh',
+                    'Sơ đồ minh họa vị trí kết nối ĐT741, NE3 và Vành Đai 4'
                   )
                 }
                 className="w-full h-full object-cover"
@@ -71,15 +74,15 @@ export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
               <div className="p-4 bg-[#FAF6EE] border-t border-[#CDB083]/70 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs sm:text-sm text-[#3F2E1F]">
                   <MapPin className="w-4 h-4 text-[#9A7340] shrink-0" />
-                  <span className="font-semibold">TP. Hồ Chí Minh</span>
+                  <span className="font-semibold">Chánh Phú Hòa, TP. Hồ Chí Minh</span>
                 </div>
                 <button
                   type="button"
                   onClick={() =>
                     onOpenImageModal(
                       MAP_IMAGES.locationMap,
-                      'Sơ đồ vị trí Khu Đô Thị ARA',
-                      'Vị trí chiến lược kết nối ĐT741 và Vành Đai 4'
+                      'Sơ đồ vị trí Khu Đô Thị ARA Bình Minh',
+                      'Sơ đồ minh họa vị trí kết nối ĐT741, NE3 và Vành Đai 4'
                     )
                   }
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3F2E1F] hover:bg-[#9A7340] text-xs font-semibold text-[#F4ECDD] transition-colors cursor-pointer"
@@ -135,6 +138,7 @@ export const Location: React.FC<LocationProps> = ({ onOpenImageModal }) => {
               href={PROJECT_DETAILS.zaloUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSeoEvent('click_zalo', { placement: 'location_site_visit' })}
               className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-full text-sm font-semibold bg-[#3F2E1F] hover:bg-[#9A7340] text-[#F4ECDD] transition-colors shadow-md cursor-pointer"
             >
               <span>Đăng Ký Đón Xe Tham Quan Vị Trí Thực Tế</span>

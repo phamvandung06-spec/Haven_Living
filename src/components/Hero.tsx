@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { PROJECT_DETAILS, GALLERY_ITEMS } from '../data/projectData';
 import { SafeImage } from './SafeImage';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface HeroProps {
   onOpenConsultModal: () => void;
@@ -43,9 +44,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
           >
             <SafeImage
               src={slide.url}
-              alt={`${slide.title} - Phối cảnh tổng thể Khu Đô Thị Ara`}
+              alt={slide.alt}
               fallbackTitle={slide.title}
               loading={index === 0 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : undefined}
+              width={slide.width}
+              height={slide.height}
               className="w-full h-full object-cover scale-105 transition-transform duration-10000"
             />
             {/* Warm deep earth & bronze architectural scrims */}
@@ -64,33 +68,34 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
               Kiến Tạo Giá Trị Sống
             </span>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-semibold tracking-tight text-[#F4ECDD] leading-[1.08] font-serif text-balance drop-shadow-sm">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-semibold tracking-tight text-[#F4ECDD] leading-[1.08] font-serif text-balance drop-shadow-sm">
               Khu Đô Thị{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F4ECDD] via-[#D6B56A] to-[#CDB083]">
-                Ara
+                ARA Bình Minh
               </span>
-              <span className="sr-only"> - </span>
+              <span className="sr-only"> – </span>
               <span className="block mt-2.5 text-xl sm:text-2xl md:text-[28px] font-medium text-[#E6D5B8] tracking-normal leading-snug">
-                Thông Tin Quy Hoạch, Vị Trí &amp; Bảng Giá
+                Chánh Phú Hòa, TP.HCM
               </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#F4ECDD]/90 max-w-2xl leading-relaxed text-balance">
               Kiến tạo chuẩn sống xanh bền vững giữa trung tâm kết nối giao thương sầm uất.
               Quy hoạch đồng bộ <strong className="text-[#D6B56A]">19,3 ha</strong> với <strong className="text-[#D6B56A]">1.305 sản phẩm</strong> nhà phố hoàn thiện
-              1 trệt 2 lầu, hạ tầng điện âm hiện đại với mức giá chỉ từ <strong className="text-[#D6B56A]">2,5 Tỷ đồng</strong>.
+              1 trệt 2 lầu, hạ tầng điện âm hiện đại với mức giá dự kiến chỉ từ <strong className="text-[#D6B56A]">2,5 Tỷ đồng</strong>.
             </p>
 
             {/* Location highlight */}
             <div className="flex items-center gap-2 text-[#E6D5B8] text-sm font-medium">
               <MapPin className="w-4 h-4 text-[#D6B56A] shrink-0" />
-              <span>TP. Hồ Chí Minh (Liền kề VSIP 2 & Vành Đai 4)</span>
+              <span>{PROJECT_DETAILS.shortLocation}</span>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href={`tel:${PROJECT_DETAILS.hotline.replace(/\s+/g, '')}`}
+                onClick={() => trackSeoEvent('click_hotline', { source_section: 'hero' })}
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-[#9A7340] via-[#B88D4F] to-[#9A7340] text-[#FAF6EE] shadow-xl shadow-black/30 hover:brightness-110 transition-all hover:-translate-y-0.5 cursor-pointer border border-[#D6B56A]/40"
                 title="Gọi Hotline tư vấn dự án trực tiếp"
               >
@@ -102,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
             {/* Legal trust note */}
             <div className="flex items-center gap-2.5 text-xs text-[#E6D5B8]/85 pt-1">
               <ShieldCheck className="w-4 h-4 text-[#D6B56A] shrink-0" />
-              <span>Pháp lý: Hoàn thiện minh bạch · Sổ hồng lâu dài</span>
+              <span>Tên pháp lý: Khu nhà ở Bình Minh · Định hướng sổ hồng lâu dài</span>
             </div>
           </div>
 
@@ -111,8 +116,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
             <div className="relative rounded-xl overflow-hidden shadow-2xl border border-[#CDB083]/40 bg-[#2C1F14] group transition-all duration-300 hover:border-[#D6B56A]">
               <SafeImage
                 src={currentSlide.url}
-                alt={`${currentSlide.title} - Hình ảnh thực tế & phối cảnh Khu Đô Thị Ara`}
+                alt={currentSlide.alt}
                 fallbackTitle={currentSlide.title}
+                loading="eager"
+                width={currentSlide.width}
+                height={currentSlide.height}
                 aspectRatioClass="aspect-4/3"
                 className="w-full h-80 sm:h-96 object-cover"
               />

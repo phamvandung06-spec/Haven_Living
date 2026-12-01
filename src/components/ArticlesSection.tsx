@@ -1,20 +1,22 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ARA_ARTICLES } from '../data/articlesData';
+import { PUBLISHED_ARTICLES } from '../data/articlesData';
 import { SafeImage } from './SafeImage';
 
 interface ArticlesSectionProps {
-  onSelectArticle: (slug: string) => void;
+  onNavigate: (path: string, hash?: string) => void;
 }
 
-export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticle }) => {
-  const handleArticleClick = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
-    // Allow Ctrl/Cmd/Middle click to open the dedicated URL in a new tab naturally
+export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onNavigate }) => {
+  const publishedArticles = PUBLISHED_ARTICLES;
+  const featuredArticles = publishedArticles.slice(0, 4);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
     e.preventDefault();
-    onSelectArticle(slug);
+    onNavigate(path);
   };
 
   return (
@@ -26,19 +28,19 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
         {/* Section Header matching reference aesthetic */}
         <div className="max-w-3xl mx-auto text-center mb-14">
           <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
-            Tin Tức & Sự Kiện
+            Tin Tức &amp; Phân Tích Dự Án
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Nhịp Đập Dự Án ARA
+            Nhịp Đập Dự Án Khu Đô Thị ARA Bình Minh
           </h2>
           <p className="mt-3.5 text-[#66513D] text-xs sm:text-sm md:text-base leading-relaxed text-balance max-w-2xl mx-auto">
-            Cập nhật những bài viết phân tích chuyên sâu về quy hoạch, không gian sống xanh, chính sách tài chính và tiến độ xây dựng mới nhất tại Khu đô thị ARA.
+            Cập nhật các bài viết phân tích quy hoạch, vị trí kết nối Chánh Phú Hòa – VSIP 2, chính sách tài chính và tiến độ hạ tầng thực tế tại Khu Đô Thị ARA.
           </p>
         </div>
 
-        {/* 4 Articles in 1 Horizontal Row (Desktop) */}
+        {/* 4 Featured Articles in 1 Horizontal Row (Desktop) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {ARA_ARTICLES.map((article) => {
+          {featuredArticles.map((article) => {
             const articleUrl = `/bai-viet/${article.slug}`;
             return (
               <article
@@ -47,7 +49,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
               >
                 <a
                   href={articleUrl}
-                  onClick={(e) => handleArticleClick(e, article.slug)}
+                  onClick={(e) => handleLinkClick(e, articleUrl)}
                   className="flex flex-col flex-1 h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9A7340] rounded-xl"
                   aria-label={`Đọc bài viết: ${article.title}`}
                 >
@@ -58,6 +60,8 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
                       alt={article.imageAlt}
                       fallbackTitle={article.title}
                       aspectRatioClass="aspect-16/10"
+                      width={640}
+                      height={400}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   </div>
@@ -99,6 +103,18 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
               </article>
             );
           })}
+        </div>
+
+        {/* Link to full /tin-tuc archive */}
+        <div className="mt-10 text-center">
+          <a
+            href="/tin-tuc"
+            onClick={(e) => handleLinkClick(e, '/tin-tuc')}
+            className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#3F2E1F] hover:bg-[#9A7340] text-[#F4ECDD] text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
+          >
+            <span>Xem Toàn Bộ {publishedArticles.length} Bài Phân Tích Dự Án ARA</span>
+            <ArrowRight className="w-4 h-4 text-[#D6B56A]" />
+          </a>
         </div>
       </div>
     </section>

@@ -11,13 +11,13 @@ import {
   Sparkles,
   BadgePercent,
 } from 'lucide-react';
-import { PROJECT_DETAILS } from '../data/projectData';
+import { PROJECT_DETAILS, MAP_IMAGES } from '../data/projectData';
 import { GeometricPatternOverlay } from './ArchitecturalPatterns';
-import vf7PrizeImg from '../assets/images/vinfast_vf7_cool_1795749165101.jpg';
 
 interface PoliciesProps {
   onOpenConsultModal: () => void;
   onOpenImageModal?: (url: string, title: string, caption?: string) => void;
+  embeddedOnSubpage?: boolean;
 }
 
 const RENTAL_LOAN_HIGHLIGHTS = [
@@ -89,17 +89,22 @@ const LUCKY_DRAW_PRIZES = [
   { rank: 'Đồng hành', qty: '79', value: '10 triệu', highlight: false },
 ];
 
-export const Policies: React.FC<PoliciesProps> = ({ onOpenImageModal }) => {
+export const Policies: React.FC<PoliciesProps> = ({
+  onOpenImageModal,
+  embeddedOnSubpage = false,
+}) => {
   return (
     <section
       id="chinh-sach"
-      className="py-20 bg-[#E6D5B8] text-[#3F2E1F] relative overflow-hidden border-b border-[#CDB083]"
+      className={`${
+        embeddedOnSubpage ? 'py-12' : 'py-20'
+      } bg-[#E6D5B8] text-[#3F2E1F] relative overflow-hidden border-b border-[#CDB083]`}
     >
-      {/* Họa tiết sao Hồi giáo chìm làm mờ nhẹ theo ảnh người dùng tải lên */}
+      {/* Họa tiết sao Hồi giáo chìm trang trí (alt rỗng chuẩn accessibility & SEO) */}
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none">
         <img
-          src="/assets/aistudio/H_a_ti_t_sao_H_i_gi_o_tr_n_n_n_kem_e020c81d.png"
-          alt="Họa tiết kiến trúc nền mục giá bán và chính sách thanh toán Khu Đô Thị Ara"
+          src={MAP_IMAGES.policyPattern}
+          alt=""
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover opacity-35 mix-blend-multiply"
@@ -108,20 +113,21 @@ export const Policies: React.FC<PoliciesProps> = ({ onOpenImageModal }) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-        {/* Section Header + AI Overview Direct Answer */}
-        <div className="max-w-4xl mx-auto text-center">
-          <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
-            Bảng Giá &amp; Chính Sách Ưu Đãi 2026
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Giá Bán Và Phương Thức Thanh Toán Khu Đô Thị Ara Ra Sao?
-          </h2>
-          <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE]/95 border border-[#CDB083] rounded-xl p-5 text-left shadow-xs">
-            <strong className="text-[#3F2E1F]">Giá bán Khu Đô Thị Ara</strong> dự kiến chỉ từ{' '}
-            <strong className="text-[#78572F]">2,5 tỷ đồng/căn</strong> nhà phố 1 trệt 2 lầu hoàn thiện. Khách hàng được Vietbank cho vay đến 70%, lãi suất cố định 7,2%/năm (24 tháng đầu), ân hạn gốc 36 tháng, cam kết thuê lại 12 triệu/tháng (50 căn đầu), chiết khấu thanh toán đến{' '}
-            <strong className="text-[#78572F]">7,5%</strong> và tham gia bốc thăm trúng xe VinFast VF7, VF3.
-          </p>
-        </div>
+        {!embeddedOnSubpage && (
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
+              Bảng Giá &amp; Chính Sách Ưu Đãi 2026
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
+              Bảng Giá Và Chính Sách Thanh Toán Khu Đô Thị ARA Bình Minh
+            </h2>
+            <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE]/95 border border-[#CDB083] rounded-xl p-5 text-left shadow-xs">
+              <strong className="text-[#3F2E1F]">Giá bán Khu Đô Thị ARA</strong> dự kiến chỉ từ{' '}
+              <strong className="text-[#78572F]">2,5 tỷ đồng/căn</strong> nhà phố 1 trệt 2 lầu hoàn thiện. Khách hàng được Vietbank hỗ trợ vay đến 70%, lãi suất cố định 7,2%/năm (24 tháng đầu), ân hạn gốc 36 tháng, chính sách thuê lại 12 triệu/tháng (50 căn đầu), chiết khấu thanh toán đến{' '}
+              <strong className="text-[#78572F]">7,5%</strong> và tham gia chương trình bốc thăm trúng xe VinFast VF7, VF3.
+            </p>
+          </div>
+        )}
         {/* ================================================================
             PHẦN 1: TIỀN THUÊ LO TRỌN TIỀN LÃI
         ================================================================ */}
@@ -444,7 +450,7 @@ export const Policies: React.FC<PoliciesProps> = ({ onOpenImageModal }) => {
                   transition={{ duration: 0.3 }}
                   onClick={() =>
                     onOpenImageModal?.(
-                      vf7PrizeImg,
+                      MAP_IMAGES.vf7Prize,
                       'Giải Đặc Biệt: Ô tô VinFast VF7',
                       'Chương trình Mua Được Nhà – Đón Lộc ARA dành cho 200 căn ký HĐMB đầu tiên'
                     )
@@ -452,8 +458,10 @@ export const Policies: React.FC<PoliciesProps> = ({ onOpenImageModal }) => {
                   className="relative rounded-xl overflow-hidden border border-[#D6B56A]/60 shadow-2xl bg-[#1A110B] aspect-16/9 group cursor-pointer"
                 >
                   <img
-                    src={vf7PrizeImg}
-                    alt="Giải Đặc Biệt Ô tô VinFast VF7 - Chương trình Mua Được Nhà Đón Lộc Khu Đô Thị Ara"
+                    src={MAP_IMAGES.vf7Prize}
+                    alt="Minh họa giải thưởng ô tô VinFast VF7 trong chương trình Mua Được Nhà Đón Lộc Khu Đô Thị ARA"
+                    width={1400}
+                    height={788}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"

@@ -2,6 +2,7 @@ import React from 'react';
 import { Maximize2, Car } from 'lucide-react';
 import { ACTUAL_PROGRESS_PHOTOS, PROJECT_DETAILS } from '../data/projectData';
 import { SafeImage } from './SafeImage';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface ActualProgressProps {
   onOpenConsultModal: () => void;
@@ -22,28 +23,34 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
             Thực Tế Công Trường &amp; Hạ Tầng Hoàn Thiện
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Tiến Độ Xây Dựng Thực Tế Tại Khu Đô Thị Ara Hiện Nay Ra Sao?
+            Tiến Độ Xây Dựng Thực Tế Tại Khu Đô Thị ARA Hiện Nay Ra Sao?
           </h2>
           <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE] border border-[#CDB083]/80 rounded-xl p-5 text-left shadow-xs">
-            <strong className="text-[#3F2E1F]">Tiến độ Khu Đô Thị Ara năm 2026</strong> đã hoàn thiện 100% hạ tầng kỹ thuật điện âm, nước máy tiêu chuẩn đô thị, đường trải nhựa rộng 12m – 22m, vỉa hè lát đá và công viên cây xanh. Các dãy nhà phố 1 trệt 2 lầu đang được thi công đồng bộ để sẵn sàng bàn giao từ Quý IV/2026 – 2027.
+            <strong className="text-[#3F2E1F]">Tiến độ Khu Đô Thị ARA Bình Minh năm 2026</strong> ghi nhận hạ tầng kỹ thuật điện âm, nước máy tiêu chuẩn đô thị, đường trải nhựa rộng 12m – 22m, vỉa hè lát đá và công viên cây xanh đã hiện hữu tại thực địa. Các dãy nhà phố 1 trệt 2 lầu đang được triển khai thi công theo phân kỳ, dự kiến bàn giao từ Quý IV/2026 – 2027.
           </p>
         </div>
 
         {/* Real photo grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {ACTUAL_PROGRESS_PHOTOS.map((photo) => (
-            <div
+            <figure
               key={photo.id}
               onClick={() => onOpenImageModal(photo.url, photo.title, photo.desc)}
               className="group relative rounded-xl overflow-hidden shadow-md hover:shadow-xl border border-[#CDB083] bg-[#2C1F14] aspect-16/10 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-[#9A7340]"
             >
               <SafeImage
                 src={photo.url}
-                alt={`${photo.title} - Tiến độ hạ tầng thực tế Khu Đô Thị Ara`}
+                alt={photo.alt}
                 fallbackTitle={photo.title}
                 aspectRatioClass="aspect-16/10"
+                width={1200}
+                height={750}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
+
+              <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#2C1F14]/80 text-[#F4ECDD] text-[10px] font-semibold border border-[#D6B56A]/40">
+                Ảnh thực tế
+              </span>
 
               {/* Zoom icon on hover */}
               <div className="absolute inset-0 bg-[#2C1F14]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
@@ -51,7 +58,7 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
                   <Maximize2 className="w-5 h-5" />
                 </span>
               </div>
-            </div>
+            </figure>
           ))}
         </div>
 
@@ -61,6 +68,7 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
             href={PROJECT_DETAILS.zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackSeoEvent('click_zalo', { placement: 'actual_progress_site_visit' })}
             className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#3F2E1F] hover:bg-[#9A7340] text-[#F4ECDD] rounded-full text-xs sm:text-sm font-semibold transition-colors shadow-md cursor-pointer"
           >
             <Car className="w-4 h-4 text-[#D6B56A]" />

@@ -1,13 +1,18 @@
 import React, { useState, useRef } from 'react';
 import { Maximize2, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { MAP_IMAGES, PROJECT_DETAILS } from '../data/projectData';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface MasterPlanProps {
   onOpenConsultModal: () => void;
   onOpenImageModal: (url: string, title: string, caption?: string) => void;
+  embeddedOnSubpage?: boolean;
 }
 
-export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenImageModal }) => {
+export const MasterPlan: React.FC<MasterPlanProps> = ({
+  onOpenImageModal,
+  embeddedOnSubpage = false,
+}) => {
   const [zoom, setZoom] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -89,24 +94,27 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenImageModal }) => {
   return (
     <section
       id="mat-bang"
-      className="py-20 bg-gradient-to-b from-[#2C1F14] via-[#3F2E1F] to-[#2C1F14] text-[#F4ECDD] relative overflow-hidden"
+      className={`${
+        embeddedOnSubpage ? 'py-10' : 'py-20'
+      } bg-gradient-to-b from-[#2C1F14] via-[#3F2E1F] to-[#2C1F14] text-[#F4ECDD] relative overflow-hidden`}
     >
       <div className="absolute inset-0 ara-lattice-dark opacity-60 pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + AI Overview Direct Answer */}
-        <div className="max-w-4xl mx-auto text-center mb-12">
-          <span className="inline-block text-xs font-semibold tracking-[0.22em] text-[#D6B56A] uppercase mb-3">
-            MẶT BẰNG &amp; THIẾT KẾ KIẾN TRÚC
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FAF6EE] tracking-tight font-serif text-balance leading-tight">
-            Quy Mô Và Mặt Bằng Khu Đô Thị Ara Như Thế Nào?
-          </h2>
-          <p className="mt-5 text-[#F4ECDD]/90 text-sm sm:text-base leading-relaxed bg-[#24180F]/75 border border-[#CDB083]/35 rounded-xl p-5 text-left">
-            <strong className="text-[#F0D48C]">Mặt bằng Khu Đô Thị Ara</strong> được quy hoạch trên tổng quỹ đất{' '}
-            <strong className="text-[#F0D48C]">19,3 ha (193.319,7 m²)</strong> gồm 1.305 sản phẩm nhà phố 1 trệt 2 lầu, shophouse thương mại và 310 căn nhà ở xã hội thấp tầng với diện tích lô đa dạng 60m² – 100m². Hệ thống đường nội bộ bàn cờ rộng 12m – 22m trải nhựa, điện âm 100% kết nối trực tiếp đại lộ NE3 (22m) và ĐT741.
-          </p>
-        </div>
+        {!embeddedOnSubpage && (
+          <div className="max-w-4xl mx-auto text-center mb-12">
+            <span className="inline-block text-xs font-semibold tracking-[0.22em] text-[#D6B56A] uppercase mb-3">
+              MẶT BẰNG &amp; THIẾT KẾ KIẾN TRÚC
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FAF6EE] tracking-tight font-serif text-balance leading-tight">
+              Quy Mô Và Mặt Bằng Khu Đô Thị ARA Bình Minh
+            </h2>
+            <p className="mt-5 text-[#F4ECDD]/90 text-sm sm:text-base leading-relaxed bg-[#24180F]/75 border border-[#CDB083]/35 rounded-xl p-5 text-left">
+              <strong className="text-[#F0D48C]">Mặt bằng Khu Đô Thị ARA</strong> được quy hoạch trên tổng quỹ đất{' '}
+              <strong className="text-[#F0D48C]">19,3 ha (193.319,7 m²)</strong> gồm 1.305 sản phẩm nhà phố 1 trệt 2 lầu, shophouse thương mại và 310 căn nhà ở xã hội thấp tầng với diện tích lô đa dạng 60m² – 100m². Hệ thống đường nội bộ bàn cờ rộng 12m – 22m trải nhựa, điện âm 100% kết nối trực tiếp đại lộ NE3 (22m) và ĐT741.
+            </p>
+          </div>
+        )}
 
         {/* Clean Masterplan Showcase Card */}
         <div className="rounded-2xl overflow-hidden border border-[#CDB083]/40 bg-[#2C1F14] shadow-2xl">
@@ -191,7 +199,9 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenImageModal }) => {
             >
               <img
                 src={MAP_IMAGES.masterPlan}
-                alt="Sơ đồ mặt bằng tổng thể phân lô 1/500 Khu Đô Thị Ara quy mô 19,3 ha"
+                alt="Sơ đồ mặt bằng tổng thể phân lô 1/500 Khu Đô Thị ARA Bình Minh quy mô 19,3 ha"
+                width={2200}
+                height={1400}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -209,6 +219,7 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({ onOpenImageModal }) => {
               href={PROJECT_DETAILS.zaloUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSeoEvent('click_masterplan', { source_section: 'masterplan_cta' })}
               className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-gradient-to-r from-[#B48E55] to-[#C8A46B] hover:brightness-110 text-[#FAF6EE] text-xs sm:text-sm font-semibold shadow-md transition-all shrink-0 cursor-pointer"
             >
               Liên Hệ Chọn Vị Trí Đẹp Nhất

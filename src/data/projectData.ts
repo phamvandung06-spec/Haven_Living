@@ -1,27 +1,18 @@
 /**
- * Dữ liệu chính thức Khu Đô Thị ARA
+ * Dữ liệu tổng hợp dự án Khu Đô Thị ARA Bình Minh (Khu nhà ở Bình Minh)
+ * Ảnh đã được tối ưu định dạng WebP đặt tại /public/images/
  */
-import heroSlide1 from '../assets/images/regenerated_image_1793264382476.jpg';
-import heroSlide2 from '../assets/images/regenerated_image_1795667592701.jpg';
-import heroSlide3 from '../assets/images/regenerated_image_1795667602647.png';
-import heroSlide4 from '../assets/images/regenerated_image_1793264417080.jpg';
-import heroSlide5 from '../assets/images/regenerated_image_1795667597609.png';
-import overviewBannerImg from '../assets/images/regenerated_image_1793264387101.png';
-import locationMapImg from '../assets/images/regenerated_image_1793264392013.png';
-import amenitiesMapImg from '../assets/images/regenerated_image_1793264397652.png';
-import progress1Img from '../assets/images/regenerated_image_1793264401316.jpg';
-import progress2Img from '../assets/images/regenerated_image_1793264407546.jpg';
-import progress3Img from '../assets/images/regenerated_image_1794292410330.jpg';
-import progress4Img from '../assets/images/regenerated_image_1793264411827.jpg';
-import progress5Img from '../assets/images/regenerated_image_1794292413388.jpg';
-import progress6Img from '../assets/images/regenerated_image_1793264414471.jpg';
 
 export interface GalleryItem {
   id: string;
   url: string;
   title: string;
+  alt: string;
+  imageType: 'render' | 'actual';
   category: 'render' | 'actual' | 'map' | 'plan';
   caption: string;
+  width: number;
+  height: number;
 }
 
 export interface AmenityItem {
@@ -33,22 +24,24 @@ export interface AmenityItem {
 }
 
 export const PROJECT_DETAILS = {
-  name: 'Khu đô thị ARA',
+  name: 'Khu Đô Thị ARA Bình Minh',
+  shortName: 'Khu Đô Thị ARA',
   legalName: 'Khu nhà ở Bình Minh',
   slogan: 'Khu Đô Thị Sinh Thái – Kiến Tạo Giá Trị Sống',
   tagline: 'Không gian sống xanh lý tưởng với quy hoạch bài bản, hạ tầng đồng bộ và tiềm năng tăng trưởng bền vững',
   developer: 'Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh',
-  location: 'Mặt tiền trục ĐT741 – NE3, liền kề KCN VSIP 2 & Vành Đai 4, TP. Hồ Chí Minh',
+  location: 'Chánh Phú Hòa, mặt tiền trục ĐT741 – NE3, liền kề KCN VSIP 2 & Vành Đai 4, TP. Hồ Chí Minh',
+  shortLocation: 'Chánh Phú Hòa, TP. Hồ Chí Minh (Liền kề VSIP 2 & Vành Đai 4)',
   scale: '193.319,7 m² (19,3 ha)',
   totalProducts: '1.305 sản phẩm',
   productTypes: 'Nhà phố hoàn thiện (1 trệt 2 lầu), Shophouse thương mại, Nhà ở xã hội thấp tầng (310 căn)',
-  landArea: 'Đa dạng từ 60m² – 100m² (linh hoạt tới 120m²)',
+  landArea: 'Đa dạng từ 60m² – 100m² (căn góc linh hoạt tới 120m²)',
   houseSpec: 'Nhà 1 trệt 2 lầu bàn giao hoàn thiện',
-  expectedPrice: 'Chỉ từ 2,5 Tỷ đồng / căn nhà phố 1 trệt 2 lầu hoàn thiện',
-  constructionDensity: '48% – 59,5% (dành tối đa diện tích cho cảnh quan cây xanh và tiện ích sinh thái)',
-  legalStatus: 'Quy hoạch chi tiết 1/500, giấy phép xây dựng đầy đủ, sổ hồng riêng sở hữu lâu dài',
+  expectedPrice: 'Dự kiến từ 2,5 Tỷ đồng / căn nhà phố 1 trệt 2 lầu hoàn thiện',
+  constructionDensity: '48% – 59,5% (dành quỹ đất cho cảnh quan cây xanh và tiện ích sinh thái)',
+  legalStatus: 'Quy hoạch chi tiết 1/500 (Khu nhà ở Bình Minh), hạ tầng đồng bộ, định hướng cấp sổ hồng riêng sở hữu lâu dài',
   internalAmenitiesSummary: 'Công viên sinh thái trung tâm, đại lộ shophouse thương mại, trường mầm non nội khu, khu vui chơi trẻ em, sân thể thao đa năng, an ninh 24/7',
-  handoverTime: 'Hạ tầng hoàn thiện 100% · Bàn giao nhà dự kiến theo phân khu từ Quý IV/2026 – 2027',
+  handoverTime: 'Hạ tầng kỹ thuật đã hiện hữu · Bàn giao nhà dự kiến theo phân khu từ Quý IV/2026 – 2027',
   infrastructure: 'Điện âm 100%, nước máy tiêu chuẩn đô thị, đường trải nhựa 12m – 22m, vỉa hè rộng rợp bóng cây xanh',
   hotline: '0972 114 877',
   hotlineDisplay: '0972.114.877',
@@ -59,239 +52,281 @@ export const CORE_PILLARS = [
   {
     index: '01',
     title: 'Vị Trí Đắc Địa – Tâm Điểm Đô Thị',
-    desc: 'Tọa lạc tại khu đông dân cư sầm uất với hạ tầng hiện đại, đón đầu làn sóng đô thị hóa mạnh mẽ và mở rộng trung tâm phát triển của khu vực.',
-    highlight: 'Khu vực phát triển năng động bậc nhất',
+    desc: 'Tọa lạc tại khu vực Chánh Phú Hòa đông dân cư sầm uất với hạ tầng hiện đại, đón đầu làn sóng đô thị hóa mạnh mẽ phía Bắc TP.HCM.',
+    highlight: 'Khu vực phát triển năng động',
   },
   {
     index: '02',
     title: 'Siêu Kết Nối Giao Thông Liên Vùng',
-    desc: 'Nằm ngay giao điểm 3 tuyến huyết mạch: ĐT741, Vành Đai 4 liên kết TP.HCM – Bình Dương – Đồng Nai – Long An, và đường song hành đường sắt.',
-    highlight: 'Giao thoa 3 trục giao thông trọng điểm',
+    desc: 'Nằm gần giao điểm các tuyến huyết mạch: ĐT741, Vành Đai 4 liên kết TP.HCM – Bình Dương – Đồng Nai – Long An và đường song hành.',
+    highlight: 'Giao thoa các trục giao thông trọng điểm',
   },
   {
     index: '03',
-    title: 'Tiềm Năng Tăng Giá Vượt Trội',
-    desc: 'Hưởng lợi trực tiếp từ tốc độ lấp đầy nhanh chóng của các đại khu công nghiệp VSIP 2, VSIP 2 Mở Rộng, KCN Mỹ Phước 3 với hàng chục vạn chuyên gia, kỹ sư.',
-    highlight: 'Thặng dư giá trị & tính thanh khoản cao',
+    title: 'Tiềm Năng An Cư & Khai Thác Cho Thuê',
+    desc: 'Hưởng lợi từ nguồn cầu ở thực và thuê nhà của đội ngũ chuyên gia, kỹ sư tại các đại khu công nghiệp VSIP 2, VSIP 2 Mở Rộng và Mỹ Phước 3.',
+    highlight: 'Nhu cầu ở thực và cho thuê hiện hữu',
   },
   {
     index: '04',
     title: 'Sản Phẩm Hoàn Thiện – Giá Hợp Lý',
-    desc: 'Nhà phố 1 trệt 2 lầu bàn giao hoàn thiện với mức giá chỉ từ 2,5 tỷ đồng. Cơ hội sở hữu nhà liền thổ khang trang vừa an cư vừa khai thác kinh doanh cho thuê.',
-    highlight: 'Bàn giao hoàn thiện chỉ từ 2,5 tỷ',
+    desc: 'Nhà phố 1 trệt 2 lầu bàn giao hoàn thiện với mức giá dự kiến chỉ từ 2,5 tỷ đồng, phù hợp gia đình trẻ an cư hoặc khai thác kinh doanh.',
+    highlight: 'Bàn giao hoàn thiện dự kiến từ 2,5 tỷ',
   },
 ];
 
 export const SALES_POLICIES = [
   {
     id: 1,
-    title: 'Chiết Khấu 5% – 10%',
-    desc: 'Áp dụng trực tiếp theo giá trị hợp đồng, mang đến mức tiết kiệm ban đầu tối đa cho khách hàng mua đợt đầu.',
-    badge: 'Ưu đãi lớn',
+    title: 'Chiết Khấu Thanh Toán Lên Đến 7,5%',
+    desc: 'Tổng chiết khấu gồm chiết khấu phương thức thanh toán kết hợp 1,5% ưu đãi mở bán theo từng chính sách áp dụng.',
+    badge: 'Ưu đãi thanh toán',
     icon: 'Percent',
   },
   {
     id: 2,
-    title: 'Cam Kết Thuê Lại Trong 2 Năm',
-    desc: 'Chủ đầu tư cam kết thuê lại ngay sau khi nhận bàn giao nhà, tạo nguồn thu nhập thụ động bền vững từ 10 - 15 triệu/tháng.',
-    badge: 'Đảm bảo dòng tiền',
+    title: 'Cam Kết Thuê Lại 12 Triệu/Tháng Trong 24 Tháng',
+    desc: 'Áp dụng cho 50 căn đầu tiên từ khi nhận nhà và hoàn thiện nội thất, hỗ trợ tạo dòng tiền ổn định trong 2 năm đầu.',
+    badge: '50 căn đầu tiên',
     icon: 'Key',
   },
   {
     id: 3,
     title: 'Hỗ Trợ Lãi Suất 7,2%/Năm Cố Định & Ân Hạn Gốc 36 Tháng',
-    desc: 'Gói hỗ trợ tài chính đặc biệt cố định lãi suất chỉ 7,2%/năm trong 2 năm đầu tiên kết hợp ân hạn nợ gốc trong 36 tháng, giúp nhẹ gánh tài chính tối đa.',
-    badge: 'An tâm tài chính',
+    desc: 'Ngân hàng đối tác Vietbank hỗ trợ vay đến 70% giá trị hợp đồng, cố định lãi suất 7,2%/năm trong 24 tháng đầu và ân hạn gốc 36 tháng.',
+    badge: 'Đối tác Vietbank',
     icon: 'TrendingDown',
   },
   {
     id: 4,
-    title: 'Ưu Đãi Thanh Toán Sớm',
-    desc: 'Khách hàng có sẵn nguồn tài chính thanh toán nhanh nhận ngay mức sinh lời cao hơn lãi suất tiền gửi ngân hàng.',
-    badge: 'Tối ưu vốn',
+    title: '4 Phương Án Thanh Toán Linh Hoạt',
+    desc: 'Khách hàng chủ động lựa chọn thanh toán nhanh 70%, vay ngân hàng 70%, thanh toán nhanh 50% hoặc thanh toán chuẩn 20 đợt theo tiến độ.',
+    badge: 'Tối ưu dòng tiền',
     icon: 'Coins',
   },
   {
     id: 5,
-    title: 'Hỗ Trợ Hồ Sơ Vay Ngân Hàng',
-    desc: 'Ngân hàng đối tác chiến lược hỗ trợ giải ngân đến 70% giá trị hợp đồng, thời hạn vay linh hoạt đến 25 năm, thẩm định nhanh chóng.',
-    badge: 'Thủ tục 48h',
+    title: 'Chương Trình Mua Được Nhà – Đón Lộc ARA',
+    desc: 'Chương trình tri ân bốc thăm dành cho 200 căn ký HĐMB đầu tiên với 100 giải thưởng, bao gồm ô tô VinFast VF7, VF3 và các giải tiền mặt.',
+    badge: '200 căn đầu tiên',
     icon: 'FileCheck2',
   },
 ];
 
 export const CONNECTIVITY_MILESTONES = [
   {
-    time: '3 Phút',
-    place: 'Chợ Chánh Lưu, Bách Hóa Xanh, Trường Tiểu học & THCS',
-    desc: 'Đầy đủ trường học từ mầm non đến trung học, chợ dân sinh mua sắm tươi ngon mỗi ngày.',
-    type: 'essential',
+    time: '3 phút',
+    place: 'Chợ Chánh Lưu & Trung Tâm Mua Sắm',
+    desc: 'Siêu thị Bách Hóa Xanh, Điện Máy Xanh và chuỗi cửa hàng tiện ích hiện hữu.',
   },
   {
-    time: '4 Phút',
-    place: 'UBND Phường, Trạm Y Tế, Trung Tâm Văn Hóa',
-    desc: 'Giải quyết các thủ tục hành chính, dịch vụ công và chăm sóc y tế nhanh chóng thuận tiện.',
-    type: 'admin',
+    time: '4 phút',
+    place: 'Hệ Thống Giáo Dục & Hành Chính',
+    desc: 'UBND phường, trường học các cấp từ mầm non đến THCS – THPT chất lượng.',
   },
   {
-    time: '5 Phút',
-    place: 'Khu Công Nghiệp VSIP 2 & VSIP 2 Mở Rộng',
-    desc: 'Thủ phủ công nghiệp công nghệ cao kiểu mẫu quy tụ hàng ngàn chuyên gia nước ngoài và lao động trí thức.',
-    type: 'industrial',
+    time: '5 phút',
+    place: 'Đại Khu Công Nghiệp VSIP 2 & Mỹ Phước 3',
+    desc: 'Liền kề thủ phủ công nghiệp với hàng chục nghìn chuyên gia và kỹ sư sinh sống, làm việc.',
   },
   {
-    time: '7 Phút',
-    place: 'Khu Công Nghiệp Mỹ Phước 3 & Đại Học Quốc Tế Miền Đông',
-    desc: 'Cụm liên hợp đô thị – công nghiệp – dịch vụ hàng đầu vùng kinh tế trọng điểm phía Nam.',
-    type: 'industrial',
+    time: '6 phút',
+    place: 'Trạm Y Tế & Bệnh Viện Đa Khoa',
+    desc: 'Hệ thống y tế chăm sóc sức khỏe hiện đại phục vụ cư dân 24/7.',
   },
   {
-    time: '8 Phút',
-    place: 'Thành Phố Mới Bình Dương & TTTM Thế Giới (WTC)',
-    desc: 'Trung tâm hành chính tập trung tỉnh, quảng trường ánh sáng, công viên trung tâm 75ha và chuỗi dịch vụ quốc tế.',
-    type: 'metropolitan',
+    time: '7 phút',
+    place: 'Đại Học Quốc Tế Miền Đông',
+    desc: 'Môi trường đại học đạt chuẩn quốc tế liền kề khu đô thị.',
+  },
+  {
+    time: '8 phút',
+    place: 'Trung Tâm Thành Phố Mới & WTC',
+    desc: 'Trung tâm hành chính, công viên trung tâm 75ha và Trung tâm Thương mại Thế giới.',
   },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'hero-1',
-    url: heroSlide1,
-    title: 'Cổng chào & Phối cảnh Khu Đô Thị ARA',
+    url: '/images/khu-do-thi-ara-binh-minh.webp',
+    title: 'Toàn cảnh Khu Đô Thị ARA Bình Minh nhìn từ trên cao',
+    alt: 'Phối cảnh minh họa toàn cảnh Khu Đô Thị ARA Bình Minh quy mô 19,3 ha tại Chánh Phú Hòa',
+    imageType: 'render',
     category: 'render',
-    caption: 'Khu đô thị sinh thái xanh kiểu mẫu với cổng chào bề thế và đại lộ rực rỡ bóng cây xanh mát.',
+    caption: 'Phối cảnh minh họa: Tổng thể 19,3 ha quy hoạch bàn cờ hiện đại với mảng xanh sinh thái đồng bộ.',
+    width: 1600,
+    height: 1000,
   },
   {
     id: 'hero-2',
-    url: heroSlide2,
-    title: 'Dãy nhà phố thương mại hiện đại',
+    url: '/images/nha-pho-ara-1-tret-2-lau.webp',
+    title: 'Kiến trúc nhà phố ARA Bình Minh 1 trệt 2 lầu hoàn thiện',
+    alt: 'Phối cảnh minh họa dãy nhà phố ARA Bình Minh 1 trệt 2 lầu thiết kế hiện đại với ban công xanh',
+    imageType: 'render',
     category: 'render',
-    caption: 'Kiến trúc nhà phố 1 trệt 2 lầu tinh tế, mặt tiền rộng thoáng, tối ưu kinh doanh và an cư.',
+    caption: 'Phối cảnh minh họa: Dãy nhà phố hoàn thiện đồng bộ với mặt tiền thoáng rộng và cây xanh ban công.',
+    width: 1600,
+    height: 1000,
   },
   {
     id: 'hero-3',
-    url: heroSlide3,
-    title: 'Công viên sinh thái trung tâm & Đường dạo bộ',
+    url: '/images/shophouse-khu-do-thi-ara.webp',
+    title: 'Shophouse thương mại mặt tiền đại lộ Khu Đô Thị ARA',
+    alt: 'Phối cảnh minh họa dãy shophouse thương mại tại mặt tiền trục đường lớn Khu Đô Thị ARA Bình Minh',
+    imageType: 'render',
     category: 'render',
-    caption: 'Mảng xanh mát lành ôm trọn không gian sống, nơi tái tạo năng lượng cho cả gia đình.',
+    caption: 'Phối cảnh minh họa: Không gian kinh doanh shophouse sôi động kết hợp không gian sống tiện nghi.',
+    width: 1600,
+    height: 1000,
   },
   {
     id: 'hero-4',
-    url: heroSlide4,
-    title: 'Phối cảnh tổng thể từ trên cao',
+    url: '/images/dai-lo-thuong-mai-ara.webp',
+    title: 'Trục đại lộ trung tâm và vỉa hè cây xanh Khu Đô Thị ARA',
+    alt: 'Phối cảnh minh họa đại lộ thương mại rộng 22m trải nhựa điện âm tại Khu Đô Thị ARA Bình Minh',
+    imageType: 'render',
     category: 'render',
-    caption: 'Quy hoạch ô cờ thông thoáng 19,3 ha với mạng lưới đường nội khu 12m – 22m kết nối thuận tiện.',
+    caption: 'Phối cảnh minh họa: Trục đường chính rộng thoáng, hạ tầng điện âm 100% và vỉa hè rợp bóng cây.',
+    width: 1600,
+    height: 1000,
   },
   {
     id: 'hero-5',
-    url: heroSlide5,
-    title: 'Phố thương mại sầm uất ban ngày',
+    url: '/images/cong-vien-sinh-thai-ara.webp',
+    title: 'Công viên sinh thái trung tâm tại Khu Đô Thị ARA Bình Minh',
+    alt: 'Phối cảnh minh họa công viên sinh thái trung tâm với đường dạo bộ và mảng xanh tại Khu Đô Thị ARA',
+    imageType: 'render',
     category: 'render',
-    caption: 'Nơi quy tụ chuỗi cà phê, nhà hàng, cửa hàng tiện ích phục vụ cộng đồng cư dân tinh hoa.',
+    caption: 'Phối cảnh minh họa: Lá phổi xanh giữa lòng đô thị với lối dạo bộ và không gian thư giãn cho cư dân.',
+    width: 1600,
+    height: 1000,
   },
   {
-    id: 'hero-6',
-    url: 'https://diaocachau.com.vn/media/photo/o42-228213.jpg',
-    title: 'Chi tiết kiến trúc mặt tiền nhà hoàn thiện',
-    category: 'render',
-    caption: 'Thiết kế hiện đại, ban công rộng phủ cây xanh, hệ cửa nhôm kính cao cấp đón sáng tự nhiên.',
+    id: 'map-overview',
+    url: '/images/tong-quan-khu-do-thi-ara.webp',
+    title: 'Phối cảnh tổng thể Khu Đô Thị ARA Bình Minh',
+    alt: 'Phối cảnh minh họa tổng thể Khu Đô Thị ARA Bình Minh 19,3 ha quy hoạch sinh thái',
+    imageType: 'render',
+    category: 'map',
+    caption: 'Phối cảnh minh họa: Quy mô 19,3 ha gồm 1.305 sản phẩm nhà phố, shophouse và nhà ở xã hội.',
+    width: 1600,
+    height: 900,
   },
   {
-    id: 'hero-7',
-    url: 'https://diaocachau.com.vn/media/photo/o42-243938.jpg',
-    title: 'Khu vui chơi trẻ em & Thể thao ngoài trời',
-    category: 'render',
-    caption: 'Không gian an toàn, kích thích phát triển thể chất và tinh thần cho con trẻ.',
+    id: 'map-location',
+    url: '/images/vi-tri-ara-binh-minh.webp',
+    title: 'Bản đồ vị trí kết nối giao thông Khu Đô Thị ARA',
+    alt: 'Bản đồ minh họa vị trí Khu Đô Thị ARA Bình Minh kết nối trục ĐT741, Vành Đai 4 và KCN VSIP 2',
+    imageType: 'render',
+    category: 'map',
+    caption: 'Sơ đồ vị trí kết nối giao thông chiến lược ĐT741, đường NE3 và Vành Đai 4.',
+    width: 1600,
+    height: 1000,
   },
   {
-    id: 'hero-8',
-    url: 'https://diaocachau.com.vn/media/photo/o42-579615.jpg',
-    title: 'Trục cảnh quan xanh xuyên suốt dự án',
-    category: 'render',
-    caption: 'Hệ thống cây xanh phân tầng cùng thảm cỏ xanh mướt mang đến bầu không khí trong lành.',
+    id: 'map-amenities',
+    url: '/images/tien-ich-khu-do-thi-ara.webp',
+    title: 'Sơ đồ tiện ích vệ tinh 3 – 8 phút quanh Khu Đô Thị ARA',
+    alt: 'Sơ đồ liên kết tiện ích ngoại khu bán kính 3 đến 8 phút từ Khu Đô Thị ARA Bình Minh',
+    imageType: 'render',
+    category: 'map',
+    caption: 'Mạng lưới liên kết tiện ích hành chính, thương mại, giáo dục và y tế trong 3 – 8 phút.',
+    width: 1600,
+    height: 1200,
   },
   {
-    id: 'hero-9',
-    url: 'https://diaocachau.com.vn/media/photo/o42-909349.jpg',
-    title: 'Khu đô thị lung linh về đêm',
-    category: 'render',
-    caption: 'Hệ thống chiếu sáng đô thị thông minh, điện âm an toàn tuyệt đối tạo cảnh quan tráng lệ.',
-  },
-  {
-    id: 'hero-10',
-    url: 'https://diaocachau.com.vn/media/photo/o42-975151.jpg',
-    title: 'Shophouse giao thương nhộn nhịp',
-    category: 'render',
-    caption: 'Tiềm năng khai thác thương mại không giới hạn nhờ lượng cư dân nội khu và chuyên gia lân cận.',
+    id: 'map-masterplan',
+    url: '/images/mat-bang-khu-do-thi-ara.webp',
+    title: 'Sơ đồ mặt bằng tổng thể Khu Đô Thị ARA Bình Minh',
+    alt: 'Sơ đồ mặt bằng tổng thể phân lô Khu Đô Thị ARA Bình Minh quy mô 19,3 ha và hệ thống trục đường nội bộ',
+    imageType: 'render',
+    category: 'plan',
+    caption: 'Sơ đồ quy hoạch tổng thể 19,3 ha với trục đường nội khu 12m – 22m kết nối bàn cờ.',
+    width: 2200,
+    height: 1400,
   },
 ];
 
 export const ACTUAL_PROGRESS_PHOTOS = [
   {
     id: 'actual-1',
-    url: progress1Img,
-    title: 'Hạ tầng đường nhựa & vỉa hè hoàn thiện',
-    desc: 'Đường nội khu đã trải nhựa bằng phẳng, vỉa hè rộng rãi trồng cây xanh bóng mát.',
+    url: '/images/tien-do-xay-dung-ara-1.webp',
+    title: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu Khu Đô Thị ARA',
+    alt: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu đang hoàn thiện mặt ngoài tại Khu Đô Thị ARA Bình Minh',
+    desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Các dãy nhà phố hoàn thiện mặt ngoài khang trang cùng vỉa hè lát đá.',
+    capturedDate: '11/2026',
   },
   {
     id: 'actual-2',
-    url: progress2Img,
-    title: 'Toàn cảnh đại dự án nhìn từ Flycam',
-    desc: 'Khu đất bằng phẳng, quy hoạch phân khu rõ ràng, kết nối trực tiếp các trục đường lớn.',
+    url: '/images/tien-do-xay-dung-ara-2.webp',
+    title: 'Ảnh thực tế tuyến đường nội bộ trải nhựa và hạ tầng điện âm',
+    alt: 'Ảnh thực tế đường nhựa nội bộ rộng rãi và hạ tầng điện âm hoàn thiện tại Khu Đô Thị ARA Bình Minh',
+    desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Tuyến đường nội bộ trải nhựa 12m – 22m, vỉa hè cây xanh đồng bộ.',
+    capturedDate: '11/2026',
   },
   {
     id: 'actual-3',
-    url: progress3Img,
-    title: 'Hệ thống ngầm hóa điện nước & trụ chiếu sáng',
-    desc: 'Hạ tầng kỹ thuật điện âm và hệ thống cấp thoát nước tiêu chuẩn cao đã hoàn thành.',
+    url: '/images/tien-do-xay-dung-ara-3.webp',
+    title: 'Ảnh thực tế thi công hạ tầng và cảnh quan khu đô thị',
+    alt: 'Ảnh thực tế hạ tầng giao thông và không gian cảnh quan hiện hữu tại dự án Khu Đô Thị ARA Bình Minh',
+    desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Không gian thông thoáng với hạ tầng điện âm và chiếu sáng đô thị.',
+    capturedDate: '11/2026',
   },
   {
     id: 'actual-4',
-    url: progress4Img,
-    title: 'Kết nối mạng lưới đường nhựa liên thông',
-    desc: 'Hệ thống giao thông nội bộ kết nối thẳng ra trục chính ĐT741 và các khu dân cư hiện hữu.',
+    url: '/images/tien-do-xay-dung-ara-4.webp',
+    title: 'Ảnh thực tế trục giao thông kết nối thẳng ra ĐT741',
+    alt: 'Ảnh thực tế trục đường nội khu kết nối trực tiếp ra đường lớn và khu dân cư hiện hữu quanh Khu Đô Thị ARA',
+    desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Kết nối thông suốt ra khu dân cư Chánh Phú Hòa và trục ĐT741.',
+    capturedDate: '11/2026',
   },
   {
     id: 'actual-5',
-    url: progress5Img,
-    title: 'Tiến độ thi công các dãy nhà thực tế',
-    desc: 'Công nhân và máy móc thi công khẩn trương đảm bảo tiến độ bàn giao đúng cam kết.',
+    url: '/images/tien-do-xay-dung-ara-5.webp',
+    title: 'Ảnh thực tế công viên trung tâm và cây xanh hoàn thiện',
+    alt: 'Ảnh thực tế công viên trung tâm với thảm hoa và lối dạo bộ đã hình thành tại Khu Đô Thị ARA Bình Minh',
+    desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Công viên cây xanh, lối dạo bộ và tiểu cảnh đã phủ xanh toàn khu.',
+    capturedDate: '11/2026',
   },
   {
     id: 'actual-6',
-    url: progress6Img,
-    title: 'Góc nhìn hạ tầng vùng và tiện ích bao quanh',
-    desc: 'Vị trí bao bọc bởi khu dân cư sung túc, gần kề các khu công nghiệp trọng điểm.',
+    url: '/images/tien-do-xay-dung-ara-6.webp',
+    title: 'Ảnh thực tế góc nhìn toàn khu và khu dân cư bao quanh',
+    alt: 'Ảnh thực tế toàn cảnh công trường Khu Đô Thị ARA Bình Minh bao bọc bởi khu dân cư Chánh Phú Hòa',
+    desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Vị trí liền kề khu dân cư hiện hữu và các khu công nghiệp lớn.',
+    capturedDate: '11/2026',
   },
 ];
 
 export const MAP_IMAGES = {
-  overviewBanner: overviewBannerImg,
-  locationMap: locationMapImg,
-  amenitiesMap: amenitiesMapImg,
-  masterPlan: '/assets/aistudio/So____ARA_a55bd82d.jpg',
-  policyBanner: 'https://diaocachau.com.vn/media/uploads/uploads/chatgpt%20image%2010_20_04%2011%20thg%207,%202026.png',
+  overviewBanner: '/images/tong-quan-khu-do-thi-ara.webp',
+  locationMap: '/images/vi-tri-ara-binh-minh.webp',
+  amenitiesMap: '/images/tien-ich-khu-do-thi-ara.webp',
+  masterPlan: '/images/mat-bang-khu-do-thi-ara.webp',
+  vf7Prize: '/images/uu-dai-don-loc-ara-vf7.webp',
+  policyPattern: '/images/hoa-tiet-nen-chinh-sach-ara.webp',
 };
 
 export const FAQ_LIST = [
   {
-    q: 'Vị trí Khu Đô Thị Ara ở đâu và kết nối giao thông như thế nào?',
-    a: 'Khu Đô Thị Ara tọa lạc tại mặt tiền trục giao thông huyết mạch ĐT741 và đường NE3 (lộ giới 22m), liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3 thuộc khu vực phát triển năng động của TP. Hồ Chí Minh. Từ dự án chỉ mất khoảng 5 phút đến KCN VSIP 2, 8 phút đến Thành phố Mới và kết nối trực tiếp tuyến Vành Đai 4 liên kết 5 tỉnh thành vùng kinh tế trọng điểm phía Nam.',
+    q: 'Vị trí Khu Đô Thị ARA Bình Minh ở đâu và kết nối giao thông như thế nào?',
+    a: 'Khu Đô Thị ARA Bình Minh tọa lạc tại khu vực Chánh Phú Hòa, mặt tiền trục giao thông huyết mạch ĐT741 và đường NE3 (lộ giới 22m), liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3. Từ dự án chỉ mất khoảng 5 phút đến KCN VSIP 2, 8 phút đến Thành phố Mới và kết nối thuận tiện tuyến Vành Đai 4 liên kết vùng kinh tế trọng điểm phía Nam.',
   },
   {
-    q: 'Pháp lý dự án Khu Đô Thị Ara đã hoàn thiện chưa, có sổ hồng riêng không?',
-    a: 'Dự án Khu Đô Thị Ara (tên pháp lý: Khu nhà ở Bình Minh) đã hoàn thiện đầy đủ bộ hồ sơ pháp lý gồm phê duyệt quy hoạch chi tiết tỷ lệ 1/500, giấy phép xây dựng và nghiệm thu hạ tầng kỹ thuật điện âm – nước máy – đường nhựa 12m–22m. Toàn bộ sản phẩm nhà phố và shophouse được cấp sổ hồng riêng từng căn, sở hữu lâu dài theo quy định pháp luật.',
+    q: 'Pháp lý dự án Khu Đô Thị ARA Bình Minh gồm những gì, có sổ hồng riêng không?',
+    a: 'Dự án Khu Đô Thị ARA (tên pháp lý: Khu nhà ở Bình Minh) được triển khai theo quy hoạch chi tiết 1/500 với hạ tầng kỹ thuật điện âm – nước máy – đường trải nhựa 12m–22m đã hiện hữu. Sản phẩm nhà phố và shophouse được định hướng cấp sổ hồng riêng từng căn sở hữu lâu dài. Khách hàng có thể liên hệ chuyên viên tư vấn để kiểm tra trực tiếp hồ sơ pháp lý mới nhất trước khi giao dịch.',
   },
   {
-    q: 'Giá bán Khu Đô Thị Ara là bao nhiêu và đã bao gồm nhà hoàn thiện chưa?',
-    a: 'Giá bán dự kiến tại Khu Đô Thị Ara chỉ từ 2,5 tỷ đồng/căn, đã bao gồm đất và nhà phố xây sẵn kết cấu 1 trệt 2 lầu bàn giao hoàn thiện đồng bộ mặt ngoài cùng vật liệu tiêu chuẩn cao. Khách hàng mua đợt đầu còn được hưởng tổng chiết khấu lên đến 7,5% khi thanh toán nhanh 70% và cơ hội bốc thăm trúng ô tô VinFast VF7, VF3.',
+    q: 'Giá bán nhà phố Khu Đô Thị ARA Bình Minh là bao nhiêu?',
+    a: 'Mức giá dự kiến tại Khu Đô Thị ARA Bình Minh chỉ từ 2,5 tỷ đồng/căn nhà phố 1 trệt 2 lầu hoàn thiện (giá thực tế từng căn phụ thuộc vị trí, diện tích lô 60m² – 100m² và thời điểm công bố giỏ hàng). Khách hàng còn có thể lựa chọn 4 phương án thanh toán với tổng chiết khấu tối đa 7,5% theo chính sách áp dụng.',
   },
   {
-    q: 'Chính sách vay ngân hàng và cam kết thuê lại tại Khu Đô Thị Ara ra sao?',
-    a: 'Ngân hàng đối tác Vietbank hỗ trợ cho vay lên đến 70% giá trị hợp đồng với lãi suất cố định 7,2%/năm trong 24 tháng đầu và ân hạn nợ gốc tới 36 tháng. Đặc biệt, 50 căn đầu tiên được áp dụng chính sách cam kết thuê lại 12 triệu đồng/tháng trong 24 tháng (vượt mức tiền lãi khoảng 10,5 triệu/tháng, dư dòng tiền +1,5 triệu/tháng cho căn minh họa 2,5 tỷ).',
+    q: 'Chính sách vay ngân hàng và cam kết thuê lại tại Khu Đô Thị ARA ra sao?',
+    a: 'Theo phương án tài chính giới thiệu, ngân hàng đối tác Vietbank hỗ trợ cho vay tối đa 70% giá trị hợp đồng, cố định lãi suất 7,2%/năm trong 24 tháng đầu và ân hạn nợ gốc 36 tháng. Đối với 50 căn đầu tiên, chính sách cam kết thuê lại 12 triệu đồng/tháng trong 24 tháng (từ khi nhận nhà và hoàn thiện nội thất) giúp giảm đáng kể áp lực chi phí lãi vay hàng tháng.',
   },
   {
-    q: 'Chủ đầu tư Khu Đô Thị Ara là ai và thời gian bàn giao dự kiến khi nào?',
-    a: 'Chủ đầu tư dự án Khu Đô Thị Ara là Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh. Hiện toàn bộ hạ tầng giao thông trải nhựa, điện âm 100%, cây xanh và cảnh quan đã hiện hữu thực tế tại công trường; các dãy nhà phố đang thi công khẩn trương để bàn giao theo từng phân khu dự kiến từ Quý IV/2026 đến năm 2027.',
+    q: 'Chủ đầu tư Khu Đô Thị ARA Bình Minh là ai và tiến độ xây dựng hiện tại thế nào?',
+    a: 'Chủ đầu tư dự án là Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh. Ghi nhận thực tế tại công trường cho thấy hệ thống đường trải nhựa 12m – 22m, điện âm, vỉa hè cây xanh và công viên trung tâm đã hiện hữu; các dãy nhà phố 1 trệt 2 lầu đang tiếp tục được thi công và dự kiến bàn giao theo phân khu từ Quý IV/2026 đến 2027.',
   },
 ];
