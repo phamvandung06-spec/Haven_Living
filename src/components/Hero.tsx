@@ -71,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenImageModal }) => {
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-semibold tracking-tight text-[#F4ECDD] leading-[1.08] font-serif text-balance drop-shadow-sm">
               Khu Đô Thị{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F4ECDD] via-[#D6B56A] to-[#CDB083]">
-                ARA Bình Minh
+                ARA
               </span>
               <span className="sr-only"> – </span>
               <span className="block mt-2.5 text-xl sm:text-2xl md:text-[28px] font-medium text-[#E6D5B8] tracking-normal leading-snug">

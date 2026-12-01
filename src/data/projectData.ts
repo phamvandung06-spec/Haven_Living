@@ -1,5 +1,5 @@
 /**
- * Dữ liệu tổng hợp dự án Khu Đô Thị ARA Bình Minh (Khu nhà ở Bình Minh)
+ * Dữ liệu tổng hợp dự án Khu Đô Thị ARA (Khu nhà ở Bình Minh)
  * Ảnh đã được tối ưu định dạng WebP đặt tại /public/images/
  */
 
@@ -24,7 +24,7 @@ export interface AmenityItem {
 }
 
 export const PROJECT_DETAILS = {
-  name: 'Khu Đô Thị ARA Bình Minh',
+  name: 'Khu Đô Thị ARA',
   shortName: 'Khu Đô Thị ARA',
   legalName: 'Khu nhà ở Bình Minh',
   slogan: 'Khu Đô Thị Sinh Thái – Kiến Tạo Giá Trị Sống',
@@ -135,11 +135,6 @@ export const CONNECTIVITY_MILESTONES = [
     desc: 'Hệ thống y tế chăm sóc sức khỏe hiện đại phục vụ cư dân 24/7.',
   },
   {
-    time: '7 phút',
-    place: 'Đại Học Quốc Tế Miền Đông',
-    desc: 'Môi trường đại học đạt chuẩn quốc tế liền kề khu đô thị.',
-  },
-  {
     time: '8 phút',
     place: 'Trung Tâm Thành Phố Mới & WTC',
     desc: 'Trung tâm hành chính, công viên trung tâm 75ha và Trung tâm Thương mại Thế giới.',
@@ -150,8 +145,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'hero-1',
     url: '/images/khu-do-thi-ara-binh-minh.webp',
-    title: 'Toàn cảnh Khu Đô Thị ARA Bình Minh nhìn từ trên cao',
-    alt: 'Phối cảnh minh họa toàn cảnh Khu Đô Thị ARA Bình Minh quy mô 19,3 ha tại Chánh Phú Hòa',
+    title: 'Toàn cảnh Khu Đô Thị ARA nhìn từ trên cao',
+    alt: 'Phối cảnh minh họa toàn cảnh Khu Đô Thị ARA quy mô 19,3 ha tại Chánh Phú Hòa',
     imageType: 'render',
     category: 'render',
     caption: 'Phối cảnh minh họa: Tổng thể 19,3 ha quy hoạch bàn cờ hiện đại với mảng xanh sinh thái đồng bộ.',
@@ -161,8 +156,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'hero-2',
     url: '/images/nha-pho-ara-1-tret-2-lau.webp',
-    title: 'Kiến trúc nhà phố ARA Bình Minh 1 trệt 2 lầu hoàn thiện',
-    alt: 'Phối cảnh minh họa dãy nhà phố ARA Bình Minh 1 trệt 2 lầu thiết kế hiện đại với ban công xanh',
+    title: 'Kiến trúc nhà phố ARA 1 trệt 2 lầu hoàn thiện',
+    alt: 'Phối cảnh minh họa dãy nhà phố ARA 1 trệt 2 lầu thiết kế hiện đại với ban công xanh',
     imageType: 'render',
     category: 'render',
     caption: 'Phối cảnh minh họa: Dãy nhà phố hoàn thiện đồng bộ với mặt tiền thoáng rộng và cây xanh ban công.',
@@ -173,7 +168,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'hero-3',
     url: '/images/shophouse-khu-do-thi-ara.webp',
     title: 'Shophouse thương mại mặt tiền đại lộ Khu Đô Thị ARA',
-    alt: 'Phối cảnh minh họa dãy shophouse thương mại tại mặt tiền trục đường lớn Khu Đô Thị ARA Bình Minh',
+    alt: 'Phối cảnh minh họa dãy shophouse thương mại tại mặt tiền trục đường lớn Khu Đô Thị ARA',
     imageType: 'render',
     category: 'render',
     caption: 'Phối cảnh minh họa: Không gian kinh doanh shophouse sôi động kết hợp không gian sống tiện nghi.',
@@ -184,7 +179,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'hero-4',
     url: '/images/dai-lo-thuong-mai-ara.webp',
     title: 'Trục đại lộ trung tâm và vỉa hè cây xanh Khu Đô Thị ARA',
-    alt: 'Phối cảnh minh họa đại lộ thương mại rộng 22m trải nhựa điện âm tại Khu Đô Thị ARA Bình Minh',
+    alt: 'Phối cảnh minh họa đại lộ thương mại rộng 22m trải nhựa điện âm tại Khu Đô Thị ARA',
     imageType: 'render',
     category: 'render',
     caption: 'Phối cảnh minh họa: Trục đường chính rộng thoáng, hạ tầng điện âm 100% và vỉa hè rợp bóng cây.',
@@ -194,7 +189,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'hero-5',
     url: '/images/cong-vien-sinh-thai-ara.webp',
-    title: 'Công viên sinh thái trung tâm tại Khu Đô Thị ARA Bình Minh',
+    title: 'Công viên sinh thái trung tâm tại Khu Đô Thị ARA',
     alt: 'Phối cảnh minh họa công viên sinh thái trung tâm với đường dạo bộ và mảng xanh tại Khu Đô Thị ARA',
     imageType: 'render',
     category: 'render',
@@ -205,8 +200,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'map-overview',
     url: '/images/tong-quan-khu-do-thi-ara.webp',
-    title: 'Phối cảnh tổng thể Khu Đô Thị ARA Bình Minh',
-    alt: 'Phối cảnh minh họa tổng thể Khu Đô Thị ARA Bình Minh 19,3 ha quy hoạch sinh thái',
+    title: 'Phối cảnh tổng thể Khu Đô Thị ARA',
+    alt: 'Phối cảnh minh họa tổng thể Khu Đô Thị ARA 19,3 ha quy hoạch sinh thái',
     imageType: 'render',
     category: 'map',
     caption: 'Phối cảnh minh họa: Quy mô 19,3 ha gồm 1.305 sản phẩm nhà phố, shophouse và nhà ở xã hội.',
@@ -217,7 +212,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'map-location',
     url: '/images/vi-tri-ara-binh-minh.webp',
     title: 'Bản đồ vị trí kết nối giao thông Khu Đô Thị ARA',
-    alt: 'Bản đồ minh họa vị trí Khu Đô Thị ARA Bình Minh kết nối trục ĐT741, Vành Đai 4 và KCN VSIP 2',
+    alt: 'Bản đồ minh họa vị trí Khu Đô Thị ARA kết nối trục ĐT741, Vành Đai 4 và KCN VSIP 2',
     imageType: 'render',
     category: 'map',
     caption: 'Sơ đồ vị trí kết nối giao thông chiến lược ĐT741, đường NE3 và Vành Đai 4.',
@@ -228,7 +223,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'map-amenities',
     url: '/images/tien-ich-khu-do-thi-ara.webp',
     title: 'Sơ đồ tiện ích vệ tinh 3 – 8 phút quanh Khu Đô Thị ARA',
-    alt: 'Sơ đồ liên kết tiện ích ngoại khu bán kính 3 đến 8 phút từ Khu Đô Thị ARA Bình Minh',
+    alt: 'Sơ đồ liên kết tiện ích ngoại khu bán kính 3 đến 8 phút từ Khu Đô Thị ARA',
     imageType: 'render',
     category: 'map',
     caption: 'Mạng lưới liên kết tiện ích hành chính, thương mại, giáo dục và y tế trong 3 – 8 phút.',
@@ -238,8 +233,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'map-masterplan',
     url: '/images/mat-bang-khu-do-thi-ara.webp',
-    title: 'Sơ đồ mặt bằng tổng thể Khu Đô Thị ARA Bình Minh',
-    alt: 'Sơ đồ mặt bằng tổng thể phân lô Khu Đô Thị ARA Bình Minh quy mô 19,3 ha và hệ thống trục đường nội bộ',
+    title: 'Sơ đồ mặt bằng tổng thể Khu Đô Thị ARA',
+    alt: 'Sơ đồ mặt bằng tổng thể phân lô Khu Đô Thị ARA quy mô 19,3 ha và hệ thống trục đường nội bộ',
     imageType: 'render',
     category: 'plan',
     caption: 'Sơ đồ quy hoạch tổng thể 19,3 ha với trục đường nội khu 12m – 22m kết nối bàn cờ.',
@@ -253,7 +248,7 @@ export const ACTUAL_PROGRESS_PHOTOS = [
     id: 'actual-1',
     url: '/images/tien-do-xay-dung-ara-1.webp',
     title: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu Khu Đô Thị ARA',
-    alt: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu đang hoàn thiện mặt ngoài tại Khu Đô Thị ARA Bình Minh',
+    alt: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu đang hoàn thiện mặt ngoài tại Khu Đô Thị ARA',
     desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Các dãy nhà phố hoàn thiện mặt ngoài khang trang cùng vỉa hè lát đá.',
     capturedDate: '11/2026',
   },
@@ -261,7 +256,7 @@ export const ACTUAL_PROGRESS_PHOTOS = [
     id: 'actual-2',
     url: '/images/tien-do-xay-dung-ara-2.webp',
     title: 'Ảnh thực tế tuyến đường nội bộ trải nhựa và hạ tầng điện âm',
-    alt: 'Ảnh thực tế đường nhựa nội bộ rộng rãi và hạ tầng điện âm hoàn thiện tại Khu Đô Thị ARA Bình Minh',
+    alt: 'Ảnh thực tế đường nhựa nội bộ rộng rãi và hạ tầng điện âm hoàn thiện tại Khu Đô Thị ARA',
     desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Tuyến đường nội bộ trải nhựa 12m – 22m, vỉa hè cây xanh đồng bộ.',
     capturedDate: '11/2026',
   },
@@ -269,7 +264,7 @@ export const ACTUAL_PROGRESS_PHOTOS = [
     id: 'actual-3',
     url: '/images/tien-do-xay-dung-ara-3.webp',
     title: 'Ảnh thực tế thi công hạ tầng và cảnh quan khu đô thị',
-    alt: 'Ảnh thực tế hạ tầng giao thông và không gian cảnh quan hiện hữu tại dự án Khu Đô Thị ARA Bình Minh',
+    alt: 'Ảnh thực tế hạ tầng giao thông và không gian cảnh quan hiện hữu tại dự án Khu Đô Thị ARA',
     desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Không gian thông thoáng với hạ tầng điện âm và chiếu sáng đô thị.',
     capturedDate: '11/2026',
   },
@@ -285,7 +280,7 @@ export const ACTUAL_PROGRESS_PHOTOS = [
     id: 'actual-5',
     url: '/images/tien-do-xay-dung-ara-5.webp',
     title: 'Ảnh thực tế công viên trung tâm và cây xanh hoàn thiện',
-    alt: 'Ảnh thực tế công viên trung tâm với thảm hoa và lối dạo bộ đã hình thành tại Khu Đô Thị ARA Bình Minh',
+    alt: 'Ảnh thực tế công viên trung tâm với thảm hoa và lối dạo bộ đã hình thành tại Khu Đô Thị ARA',
     desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Công viên cây xanh, lối dạo bộ và tiểu cảnh đã phủ xanh toàn khu.',
     capturedDate: '11/2026',
   },
@@ -293,7 +288,7 @@ export const ACTUAL_PROGRESS_PHOTOS = [
     id: 'actual-6',
     url: '/images/tien-do-xay-dung-ara-6.webp',
     title: 'Ảnh thực tế góc nhìn toàn khu và khu dân cư bao quanh',
-    alt: 'Ảnh thực tế toàn cảnh công trường Khu Đô Thị ARA Bình Minh bao bọc bởi khu dân cư Chánh Phú Hòa',
+    alt: 'Ảnh thực tế toàn cảnh công trường Khu Đô Thị ARA bao bọc bởi khu dân cư Chánh Phú Hòa',
     desc: 'Ảnh chụp thực tế công trường (cập nhật 11/2026): Vị trí liền kề khu dân cư hiện hữu và các khu công nghiệp lớn.',
     capturedDate: '11/2026',
   },
@@ -310,23 +305,23 @@ export const MAP_IMAGES = {
 
 export const FAQ_LIST = [
   {
-    q: 'Vị trí Khu Đô Thị ARA Bình Minh ở đâu và kết nối giao thông như thế nào?',
-    a: 'Khu Đô Thị ARA Bình Minh tọa lạc tại khu vực Chánh Phú Hòa, mặt tiền trục giao thông huyết mạch ĐT741 và đường NE3 (lộ giới 22m), liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3. Từ dự án chỉ mất khoảng 5 phút đến KCN VSIP 2, 8 phút đến Thành phố Mới và kết nối thuận tiện tuyến Vành Đai 4 liên kết vùng kinh tế trọng điểm phía Nam.',
+    q: 'Vị trí Khu Đô Thị ARA ở đâu và kết nối giao thông như thế nào?',
+    a: 'Khu Đô Thị ARA tọa lạc tại khu vực Chánh Phú Hòa, mặt tiền trục giao thông huyết mạch ĐT741 và đường NE3 (lộ giới 22m), liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3. Từ dự án chỉ mất khoảng 5 phút đến KCN VSIP 2, 8 phút đến Thành phố Mới và kết nối thuận tiện tuyến Vành Đai 4 liên kết vùng kinh tế trọng điểm phía Nam.',
   },
   {
-    q: 'Pháp lý dự án Khu Đô Thị ARA Bình Minh gồm những gì, có sổ hồng riêng không?',
+    q: 'Pháp lý dự án Khu Đô Thị ARA gồm những gì, có sổ hồng riêng không?',
     a: 'Dự án Khu Đô Thị ARA (tên pháp lý: Khu nhà ở Bình Minh) được triển khai theo quy hoạch chi tiết 1/500 với hạ tầng kỹ thuật điện âm – nước máy – đường trải nhựa 12m–22m đã hiện hữu. Sản phẩm nhà phố và shophouse được định hướng cấp sổ hồng riêng từng căn sở hữu lâu dài. Khách hàng có thể liên hệ chuyên viên tư vấn để kiểm tra trực tiếp hồ sơ pháp lý mới nhất trước khi giao dịch.',
   },
   {
-    q: 'Giá bán nhà phố Khu Đô Thị ARA Bình Minh là bao nhiêu?',
-    a: 'Mức giá dự kiến tại Khu Đô Thị ARA Bình Minh chỉ từ 2,5 tỷ đồng/căn nhà phố 1 trệt 2 lầu hoàn thiện (giá thực tế từng căn phụ thuộc vị trí, diện tích lô 60m² – 100m² và thời điểm công bố giỏ hàng). Khách hàng còn có thể lựa chọn 4 phương án thanh toán với tổng chiết khấu tối đa 7,5% theo chính sách áp dụng.',
+    q: 'Giá bán nhà phố Khu Đô Thị ARA là bao nhiêu?',
+    a: 'Mức giá dự kiến tại Khu Đô Thị ARA chỉ từ 2,5 tỷ đồng/căn nhà phố 1 trệt 2 lầu hoàn thiện (giá thực tế từng căn phụ thuộc vị trí, diện tích lô 60m² – 100m² và thời điểm công bố giỏ hàng). Khách hàng còn có thể lựa chọn 4 phương án thanh toán với tổng chiết khấu tối đa 7,5% theo chính sách áp dụng.',
   },
   {
     q: 'Chính sách vay ngân hàng và cam kết thuê lại tại Khu Đô Thị ARA ra sao?',
     a: 'Theo phương án tài chính giới thiệu, ngân hàng đối tác Vietbank hỗ trợ cho vay tối đa 70% giá trị hợp đồng, cố định lãi suất 7,2%/năm trong 24 tháng đầu và ân hạn nợ gốc 36 tháng. Đối với 50 căn đầu tiên, chính sách cam kết thuê lại 12 triệu đồng/tháng trong 24 tháng (từ khi nhận nhà và hoàn thiện nội thất) giúp giảm đáng kể áp lực chi phí lãi vay hàng tháng.',
   },
   {
-    q: 'Chủ đầu tư Khu Đô Thị ARA Bình Minh là ai và tiến độ xây dựng hiện tại thế nào?',
+    q: 'Chủ đầu tư Khu Đô Thị ARA là ai và tiến độ xây dựng hiện tại thế nào?',
     a: 'Chủ đầu tư dự án là Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh. Ghi nhận thực tế tại công trường cho thấy hệ thống đường trải nhựa 12m – 22m, điện âm, vỉa hè cây xanh và công viên trung tâm đã hiện hữu; các dãy nhà phố 1 trệt 2 lầu đang tiếp tục được thi công và dự kiến bàn giao theo phân khu từ Quý IV/2026 đến 2027.',
   },
 ];

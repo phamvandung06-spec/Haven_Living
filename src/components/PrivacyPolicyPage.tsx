@@ -46,9 +46,8 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
         <div className="bg-[#FAF6EE] border border-[#CDB083]/85 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8 text-sm sm:text-[15px] text-[#4E3B2A] leading-[1.82]">
           <section className="space-y-3">
             <h2 className="font-serif text-2xl font-semibold text-[#3F2E1F]">
-              1. Tuyên bố vai trò vận hành website (Miễn trừ trách nhiệm)
+              1. Quy định thông tin dự án trên website
             </h2>
-            <p>{ADVISOR_PROFILE.editorialNotice}</p>
             <p>
               Trên toàn bộ website, các hình ảnh phối cảnh 3D đều được chú thích rõ là <strong>Phối cảnh minh họa</strong>, tách biệt với <strong>Ảnh chụp thực tế</strong> ghi nhận tại công trường. Các mức giá, chương trình chiết khấu và chính sách hỗ trợ lãi suất đều có thể thay đổi theo từng thời điểm mở bán; điều khoản pháp lý có hiệu lực cao nhất luôn căn cứ theo Hợp đồng mua bán và văn bản chính thức của Chủ đầu tư / Ngân hàng đối tác.
             </p>
@@ -60,7 +59,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
             </h2>
             <ul className="space-y-2 list-disc pl-5">
               <li>
-                <strong>Mục đích thu thập:</strong> Họ tên, số điện thoại và nhu cầu quan tâm do khách hàng tự nguyện cung cấp qua biểu mẫu tư vấn chỉ được dùng để gửi tài liệu dự án, giải đáp thắc mắc và hỗ trợ lịch tham quan Khu Đô Thị ARA Bình Minh.
+                <strong>Mục đích thu thập:</strong> Họ tên, số điện thoại và nhu cầu quan tâm do khách hàng tự nguyện cung cấp qua biểu mẫu tư vấn chỉ được dùng để gửi tài liệu dự án, giải đáp thắc mắc và hỗ trợ lịch tham quan Khu Đô Thị ARA.
               </li>
               <li>
                 <strong>Cam kết không chia sẻ dữ liệu:</strong> Chúng tôi không bán, trao đổi hoặc chuyển giao dữ liệu cá nhân của khách hàng cho bên thứ ba phục vụ mục đích quảng cáo ngoài phạm vi tư vấn dự án.
@@ -88,7 +87,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
               Nếu quý khách hàng, đối tác hoặc đại diện chủ đầu tư phát hiện bất kỳ thông số nào cần cập nhật mới theo giai đoạn bán hàng hoặc cần đính chính, vui lòng liên hệ trực tiếp để chúng tôi xác minh và điều chỉnh kịp thời trong vòng 24 giờ làm việc:
             </p>
             <div className="p-4 rounded-xl bg-[#F4ECDD] border border-[#CDB083]/70 text-xs sm:text-sm space-y-1">
-              <p><strong>Người phụ trách nội dung:</strong> {ADVISOR_PROFILE.name} ({ADVISOR_PROFILE.agency})</p>
+              <p><strong>Người phụ trách nội dung:</strong> {ADVISOR_PROFILE.name}</p>
               <p className="flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-[#9A7340]" />
                 <span>Hotline / Zalo tiếp nhận phản hồi: </span>

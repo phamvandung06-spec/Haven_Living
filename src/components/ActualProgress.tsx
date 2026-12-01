@@ -26,7 +26,7 @@ export const ActualProgress: React.FC<ActualProgressProps> = ({
             Tiến Độ Xây Dựng Thực Tế Tại Khu Đô Thị ARA Hiện Nay Ra Sao?
           </h2>
           <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE] border border-[#CDB083]/80 rounded-xl p-5 text-left shadow-xs">
-            <strong className="text-[#3F2E1F]">Tiến độ Khu Đô Thị ARA Bình Minh năm 2026</strong> ghi nhận hạ tầng kỹ thuật điện âm, nước máy tiêu chuẩn đô thị, đường trải nhựa rộng 12m – 22m, vỉa hè lát đá và công viên cây xanh đã hiện hữu tại thực địa. Các dãy nhà phố 1 trệt 2 lầu đang được triển khai thi công theo phân kỳ, dự kiến bàn giao từ Quý IV/2026 – 2027.
+            <strong className="text-[#3F2E1F]">Tiến độ Khu Đô Thị ARA năm 2026</strong> ghi nhận hạ tầng kỹ thuật điện âm, nước máy tiêu chuẩn đô thị, đường trải nhựa rộng 12m – 22m, vỉa hè lát đá và công viên cây xanh đã hiện hữu tại thực địa. Các dãy nhà phố 1 trệt 2 lầu đang được triển khai thi công theo phân kỳ, dự kiến bàn giao từ Quý IV/2026 – 2027.
           </p>
         </div>
 

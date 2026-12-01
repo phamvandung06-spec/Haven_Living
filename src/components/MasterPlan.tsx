@@ -107,7 +107,7 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({
               MẶT BẰNG &amp; THIẾT KẾ KIẾN TRÚC
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#FAF6EE] tracking-tight font-serif text-balance leading-tight">
-              Quy Mô Và Mặt Bằng Khu Đô Thị ARA Bình Minh
+              Quy Mô Và Mặt Bằng Khu Đô Thị ARA
             </h2>
             <p className="mt-5 text-[#F4ECDD]/90 text-sm sm:text-base leading-relaxed bg-[#24180F]/75 border border-[#CDB083]/35 rounded-xl p-5 text-left">
               <strong className="text-[#F0D48C]">Mặt bằng Khu Đô Thị ARA</strong> được quy hoạch trên tổng quỹ đất{' '}
@@ -199,7 +199,7 @@ export const MasterPlan: React.FC<MasterPlanProps> = ({
             >
               <img
                 src={MAP_IMAGES.masterPlan}
-                alt="Sơ đồ mặt bằng tổng thể phân lô 1/500 Khu Đô Thị ARA Bình Minh quy mô 19,3 ha"
+                alt="Sơ đồ mặt bằng tổng thể phân lô 1/500 Khu Đô Thị ARA quy mô 19,3 ha"
                 width={2200}
                 height={1400}
                 loading="lazy"

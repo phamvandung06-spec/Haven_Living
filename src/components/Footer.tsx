@@ -53,11 +53,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               href="/"
               onClick={(e) => handleInternalClick(e, '/')}
               className="flex items-center gap-3 w-fit"
-              aria-label="Khu Đô Thị ARA Bình Minh - Trang chủ"
+              aria-label="Khu Đô Thị ARA - Trang chủ"
             >
               <img
                 src="/images/logo-khu-do-thi-ara.webp"
-                alt="Logo dự án Khu Đô Thị ARA Bình Minh"
+                alt="Logo dự án Khu Đô Thị ARA"
                 width={220}
                 height={74}
                 loading="lazy"
@@ -67,15 +67,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </a>
 
             <p className="text-xs sm:text-sm text-[#E6D5B8]/90 leading-relaxed max-w-md">
-              Khu Đô Thị ARA Bình Minh (tên pháp lý: {PROJECT_DETAILS.legalName}) quy mô 19,3 ha với 1.305 sản phẩm nhà phố 1 trệt 2 lầu, shophouse và nhà ở xã hội tại khu vực Chánh Phú Hòa, TP. Hồ Chí Minh.
+              Khu Đô Thị ARA (tên pháp lý: {PROJECT_DETAILS.legalName}) quy mô 19,3 ha với 1.305 sản phẩm nhà phố 1 trệt 2 lầu, shophouse và nhà ở xã hội tại khu vực Chánh Phú Hòa, TP. Hồ Chí Minh.
             </p>
 
             <div className="pt-1 text-xs text-[#E6D5B8]/85 space-y-1.5">
               <p>
                 <strong className="text-[#F4ECDD]">Chủ đầu tư:</strong> {PROJECT_DETAILS.developer}
-              </p>
-              <p>
-                <strong className="text-[#F4ECDD]">Đơn vị tư vấn:</strong> {ADVISOR_PROFILE.name} – {ADVISOR_PROFILE.agency}
               </p>
               <p>
                 <strong className="text-[#F4ECDD]">Pháp lý:</strong> Quy hoạch 1/500, sổ hồng riêng lâu dài
@@ -168,15 +165,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* E-E-A-T Advisory Transparency Notice */}
-        <div className="mb-6 p-4 rounded-xl bg-[#2C1F14]/70 border border-[#CDB083]/20 text-[11px] text-[#E6D5B8]/80 leading-relaxed">
-          <strong className="text-[#D6B56A]">Lưu ý minh bạch thông tin:</strong>{' '}
-          {ADVISOR_PROFILE.editorialNotice}
-        </div>
-
         {/* Bottom copyright (deterministic year for hydration safety) */}
         <div className="pt-6 border-t border-[#CDB083]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[#CDB083]/85 gap-4">
-          <p>© 2026 Khu Đô Thị ARA Bình Minh · Kênh tư vấn thông tin dự án bởi Phạm Văn Dũng.</p>
+          <p>© 2026 Khu Đô Thị ARA. Tất cả các quyền được bảo lưu.</p>
           <button
             type="button"
             onClick={scrollToTop}

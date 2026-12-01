@@ -10,7 +10,7 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 
 export const SafeImage: React.FC<SafeImageProps> = ({
   src,
-  alt = 'Hình ảnh dự án Khu Đô Thị ARA Bình Minh',
+  alt = 'Hình ảnh dự án Khu Đô Thị ARA',
   fallbackTitle,
   allowZoom = false,
   onZoom,
@@ -34,7 +34,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
           {fallbackTitle || alt}
         </p>
         <span className="relative z-10 text-[#D6B56A] text-xs mt-1 font-medium">
-          Khu Đô Thị ARA Bình Minh
+          Khu Đô Thị ARA
         </span>
       </div>
     );

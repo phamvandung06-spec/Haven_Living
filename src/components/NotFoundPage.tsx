@@ -24,7 +24,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           Không Tìm Thấy Trang Yêu Cầu
         </h1>
         <p className="text-sm sm:text-base text-[#66513D] mb-8 leading-relaxed">
-          Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi. Vui lòng quay lại trang chủ Khu Đô Thị ARA Bình Minh hoặc chọn nhanh các chuyên mục bên dưới.
+          Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi. Vui lòng quay lại trang chủ Khu Đô Thị ARA hoặc chọn nhanh các chuyên mục bên dưới.
         </p>
 
         <a

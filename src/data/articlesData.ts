@@ -62,8 +62,8 @@ export interface ContentPlanTopic {
 
 const DEFAULT_AUTHOR: ArticleAuthor = {
   name: 'Phạm Văn Dũng',
-  role: 'Phó Phòng Kinh Doanh – Tư vấn dự án Khu Đô Thị ARA Bình Minh',
-  agency: 'Địa ốc Á Châu',
+  role: 'Phó Phòng Kinh Doanh – Tư vấn dự án Khu Đô Thị ARA',
+  agency: '',
   avatar: '/images/chuyen-gia-tu-van-ara-pham-van-dung.webp',
 };
 
@@ -79,26 +79,25 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     updatedDate: '30/11/2026',
     isoUpdatedDate: '2026-11-30',
     readTime: '5 phút đọc',
-    title: 'Khu Đô Thị ARA Bình Minh 19,3ha: Dấu Ấn Quy Hoạch Xanh & 1.305 Sản Phẩm',
+    title: 'Khu Đô Thị ARA 19,3ha: Dấu Ấn Quy Hoạch Xanh & 1.305 Sản Phẩm',
     excerpt:
-      'Khám phá quy hoạch bài bản 19,3ha với 1.305 căn nhà phố, shophouse hoàn thiện cùng hệ sinh thái tiện ích hiện đại tại Khu đô thị ARA Bình Minh.',
+      'Khám phá quy hoạch bài bản 19,3ha với 1.305 căn nhà phố, shophouse hoàn thiện cùng hệ sinh thái tiện ích hiện đại tại Khu đô thị ARA.',
     image: '/images/phoi-canh-ara-binh-minh.webp',
-    imageAlt: 'Phối cảnh minh họa đại lộ thương mại và dãy nhà phố 1 trệt 2 lầu tại Khu đô thị ARA Bình Minh',
+    imageAlt: 'Phối cảnh minh họa đại lộ thương mại và dãy nhà phố 1 trệt 2 lầu tại Khu đô thị ARA',
     imageCaption: 'Phối cảnh minh họa: Đại lộ thương mại với dãy nhà phố 1 trệt 2 lầu thiết kế hiện đại tại Khu đô thị ARA.',
     imageType: 'render',
-    seoTitle: 'Khu Đô Thị ARA Bình Minh 19,3ha – Tổng Quan Quy Hoạch 1.305 Sản Phẩm',
+    seoTitle: 'Khu Đô Thị ARA 19,3ha – Tổng Quan Quy Hoạch 1.305 Sản Phẩm',
     seoDescription:
-      'Tìm hiểu chi tiết quy mô 19,3ha, 1.305 sản phẩm nhà phố 1 trệt 2 lầu hoàn thiện, hạ tầng điện âm và pháp lý tại Khu đô thị ARA Bình Minh, Chánh Phú Hòa.',
+      'Tìm hiểu chi tiết quy mô 19,3ha, 1.305 sản phẩm nhà phố 1 trệt 2 lầu hoàn thiện, hạ tầng điện âm và pháp lý tại Khu đô thị ARA, Chánh Phú Hòa.',
     keywords: [
       'Khu đô thị ARA',
-      'Khu đô thị ARA Bình Minh',
       'Quy hoạch Khu đô thị ARA 19,3ha',
       'Nhà phố 1 trệt 2 lầu ARA',
       'Shophouse Khu đô thị ARA',
     ],
     author: DEFAULT_AUTHOR,
     relatedHubPath: '/tong-quan',
-    relatedHubLabel: 'Xem trang Tổng Quan Khu Đô Thị ARA Bình Minh',
+    relatedHubLabel: 'Xem trang Tổng Quan Khu Đô Thị ARA',
     sources: [
       'Tài liệu giới thiệu dự án Khu nhà ở Bình Minh (tên thương mại: Khu Đô Thị ARA).',
       'Ghi nhận khảo sát thực tế hiện trạng hạ tầng tại Chánh Phú Hòa tháng 11/2026.',
@@ -126,7 +125,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: 'loi-the-vi-tri-chanh-phu-hoa',
         heading: '2. Lợi thế vị trí giao thoa các trục giao thông huyết mạch tại Chánh Phú Hòa',
         paragraphs: [
-          'Một trong những giá trị cốt lõi tạo nên sức hút cho Khu đô thị ARA Bình Minh chính là khả năng kết nối liên vùng. Dự án nằm gần giao điểm các tuyến giao thông chiến lược gồm ĐT741, trục đường NE3 (22m), tuyến Vành Đai 4 kết nối TP.HCM – Bình Dương – Đồng Nai – Long An và tuyến đường song hành.',
+          'Một trong những giá trị cốt lõi tạo nên sức hút cho Khu đô thị ARA chính là khả năng kết nối liên vùng. Dự án nằm gần giao điểm các tuyến giao thông chiến lược gồm ĐT741, trục đường NE3 (22m), tuyến Vành Đai 4 kết nối TP.HCM – Bình Dương – Đồng Nai – Long An và tuyến đường song hành.',
           'Nhờ tọa lạc giữa khu dân cư hiện hữu sầm uất tại Chánh Phú Hòa, cư dân ARA chỉ mất từ 3 đến 8 phút để tiếp cận hệ thống chợ Chánh Lưu, trường học các cấp, UBND phường, cụm khu công nghiệp VSIP 2, VSIP 2 Mở Rộng, KCN Mỹ Phước 3 cũng như Trung tâm Thành phố Mới và Trung tâm Thương mại Thế giới (WTC).',
         ],
         highlightBox: {
@@ -139,7 +138,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: 'gia-tri-an-cu-va-thuong-mai',
         heading: '3. Giá trị kép: Vừa an cư bền vững, vừa khai thác thương mại cho thuê',
         paragraphs: [
-          'Với mức giá dự kiến chỉ từ 2,5 tỷ đồng cho một căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện, Khu đô thị ARA Bình Minh mở ra cơ hội phù hợp để các gia đình trẻ sở hữu bất động sản liền thổ trong một khu đô thị được quy hoạch đồng bộ.',
+          'Với mức giá dự kiến chỉ từ 2,5 tỷ đồng cho một căn nhà phố 1 trệt 2 lầu bàn giao hoàn thiện, Khu đô thị ARA mở ra cơ hội phù hợp để các gia đình trẻ sở hữu bất động sản liền thổ trong một khu đô thị được quy hoạch đồng bộ.',
           'Đối với khách hàng tìm kiếm tài sản tích lũy trung và dài hạn, tiến độ hoàn thiện hạ tầng vùng cùng mật độ dân cư thực tại Chánh Phú Hòa là nền tảng đáng cân nhắc khi đánh giá thanh khoản và khả năng khai thác cho thuê.',
         ],
       },
@@ -158,18 +157,18 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     readTime: '4 phút đọc',
     title: 'Chuẩn Sống Sinh Thái Tại Khu Đô Thị ARA: Công Viên Trung Tâm & Tiện Ích Đa Tầng',
     excerpt:
-      'Mật độ xây dựng tối ưu kết hợp công viên cảnh quan, khu thể thao ngoài trời và hạ tầng điện âm mang lại không gian sống trong lành tại ARA Bình Minh.',
+      'Mật độ xây dựng tối ưu kết hợp công viên cảnh quan, khu thể thao ngoài trời và hạ tầng điện âm mang lại không gian sống trong lành tại ARA.',
     image: '/images/tien-do-xay-dung-ara-5.webp',
-    imageAlt: 'Ảnh thực tế công viên sinh thái trung tâm với thảm hoa và lối dạo bộ tại Khu đô thị ARA Bình Minh',
+    imageAlt: 'Ảnh thực tế công viên sinh thái trung tâm với thảm hoa và lối dạo bộ tại Khu đô thị ARA',
     imageCaption: 'Ảnh thực tế: Công viên trung tâm với đường dạo bộ, vườn hoa và cây xanh đã hiện hữu tại dự án.',
     imageType: 'actual',
-    seoTitle: 'Tiện Ích & Không Gian Sống Xanh Tại Khu Đô Thị ARA Bình Minh Có Gì Nổi Bật?',
+    seoTitle: 'Tiện Ích & Không Gian Sống Xanh Tại Khu Đô Thị ARA Có Gì Nổi Bật?',
     seoDescription:
-      'Khám phá công viên trung tâm, đường dạo bộ xanh mát, khu thể thao ngoài trời và chuỗi tiện ích ngoại khu bán kính 3–8 phút quanh Khu đô thị ARA Bình Minh.',
+      'Khám phá công viên trung tâm, đường dạo bộ xanh mát, khu thể thao ngoài trời và chuỗi tiện ích ngoại khu bán kính 3–8 phút quanh Khu đô thị ARA.',
     keywords: [
       'Tiện ích Khu đô thị ARA',
       'Công viên Khu đô thị ARA',
-      'Đô thị sinh thái ARA Bình Minh',
+      'Đô thị sinh thái ARA',
       'Tiện ích Chánh Phú Hòa',
       'Sống xanh Khu đô thị ARA',
     ],
@@ -190,7 +189,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: 'cong-vien-trung-tam-hien-huu',
         heading: '1. Công viên trung tâm hiện hữu – Lá phổi xanh giữa lòng khu đô thị',
         paragraphs: [
-          'Tại Khu đô thị ARA Bình Minh, trải nghiệm sống của cư dân được đặt làm trọng tâm trong quy hoạch. Thay vì xây dựng dày đặc, dự án dành tỷ lệ quỹ đất đáng kể cho công viên trung tâm, vỉa hè cây xanh và các khoảng thở cảnh quan xen kẽ giữa các dãy nhà phố.',
+          'Tại Khu đô thị ARA, trải nghiệm sống của cư dân được đặt làm trọng tâm trong quy hoạch. Thay vì xây dựng dày đặc, dự án dành tỷ lệ quỹ đất đáng kể cho công viên trung tâm, vỉa hè cây xanh và các khoảng thở cảnh quan xen kẽ giữa các dãy nhà phố.',
           'Công viên trung tâm nổi bật với lối đi dạo lát đá uốn lượn quanh đài tiểu cảnh, thảm hoa nhiều tầng, không gian nghỉ chân thư giãn cùng khu vận động thể chất phục vụ đa dạng lứa tuổi từ người cao tuổi đến trẻ nhỏ.',
         ],
         bullets: [
@@ -208,7 +207,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         bullets: [
           '3 phút: Đến chợ Chánh Lưu, siêu thị Bách Hóa Xanh, cửa hàng tiện lợi và dịch vụ dân sinh.',
           '4 phút: Kết nối UBND phường, trường mầm non, tiểu học, THCS và THPT trong khu vực.',
-          '5 – 7 phút: Liền kề KCN VSIP 2, VSIP 2 Mở Rộng, KCN Mỹ Phước 3 và Đại học Quốc tế Miền Đông.',
+          '5 phút: Liền kề KCN VSIP 2, VSIP 2 Mở Rộng và KCN Mỹ Phước 3.',
           '8 phút: Tiếp cận Trung tâm Thành phố Mới, công viên trung tâm 75ha và TTTM Thế giới WTC.',
         ],
       },
@@ -241,15 +240,15 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     excerpt:
       'Phân tích phương án vay Vietbank 70%, cố định lãi suất 7,2%/năm trong 24 tháng, ân hạn gốc 36 tháng và chính sách thuê lại 12 triệu/tháng.',
     image: '/images/tien-do-xay-dung-ara-1.webp',
-    imageAlt: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu đang hoàn thiện tại Khu đô thị ARA Bình Minh',
-    imageCaption: 'Ảnh thực tế: Nhà phố 1 trệt 2 lầu tại Khu đô thị ARA Bình Minh với mức giá dự kiến từ 2,5 tỷ đồng.',
+    imageAlt: 'Ảnh thực tế dãy nhà phố 1 trệt 2 lầu đang hoàn thiện tại Khu đô thị ARA',
+    imageCaption: 'Ảnh thực tế: Nhà phố 1 trệt 2 lầu tại Khu đô thị ARA với mức giá dự kiến từ 2,5 tỷ đồng.',
     imageType: 'actual',
-    seoTitle: 'Bảng Giá & Bài Toán Dòng Tiền Nhà Phố Khu Đô Thị ARA Bình Minh 2,5 Tỷ',
+    seoTitle: 'Bảng Giá & Bài Toán Dòng Tiền Nhà Phố Khu Đô Thị ARA 2,5 Tỷ',
     seoDescription:
       'Phân tích chi tiết phương án vay Vietbank 70%, lãi suất cố định 7,2%/năm trong 24 tháng, ân hạn gốc 36 tháng, chiết khấu đến 7,5% tại Khu đô thị ARA.',
     keywords: [
       'Giá bán Khu đô thị ARA',
-      'Bảng giá ARA Bình Minh',
+      'Bảng giá ARA',
       'Chính sách thanh toán ARA',
       'Mua nhà phố 2,5 tỷ lãi suất 7,2%',
       'Vay Vietbank Khu đô thị ARA',
@@ -271,7 +270,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: 'von-ban-dau-va-don-bay-vietbank',
         heading: '1. Vốn ban đầu linh hoạt với đòn bẩy ngân hàng Vietbank lên đến 70%',
         paragraphs: [
-          'Trong bối cảnh giá nhà liền thổ tại nhiều khu vực giáp ranh TP.HCM ngày càng tăng cao, sản phẩm nhà phố 1 trệt 2 lầu bàn giao hoàn thiện ở mức giá dự kiến từ 2,5 tỷ đồng tại Khu đô thị ARA Bình Minh giúp mở rộng khả năng tiếp cận cho cả người mua ở thực lẫn nhà đầu tư.',
+          'Trong bối cảnh giá nhà liền thổ tại nhiều khu vực giáp ranh TP.HCM ngày càng tăng cao, sản phẩm nhà phố 1 trệt 2 lầu bàn giao hoàn thiện ở mức giá dự kiến từ 2,5 tỷ đồng tại Khu đô thị ARA giúp mở rộng khả năng tiếp cận cho cả người mua ở thực lẫn nhà đầu tư.',
           'Với sự đồng hành của ngân hàng đối tác Vietbank, khách hàng có thể tiếp cận khoản vay lên đến 70% giá trị hợp đồng (minh họa 1,75 tỷ đồng trên căn giá 2,5 tỷ đồng). Kết hợp phương án thanh toán theo tiến độ và ưu đãi chiết khấu, áp lực vốn ban đầu được giãn nhẹ đáng kể.',
         ],
         bullets: [
@@ -314,16 +313,16 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     updatedDate: '30/11/2026',
     isoUpdatedDate: '2026-11-30',
     readTime: '4 phút đọc',
-    title: 'Cập Nhật Tiến Độ Thi Công Thực Tế & Pháp Lý Sổ Hồng Tại ARA Bình Minh',
+    title: 'Cập Nhật Tiến Độ Thi Công Thực Tế & Pháp Lý Sổ Hồng Tại ARA',
     excerpt:
       'Hạ tầng điện âm, đường nhựa 12m–22m đã hiện hữu cùng tiến độ thi công thực tế các dãy nhà phố 1 trệt 2 lầu và thông tin pháp lý tại Khu đô thị ARA.',
     image: '/images/tien-do-xay-dung-ara-6.webp',
-    imageAlt: 'Ảnh thực tế tiến độ xây dựng công trường nhà phố và hạ tầng Khu đô thị ARA Bình Minh',
+    imageAlt: 'Ảnh thực tế tiến độ xây dựng công trường nhà phố và hạ tầng Khu đô thị ARA',
     imageCaption: 'Ảnh thực tế (11/2026): Toàn cảnh công trường Khu đô thị ARA với hạ tầng đường nhựa và khu dân cư hiện hữu bao quanh.',
     imageType: 'actual',
-    seoTitle: 'Tiến Độ Xây Dựng Thực Tế & Pháp Lý Khu Đô Thị ARA Bình Minh Mới Nhất',
+    seoTitle: 'Tiến Độ Xây Dựng Thực Tế & Pháp Lý Khu Đô Thị ARA Mới Nhất',
     seoDescription:
-      'Cập nhật ảnh công trường thực tế, hạ tầng điện âm nước máy, tiến độ xây dựng nhà phố 1 trệt 2 lầu và thông tin pháp lý sổ hồng tại Khu đô thị ARA Bình Minh.',
+      'Cập nhật ảnh công trường thực tế, hạ tầng điện âm nước máy, tiến độ xây dựng nhà phố 1 trệt 2 lầu và thông tin pháp lý sổ hồng tại Khu đô thị ARA.',
     keywords: [
       'Tiến độ Khu đô thị ARA',
       'Pháp lý Khu đô thị ARA',
@@ -348,7 +347,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: 'ha-tang-ky-thuat-hien-huu',
         heading: '1. Hạ tầng kỹ thuật và cảnh quan đã hiện hữu tại thực địa',
         paragraphs: [
-          'Khi trực tiếp tham quan Khu đô thị ARA Bình Minh tại Chánh Phú Hòa, khách hàng có thể kiểm chứng ngay diện mạo hạ tầng đã hình thành rõ nét. Hệ thống đường nội khu lộ giới 12m – 22m đã được trải nhựa phẳng đẹp, bó vỉa chỉnh chu và kết nối ra các trục giao thông xung quanh.',
+          'Khi trực tiếp tham quan Khu đô thị ARA tại Chánh Phú Hòa, khách hàng có thể kiểm chứng ngay diện mạo hạ tầng đã hình thành rõ nét. Hệ thống đường nội khu lộ giới 12m – 22m đã được trải nhựa phẳng đẹp, bó vỉa chỉnh chu và kết nối ra các trục giao thông xung quanh.',
           'Hệ thống điện âm, ống cấp thoát nước đô thị, trụ đèn chiếu sáng và công viên cây xanh trung tâm đều đã thi công đồng bộ, giúp khách hàng dễ hình dung môi trường sống thực tế trước khi quyết định giao dịch.',
         ],
         bullets: [
@@ -391,16 +390,16 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     updatedDate: '30/11/2026',
     isoUpdatedDate: '2026-11-30',
     readTime: '5 phút đọc',
-    title: 'Phân Tích Vị Trí Khu Đô Thị ARA Bình Minh: Kết Nối VSIP 2 & Vành Đai 4',
+    title: 'Phân Tích Vị Trí Khu Đô Thị ARA: Kết Nối VSIP 2 & Vành Đai 4',
     excerpt:
       'Đánh giá khách quan vị trí Khu Đô Thị ARA tại Chánh Phú Hòa: lợi thế trục ĐT741 – NE3, khoảng cách đến KCN VSIP 2, Mỹ Phước 3 và tác động của Vành Đai 4.',
     image: '/images/vi-tri-ara-binh-minh.webp',
-    imageAlt: 'Bản đồ minh họa vị trí Khu Đô Thị ARA Bình Minh tại Chánh Phú Hòa kết nối VSIP 2 và Vành Đai 4',
-    imageCaption: 'Sơ đồ minh họa: Kết nối giao thông từ Khu Đô Thị ARA Bình Minh đến ĐT741, VSIP 2 và Vành Đai 4.',
+    imageAlt: 'Bản đồ minh họa vị trí Khu Đô Thị ARA tại Chánh Phú Hòa kết nối VSIP 2 và Vành Đai 4',
+    imageCaption: 'Sơ đồ minh họa: Kết nối giao thông từ Khu Đô Thị ARA đến ĐT741, VSIP 2 và Vành Đai 4.',
     imageType: 'render',
-    seoTitle: 'Vị Trí Khu Đô Thị ARA Bình Minh Ở Đâu? Phân Tích Kết Nối VSIP 2 & Vành Đai 4',
+    seoTitle: 'Vị Trí Khu Đô Thị ARA Ở Đâu? Phân Tích Kết Nối VSIP 2 & Vành Đai 4',
     seoDescription:
-      'Phân tích chi tiết vị trí Khu Đô Thị ARA Bình Minh tại Chánh Phú Hòa, mặt tiền trục ĐT741 – đường NE3 (22m), kết nối KCN VSIP 2, Thành phố Mới và Vành Đai 4.',
+      'Phân tích chi tiết vị trí Khu Đô Thị ARA tại Chánh Phú Hòa, mặt tiền trục ĐT741 – đường NE3 (22m), kết nối KCN VSIP 2, Thành phố Mới và Vành Đai 4.',
     keywords: [
       'Vị trí khu đô thị ARA',
       'Khu đô thị ARA Chánh Phú Hòa',
@@ -412,7 +411,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     relatedHubPath: '/vi-tri',
     relatedHubLabel: 'Xem phân tích đầy đủ tại trang Vị Trí Khu Đô Thị ARA',
     sources: [
-      'Bản đồ quy hoạch kết nối giao thông và sơ đồ mặt bằng Khu Đô Thị ARA Bình Minh.',
+      'Bản đồ quy hoạch kết nối giao thông và sơ đồ mặt bằng Khu Đô Thị ARA.',
       'Khảo sát thời gian di chuyển thực tế quanh khu vực Chánh Phú Hòa – ĐT741 – VSIP 2.',
     ],
     keyTakeaways: [
@@ -425,7 +424,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: 'toa-do-truc-dt741-ne3',
         heading: '1. Tọa độ chiến lược ngay giao điểm ĐT741 và đường NE3 (22m)',
         paragraphs: [
-          'Nhìn trên sơ đồ tổng thể khu vực Chánh Phú Hòa, Khu Đô Thị ARA Bình Minh sở hữu lợi thế hiếm có khi kết nối trực tiếp ra trục ĐT741 (Nguyễn Văn Thành) ở phía Tây và tuyến đường song hành – trục Sài Gòn – Lộc Ninh ở phía Đông, trong khi trục đường NE3 rộng 22m chạy ngang qua dự án.',
+          'Nhìn trên sơ đồ tổng thể khu vực Chánh Phú Hòa, Khu Đô Thị ARA sở hữu lợi thế hiếm có khi kết nối trực tiếp ra trục ĐT741 (Nguyễn Văn Thành) ở phía Tây và tuyến đường song hành – trục Sài Gòn – Lộc Ninh ở phía Đông, trong khi trục đường NE3 rộng 22m chạy ngang qua dự án.',
           'Cấu trúc kết nối đa hướng này giúp cư dân di chuyển linh hoạt theo nhiều lộ trình khác nhau về Thành phố Mới, khu trung tâm dịch vụ và các tuyến vành đai mà không phụ thuộc vào một con đường độc đạo.',
         ],
       },
@@ -463,19 +462,19 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     updatedDate: '30/11/2026',
     isoUpdatedDate: '2026-11-30',
     readTime: '6 phút đọc',
-    title: 'Có Nên Mua Nhà Phố Khu Đô Thị ARA Bình Minh? Phân Tích Ở Thực & Cho Thuê',
+    title: 'Có Nên Mua Nhà Phố Khu Đô Thị ARA? Phân Tích Ở Thực & Cho Thuê',
     excerpt:
-      'Đánh giá ưu điểm, những lưu ý cần kiểm tra kỹ và phân tích mức độ phù hợp của nhà phố ARA Bình Minh cho người mua ở thực lẫn nhà đầu tư cho thuê.',
+      'Đánh giá ưu điểm, những lưu ý cần kiểm tra kỹ và phân tích mức độ phù hợp của nhà phố ARA cho người mua ở thực lẫn nhà đầu tư cho thuê.',
     image: '/images/nha-pho-ara-1-tret-2-lau.webp',
-    imageAlt: 'Phối cảnh minh họa nhà phố 1 trệt 2 lầu tại Khu Đô Thị ARA Bình Minh phù hợp ở thực và cho thuê',
+    imageAlt: 'Phối cảnh minh họa nhà phố 1 trệt 2 lầu tại Khu Đô Thị ARA phù hợp ở thực và cho thuê',
     imageCaption: 'Phối cảnh minh họa: Thiết kế nhà phố 1 trệt 2 lầu tại Khu Đô Thị ARA đáp ứng đồng thời nhu cầu ở thực và cho thuê.',
     imageType: 'render',
-    seoTitle: 'Có Nên Mua Khu Đô Thị ARA Bình Minh? Phân Tích Ưu Nhược Điểm Thực Tế',
+    seoTitle: 'Có Nên Mua Khu Đô Thị ARA? Phân Tích Ưu Nhược Điểm Thực Tế',
     seoDescription:
-      'Góc nhìn khách quan: Có nên mua nhà phố Khu Đô Thị ARA Bình Minh không? Đánh giá vị trí, giá từ 2,5 tỷ, nhu cầu thuê quanh VSIP 2 và những lưu ý pháp lý.',
+      'Góc nhìn khách quan: Có nên mua nhà phố Khu Đô Thị ARA không? Đánh giá vị trí, giá từ 2,5 tỷ, nhu cầu thuê quanh VSIP 2 và những lưu ý pháp lý.',
     keywords: [
       'Có nên mua khu đô thị ARA',
-      'Nhà phố ARA Bình Minh',
+      'Nhà phố ARA',
       'Bất động sản Chánh Phú Hòa',
       'Mua nhà gần KCN VSIP 2',
       'Kinh nghiệm mua nhà phố ARA',
@@ -484,8 +483,8 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     relatedHubPath: '/nha-pho-ara',
     relatedHubLabel: 'Xem chi tiết Thiết Kế Nhà Phố ARA 1 Trệt 2 Lầu',
     sources: [
-      'Tổng hợp thông tin quy hoạch, hạ tầng thực địa và chính sách dự kiến Khu Đô Thị ARA Bình Minh.',
-      'Nhận định phân tích chuyên môn của Phạm Văn Dũng – Địa ốc Á Châu (mang tính tham khảo hỗ trợ ra quyết định).',
+      'Tổng hợp thông tin quy hoạch, hạ tầng thực địa và chính sách dự kiến Khu Đô Thị ARA.',
+      'Nhận định phân tích chuyên môn của Phạm Văn Dũng (mang tính tham khảo hỗ trợ ra quyết định).',
     ],
     keyTakeaways: [
       'Phù hợp cao với nhóm khách hàng làm việc tại VSIP 2, Mỹ Phước 3, Thành phố Mới muốn sở hữu nhà liền thổ 1 trệt 2 lầu trong tầm giá dự kiến từ 2,5 tỷ.',
@@ -495,9 +494,9 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     sections: [
       {
         id: 'ai-phu-hop-mua-o-thuc',
-        heading: '1. Nhóm khách hàng mua ở thực nào phù hợp nhất với ARA Bình Minh?',
+        heading: '1. Nhóm khách hàng mua ở thực nào phù hợp nhất với ARA?',
         paragraphs: [
-          'Khu Đô Thị ARA Bình Minh đặc biệt phù hợp với các gia đình trẻ, kỹ sư, chuyên gia và hộ kinh doanh đang sinh sống hoặc làm việc quanh khu vực Chánh Phú Hòa, KCN VSIP 2, Mỹ Phước 3 và Thành phố Mới. Với diện tích lô 60m² – 100m² và kết cấu 1 trệt 2 lầu, không gian sinh hoạt đủ rộng cho gia đình 2 – 3 thế hệ.',
+          'Khu Đô Thị ARA đặc biệt phù hợp với các gia đình trẻ, kỹ sư, chuyên gia và hộ kinh doanh đang sinh sống hoặc làm việc quanh khu vực Chánh Phú Hòa, KCN VSIP 2, Mỹ Phước 3 và Thành phố Mới. Với diện tích lô 60m² – 100m² và kết cấu 1 trệt 2 lầu, không gian sinh hoạt đủ rộng cho gia đình 2 – 3 thế hệ.',
           'Ngoài ra, sự hiện diện sẵn của chợ Chánh Lưu, trường học các cấp và trạm y tế trong bán kính 3 – 6 phút giúp gia đình dọn về ở không bị rơi vào cảnh "đô thị bỏ trống thiếu dịch vụ".',
         ],
       },
@@ -513,7 +512,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         id: '4-luu-y-can-kiem-tra-truoc-khi-xuong-tien',
         heading: '3. 4 điểm cần kiểm tra kỹ trước khi quyết định đặt mua',
         paragraphs: [
-          'Để việc mua nhà phố tại Khu Đô Thị ARA Bình Minh an toàn và tối ưu nhất, khách hàng nên thực hiện đủ 4 bước thẩm định thực tế trước khi ký thỏa thuận:',
+          'Để việc mua nhà phố tại Khu Đô Thị ARA an toàn và tối ưu nhất, khách hàng nên thực hiện đủ 4 bước thẩm định thực tế trước khi ký thỏa thuận:',
         ],
         bullets: [
           'Đi khảo sát thực tế công trường vào cả ban ngày lẫn chiều tối để đánh giá hạ tầng, mật độ dân cư và đường kết nối.',
@@ -540,26 +539,26 @@ export function getArticleBySlug(slug: string): ProjectArticle | undefined {
 }
 
 /**
- * Kế hoạch 20 chủ đề Content SEO Topic Cluster (Khu Đô Thị ARA Bình Minh)
+ * Kế hoạch 20 chủ đề Content SEO Topic Cluster (Khu Đô Thị ARA)
  * - 6 chủ đề đã xuất bản dựa trên dữ liệu đã xác thực.
  * - 14 chủ đề ở trạng thái bản nháp (draft) kèm danh sách dữ liệu thực tế cần chủ website bổ sung trước khi xuất bản.
  */
 export const CONTENT_PLAN_20_TOPICS: ContentPlanTopic[] = [
-  { order: 1, topic: 'Khu đô thị ARA Bình Minh là gì?', targetKeyword: 'Khu đô thị ARA Bình Minh', status: 'published', linkedPath: '/bai-viet/khu-do-thi-ara-quy-mo-19-3ha-tam-diem-an-cu-dau-tu' },
-  { order: 2, topic: 'Khu đô thị ARA Bình Minh ở đâu?', targetKeyword: 'Vị trí khu đô thị ARA', status: 'published', linkedPath: '/vi-tri' },
-  { order: 3, topic: 'Bảng giá nhà phố ARA Bình Minh mới nhất', targetKeyword: 'Bảng giá ARA Bình Minh', status: 'published', linkedPath: '/bang-gia' },
+  { order: 1, topic: 'Khu đô thị ARA là gì?', targetKeyword: 'Khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/khu-do-thi-ara-quy-mo-19-3ha-tam-diem-an-cu-dau-tu' },
+  { order: 2, topic: 'Khu đô thị ARA ở đâu?', targetKeyword: 'Vị trí khu đô thị ARA', status: 'published', linkedPath: '/vi-tri' },
+  { order: 3, topic: 'Bảng giá nhà phố ARA mới nhất', targetKeyword: 'Bảng giá ARA', status: 'published', linkedPath: '/bang-gia' },
   { order: 4, topic: 'Phân tích vị trí khu đô thị ARA & kết nối VSIP 2 – Vành Đai 4', targetKeyword: 'Phân tích vị trí khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/vi-tri-khu-do-thi-ara-ket-noi-vsip-2-va-vanh-dai-4' },
   { order: 5, topic: 'Pháp lý khu đô thị ARA có gì?', targetKeyword: 'Pháp lý khu đô thị ARA', status: 'published', linkedPath: '/phap-ly' },
   { order: 6, topic: 'Chủ đầu tư khu đô thị ARA là ai?', targetKeyword: 'Chủ đầu tư khu đô thị ARA', status: 'published', linkedPath: '/chu-dau-tu' },
   { order: 7, topic: 'Thiết kế nhà phố ARA 1 trệt 2 lầu', targetKeyword: 'Nhà phố ARA 1 trệt 2 lầu', status: 'published', linkedPath: '/nha-pho-ara' },
   { order: 8, topic: 'Mặt bằng tổng thể khu đô thị ARA', targetKeyword: 'Mặt bằng khu đô thị ARA', status: 'published', linkedPath: '/mat-bang' },
-  { order: 9, topic: 'Tiến độ xây dựng ARA Bình Minh', targetKeyword: 'Tiến độ khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/cap-nhat-tien-do-xay-dung-va-phap-ly-so-hong-khu-do-thi-ara' },
+  { order: 9, topic: 'Tiến độ xây dựng ARA', targetKeyword: 'Tiến độ khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/cap-nhat-tien-do-xay-dung-va-phap-ly-so-hong-khu-do-thi-ara' },
   { order: 10, topic: 'Kết nối từ ARA đến khu công nghiệp VSIP 2', targetKeyword: 'Nhà phố gần VSIP 2', status: 'draft', requiredDataNote: 'Cần bổ sung ảnh đo khoảng cách Google Maps thực tế & thời gian di chuyển giờ cao điểm.' },
   { order: 11, topic: 'Chính sách thanh toán và hỗ trợ vay ngân hàng', targetKeyword: 'Chính sách thanh toán ARA', status: 'published', linkedPath: '/bai-viet/bai-toan-dong-tien-so-huu-nha-pho-ara-2-5-ty-lai-suat-7-2' },
-  { order: 12, topic: 'Có nên mua nhà tại ARA Bình Minh?', targetKeyword: 'Có nên mua khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/co-nen-mua-nha-pho-khu-do-thi-ara-binh-minh' },
+  { order: 12, topic: 'Có nên mua nhà tại ARA?', targetKeyword: 'Có nên mua khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/co-nen-mua-nha-pho-khu-do-thi-ara-binh-minh' },
   { order: 13, topic: 'Tiềm năng phát triển khu vực Chánh Phú Hòa', targetKeyword: 'Bất động sản Chánh Phú Hòa', status: 'draft', requiredDataNote: 'Cần bổ sung số liệu quy hoạch hành chính mới nhất và danh mục dự án hạ tầng công bố chính thức tại Chánh Phú Hòa.' },
   { order: 14, topic: 'Chi phí sở hữu nhà phố ARA (thuế, phí công chứng, phí quản lý)', targetKeyword: 'Chi phí mua nhà phố ARA', status: 'draft', requiredDataNote: 'Cần xác nhận biểu phí quản lý vận hành dự kiến, lệ phí trước bạ và danh mục vật liệu bàn giao chi tiết từ CĐT.' },
-  { order: 15, topic: 'Hướng dẫn tham quan dự án ARA Bình Minh', targetKeyword: 'Tham quan dự án ARA Bình Minh', status: 'draft', requiredDataNote: 'Cần bổ sung tọa độ ghim Google Maps chính xác của nhà mẫu/văn phòng bán hàng và lịch xe đưa đón cố định.' },
+  { order: 15, topic: 'Hướng dẫn tham quan dự án ARA', targetKeyword: 'Tham quan dự án ARA', status: 'draft', requiredDataNote: 'Cần bổ sung tọa độ ghim Google Maps chính xác của nhà mẫu/văn phòng bán hàng và lịch xe đưa đón cố định.' },
   { order: 16, topic: 'So sánh ARA với các dự án lân cận', targetKeyword: 'So sánh dự án Chánh Phú Hòa', status: 'draft', requiredDataNote: 'Cần dữ liệu giá bán và pháp lý xác thực tại cùng thời điểm của 2–3 dự án lân cận để so sánh khách quan.' },
   { order: 17, topic: 'Tiện ích sống tại khu đô thị ARA', targetKeyword: 'Tiện ích khu đô thị ARA', status: 'published', linkedPath: '/bai-viet/khong-gian-song-xanh-va-he-tien-ich-noi-khu-khu-do-thi-ara' },
   { order: 18, topic: 'Những lưu ý khi mua nhà phố tại ARA', targetKeyword: 'Lưu ý mua nhà phố ARA', status: 'draft', requiredDataNote: 'Cần bổ sung mẫu Hợp đồng mua bán và tiến độ thanh toán 20 đợt chi tiết theo từng mốc xây dựng.' },

@@ -84,7 +84,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             Liên Hệ Tư Vấn &amp; Tham Quan Thực Tế Khu Đô Thị ARA
           </h1>
           <p className="text-sm sm:text-base text-[#66513D] leading-relaxed">
-            Kết nối trực tiếp với chuyên viên tư vấn Phạm Văn Dũng – Địa ốc Á Châu để nhận bảng giá cập nhật, sơ đồ mặt bằng chi tiết, thông tin pháp lý và đặt lịch tham quan thực tế dự án Khu Đô Thị ARA Bình Minh tại Chánh Phú Hòa.
+            Kết nối trực tiếp với chuyên viên tư vấn Phạm Văn Dũng để nhận bảng giá cập nhật, sơ đồ mặt bằng chi tiết, thông tin pháp lý và đặt lịch tham quan thực tế dự án Khu Đô Thị ARA tại Chánh Phú Hòa.
           </p>
         </header>
 
@@ -95,7 +95,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-4 mb-5">
                 <img
                   src={ADVISOR_PROFILE.avatar}
-                  alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh tư vấn dự án Khu Đô Thị ARA Bình Minh"
+                  alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh tư vấn dự án Khu Đô Thị ARA"
                   width={80}
                   height={80}
                   className="w-16 h-16 rounded-full object-cover object-top border-2 border-[#D6B56A] bg-[#24180F]"
@@ -114,7 +114,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div className="space-y-3 text-xs sm:text-sm text-[#E6D5B8] border-t border-[#CDB083]/25 pt-4">
                 <div className="flex items-start gap-2.5">
                   <UserCheck className="w-4 h-4 text-[#D6B56A] shrink-0 mt-0.5" />
-                  <span>{ADVISOR_PROFILE.agency} · {ADVISOR_PROFILE.experience}</span>
+                  <span>{ADVISOR_PROFILE.experience}</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#D6B56A] shrink-0 mt-0.5" />
@@ -146,11 +146,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   <span>Chat Zalo</span>
                 </a>
               </div>
-            </div>
-
-            <div className="p-5 rounded-xl bg-[#FAF6EE] border border-[#CDB083]/85 text-xs text-[#5A4430] leading-relaxed">
-              <strong className="block text-[#3F2E1F] mb-1">Tuyên bố minh bạch vai trò</strong>
-              <p>{ADVISOR_PROFILE.editorialNotice}</p>
             </div>
           </div>
 

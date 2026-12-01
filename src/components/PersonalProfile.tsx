@@ -44,7 +44,7 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
                 <div className="relative z-10 w-full flex justify-center">
                   <img
                     src="/images/chuyen-gia-tu-van-ara-pham-van-dung.webp"
-                    alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh chuyên gia tư vấn dự án Khu Đô Thị ARA Bình Minh"
+                    alt="Phạm Văn Dũng - Phó Phòng Kinh Doanh chuyên gia tư vấn dự án Khu Đô Thị ARA"
                     width={400}
                     height={500}
                     fetchPriority="high"
@@ -200,7 +200,7 @@ export const PersonalProfile: React.FC<PersonalProfileProps> = () => {
                   Thành Tựu
                 </h3>
                 <p className="text-xs sm:text-sm text-[#66513D] leading-relaxed">
-                  5 năm kinh nghiệm, đồng hành cùng hơn 230 khách hàng, phân phối thành công 15 dự án cùng Địa ốc Á Châu.
+                  5 năm kinh nghiệm, đồng hành cùng hơn 230 khách hàng, phân phối thành công 15 dự án bất động sản.
                 </p>
               </div>
               <div className="pt-4 mt-6 border-t border-[#CDB083]/50 flex items-center gap-2 text-xs font-semibold text-[#78572F]">

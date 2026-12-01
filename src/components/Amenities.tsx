@@ -105,8 +105,8 @@ export const Amenities: React.FC<AmenitiesProps> = ({ onOpenImageModal }) => {
               <div className="relative rounded-xl overflow-hidden shadow-lg border border-[#CDB083] bg-[#FAF6EE] group">
                 <SafeImage
                   src={MAP_IMAGES.amenitiesMap}
-                  alt="Sơ đồ liên kết tiện ích ngoại khu quanh Khu Đô Thị ARA Bình Minh"
-                  fallbackTitle="Sơ đồ liên kết tiện ích Khu Đô Thị ARA Bình Minh"
+                  alt="Sơ đồ liên kết tiện ích ngoại khu quanh Khu Đô Thị ARA"
+                  fallbackTitle="Sơ đồ liên kết tiện ích Khu Đô Thị ARA"
                   aspectRatioClass="aspect-4/3"
                   width={1200}
                   height={900}

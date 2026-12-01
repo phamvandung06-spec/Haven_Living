@@ -291,16 +291,13 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
             <div className="p-5 rounded-xl bg-[#F4ECDD]/80 border border-[#CDB083]/80 space-y-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#78572F]">
                 <ShieldCheck className="w-4 h-4 text-[#9A7340]" />
-                <span>Nguồn Tham Khảo &amp; Lưu Ý Minh Bạch</span>
+                <span>Nguồn Tham Khảo</span>
               </div>
               <ul className="text-xs text-[#66513D] space-y-1.5 list-disc pl-5">
                 {article.sources.map((src, idx) => (
                   <li key={idx}>{src}</li>
                 ))}
               </ul>
-              <p className="text-[11px] text-[#705B45] leading-relaxed pt-1">
-                {ADVISOR_PROFILE.editorialNotice}
-              </p>
             </div>
           )}
 
@@ -308,7 +305,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
           <div className="p-5 sm:p-6 rounded-xl bg-[#E6D5B8]/45 border border-[#CDB083] flex flex-col sm:flex-row items-start gap-4">
             <img
               src={ADVISOR_PROFILE.avatar}
-              alt={`Tác giả ${article.author.name} - Chuyên viên tư vấn Khu Đô Thị ARA Bình Minh`}
+              alt={`Tác giả ${article.author.name} - Chuyên viên tư vấn Khu Đô Thị ARA`}
               width={64}
               height={64}
               loading="lazy"
@@ -323,7 +320,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                 {article.author.name}
               </div>
               <p className="text-xs text-[#574230] leading-relaxed">
-                {ADVISOR_PROFILE.role} · {ADVISOR_PROFILE.agency}. {ADVISOR_PROFILE.experience},{' '}
+                {ADVISOR_PROFILE.role}. {ADVISOR_PROFILE.experience},{' '}
                 {ADVISOR_PROFILE.servedClients} và {ADVISOR_PROFILE.projectsDistributed}.
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-4 text-xs">
@@ -349,7 +346,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
           <div className="mt-8 p-6 sm:p-8 rounded-xl bg-[#2C1F14] text-[#F4ECDD] border border-[#CDB083]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D6B56A]">
-                Hỗ Trợ Thông Tin Khu Đô Thị ARA Bình Minh
+                Hỗ Trợ Thông Tin Khu Đô Thị ARA
               </span>
               <h3 className="font-serif text-2xl font-semibold text-[#FAF6EE]">
                 Nhận Bảng Giá Dự Kiến &amp; Hồ Sơ Pháp Lý Kiểm Chứng
@@ -424,7 +421,7 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
               Đọc Thêm
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#3F2E1F]">
-              Bài Viết Liên Quan Về Khu Đô Thị ARA Bình Minh
+              Bài Viết Liên Quan Về Khu Đô Thị ARA
             </h2>
           </div>
           <a

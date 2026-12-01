@@ -119,7 +119,7 @@ export const Policies: React.FC<PoliciesProps> = ({
               Bảng Giá &amp; Chính Sách Ưu Đãi 2026
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-              Bảng Giá Và Chính Sách Thanh Toán Khu Đô Thị ARA Bình Minh
+              Bảng Giá Và Chính Sách Thanh Toán Khu Đô Thị ARA
             </h2>
             <p className="mt-5 text-[#4A3726] text-sm sm:text-base leading-relaxed bg-[#FAF6EE]/95 border border-[#CDB083] rounded-xl p-5 text-left shadow-xs">
               <strong className="text-[#3F2E1F]">Giá bán Khu Đô Thị ARA</strong> dự kiến chỉ từ{' '}

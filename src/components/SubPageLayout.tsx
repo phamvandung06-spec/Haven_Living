@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Maximize2,
   FileText,
-  Info,
   Calendar,
 } from 'lucide-react';
 import type { SubPageData } from '../data/subPagesData';
@@ -244,28 +243,6 @@ export const SubPageLayout: React.FC<SubPageLayoutProps> = ({
             </section>
           ))}
 
-          {/* E-E-A-T Transparency & Advisory Disclaimer */}
-          <aside className="p-5 rounded-xl bg-[#F4ECDD]/80 border border-[#CDB083]/80 flex flex-col sm:flex-row gap-4 items-start">
-            <Info className="w-5 h-5 text-[#9A7340] shrink-0 mt-0.5" />
-            <div className="text-xs text-[#5A4430] leading-relaxed space-y-1.5">
-              <p className="font-semibold text-[#3F2E1F]">
-                Minh bạch nguồn thông tin &amp; Vai trò tư vấn ({ADVISOR_PROFILE.name} – {ADVISOR_PROFILE.agency})
-              </p>
-              <p>{ADVISOR_PROFILE.editorialNotice}</p>
-              <p>
-                Xem thêm{' '}
-                <a
-                  href="/chinh-sach-bao-mat"
-                  onClick={(e) => handleInternalLink(e, '/chinh-sach-bao-mat')}
-                  className="underline font-semibold text-[#78572F] hover:text-[#3F2E1F]"
-                >
-                  Chính sách bảo mật &amp; Cơ chế đính chính thông tin
-                </a>
-                .
-              </p>
-            </div>
-          </aside>
-
           {/* Conversion CTA Banner */}
           <div className="p-6 sm:p-8 rounded-xl bg-gradient-to-br from-[#2C1F14] via-[#3F2E1F] to-[#2C1F14] text-[#F4ECDD] border border-[#D6B56A]/45 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1.5">
@@ -325,7 +302,7 @@ export const SubPageLayout: React.FC<SubPageLayoutProps> = ({
         <section aria-label="Chuyên mục liên quan" className="pt-4">
           <div className="flex items-center justify-between gap-4 mb-5">
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#3F2E1F]">
-              Tìm Hiểu Thêm Về Khu Đô Thị ARA Bình Minh
+              Tìm Hiểu Thêm Về Khu Đô Thị ARA
             </h2>
             <a
               href="/"

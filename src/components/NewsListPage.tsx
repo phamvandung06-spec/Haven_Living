@@ -43,13 +43,13 @@ export const NewsListPage: React.FC<NewsListPageProps> = ({ onNavigate }) => {
 
         <header className="max-w-3xl mb-10">
           <span className="block text-xs font-semibold tracking-[0.18em] text-[#9A7340] uppercase mb-3">
-            Cẩm Nang Bất Động Sản · Khu Đô Thị ARA Bình Minh
+            Cẩm Nang Bất Động Sản · Khu Đô Thị ARA
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] leading-tight mb-4">
-            Tin Tức &amp; Cẩm Nang Đầu Tư Khu Đô Thị ARA Bình Minh
+            Tin Tức &amp; Cẩm Nang Đầu Tư Khu Đô Thị ARA
           </h1>
           <p className="text-sm sm:text-base text-[#66513D] leading-relaxed">
-            Tổng hợp bài viết phân tích khách quan về quy hoạch 19,3 ha, vị trí kết nối Chánh Phú Hòa – VSIP 2 – Vành Đai 4, bài toán tài chính vay Vietbank 7,2%/năm, tiện ích sống xanh và tiến độ thực tế tại Khu Đô Thị ARA Bình Minh.
+            Tổng hợp bài viết phân tích khách quan về quy hoạch 19,3 ha, vị trí kết nối Chánh Phú Hòa – VSIP 2 – Vành Đai 4, bài toán tài chính vay Vietbank 7,2%/năm, tiện ích sống xanh và tiến độ thực tế tại Khu Đô Thị ARA.
           </p>
         </header>
 
@@ -139,7 +139,7 @@ export const NewsListPage: React.FC<NewsListPageProps> = ({ onNavigate }) => {
         {/* Topic Hub Cross-Navigation */}
         <section className="pt-10 border-t border-[#CDB083]">
           <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#3F2E1F] mb-5">
-            Chuyên Mục Hồ Sơ Dự Án Khu Đô Thị ARA Bình Minh
+            Chuyên Mục Hồ Sơ Dự Án Khu Đô Thị ARA
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {TOPIC_HUB_LINKS.filter((item) => item.href !== '/tin-tuc').map((hub) => (

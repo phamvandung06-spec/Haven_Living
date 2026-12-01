@@ -31,7 +31,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onNavigate }) 
             Tin Tức &amp; Phân Tích Dự Án
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#3F2E1F] tracking-tight font-serif text-balance leading-tight">
-            Nhịp Đập Dự Án Khu Đô Thị ARA Bình Minh
+            Nhịp Đập Dự Án Khu Đô Thị ARA
           </h2>
           <p className="mt-3.5 text-[#66513D] text-xs sm:text-sm md:text-base leading-relaxed text-balance max-w-2xl mx-auto">
             Cập nhật các bài viết phân tích quy hoạch, vị trí kết nối Chánh Phú Hòa – VSIP 2, chính sách tài chính và tiến độ hạ tầng thực tế tại Khu Đô Thị ARA.

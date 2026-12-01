@@ -2,25 +2,24 @@ import { FAQ_LIST, PROJECT_DETAILS } from './projectData';
 import type { ProjectArticle } from './articlesData';
 
 export const SITE_URL = 'https://www.khudothiara.com.vn';
-export const SITE_NAME = 'Khu Đô Thị ARA Bình Minh';
+export const SITE_NAME = 'Khu Đô Thị ARA';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/aistudio/_nh___i_di_n_web_fa707f2d.png`;
 export const SITE_LOGO_URL = `${SITE_URL}/images/logo-khu-do-thi-ara.webp`;
-export const SITE_LAST_UPDATED = '2026-11-30';
+export const SITE_LAST_UPDATED = '2026-12-01';
 
 export const ADVISOR_PROFILE = {
   name: 'Phạm Văn Dũng',
-  role: 'Phó Phòng Kinh Doanh – Tư vấn dự án Khu Đô Thị ARA Bình Minh',
-  agency: 'Địa ốc Á Châu (Đơn vị phân phối & tư vấn dự án)',
+  role: 'Phó Phòng Kinh Doanh – Tư vấn dự án Khu Đô Thị ARA',
+  agency: '',
   experience: '5 năm kinh nghiệm tư vấn bất động sản Bình Dương & vùng ven TP.HCM',
   servedClients: '230+ khách hàng đồng hành',
-  projectsDistributed: '15 dự án đã phân phối cùng Địa ốc Á Châu',
+  projectsDistributed: '15 dự án bất động sản đã phân phối',
   hotline: PROJECT_DETAILS.hotline,
   hotlineDisplay: PROJECT_DETAILS.hotlineDisplay,
   zaloUrl: PROJECT_DETAILS.zaloUrl,
   avatar: '/images/chuyen-gia-tu-van-ara-pham-van-dung.webp',
   workingHours: '08:00 – 18:00 (Thứ 2 – Chủ Nhật)',
-  editorialNotice:
-    'Website khudothiara.com.vn là kênh cung cấp thông tin, phân tích thị trường và hỗ trợ tư vấn dự án Khu Đô Thị ARA (Khu nhà ở Bình Minh) do chuyên viên tư vấn Phạm Văn Dũng – Địa ốc Á Châu vận hành, không đại diện phát ngôn chính thức thay cho chủ đầu tư. Mọi thông số giá bán, chính sách ưu đãi và tiến độ luôn được phân biệt rõ giữa thông tin đã công bố và thông tin dự kiến tham khảo.',
+  editorialNotice: '',
 };
 
 export interface BreadcrumbItem {
@@ -46,10 +45,10 @@ export interface RouteSeoMeta {
 export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   '/': {
     path: '/',
-    title: 'Khu Đô Thị ARA Bình Minh | Giá Bán, Vị Trí & Pháp Lý',
+    title: 'Khu Đô Thị ARA | Giá Bán, Vị Trí & Pháp Lý',
     description:
-      'Tìm hiểu khu đô thị ARA Bình Minh tại Chánh Phú Hòa, TP.HCM. Cập nhật bảng giá nhà phố, vị trí, mặt bằng, pháp lý, tiến độ và chính sách thanh toán.',
-    h1: 'Khu Đô Thị ARA Bình Minh – Chánh Phú Hòa, TP.HCM',
+      'Tìm hiểu khu đô thị ARA tại Chánh Phú Hòa, TP.HCM. Cập nhật bảng giá nhà phố, vị trí, mặt bằng, pháp lý, tiến độ và chính sách thanh toán.',
+    h1: 'Khu Đô Thị ARA – Chánh Phú Hòa, TP.HCM',
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -60,10 +59,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/tong-quan': {
     path: '/tong-quan',
-    title: 'Tổng Quan Khu Đô Thị ARA Bình Minh | Quy Mô 19,3 ha & 1.305 Sản Phẩm',
+    title: 'Tổng Quan Khu Đô Thị ARA | Quy Mô 19,3 ha & 1.305 Sản Phẩm',
     description:
       'Tổng quan dự án Khu Đô Thị ARA (Khu nhà ở Bình Minh): quy mô 19,3 ha, 1.305 sản phẩm nhà phố 1 trệt 2 lầu, shophouse, hạ tầng điện âm và định hướng phát triển.',
-    h1: 'Tổng Quan Khu Đô Thị ARA Bình Minh',
+    h1: 'Tổng Quan Khu Đô Thị ARA',
     ogImage: `${SITE_URL}/images/tong-quan-khu-do-thi-ara.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -76,10 +75,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/vi-tri': {
     path: '/vi-tri',
-    title: 'Vị Trí Khu Đô Thị ARA Bình Minh | Kết Nối Chánh Phú Hòa, VSIP 2 & Vành Đai 4',
+    title: 'Vị Trí Khu Đô Thị ARA | Kết Nối Chánh Phú Hòa, VSIP 2 & Vành Đai 4',
     description:
       'Phân tích chi tiết vị trí Khu Đô Thị ARA tại Chánh Phú Hòa, mặt tiền trục ĐT741 – đường NE3 (22m), cách KCN VSIP 2 khoảng 5 phút và Thành phố Mới 8 phút.',
-    h1: 'Vị Trí Khu Đô Thị ARA Bình Minh & Kết Nối Giao Thông',
+    h1: 'Vị Trí Khu Đô Thị ARA & Kết Nối Giao Thông',
     ogImage: `${SITE_URL}/images/vi-tri-ara-binh-minh.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -92,10 +91,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/bang-gia': {
     path: '/bang-gia',
-    title: 'Bảng Giá Khu Đô Thị ARA Bình Minh & Chính Sách Thanh Toán Mới Nhất',
+    title: 'Bảng Giá Khu Đô Thị ARA & Chính Sách Thanh Toán Mới Nhất',
     description:
-      'Cập nhật giá bán dự kiến nhà phố ARA Bình Minh từ 2,5 tỷ/căn 1 trệt 2 lầu, 4 phương án thanh toán chiết khấu tới 7,5%, vay Vietbank 70% lãi 7,2%/năm, ân hạn gốc 36 tháng.',
-    h1: 'Bảng Giá Khu Đô Thị ARA Bình Minh & Chính Sách Thanh Toán',
+      'Cập nhật giá bán dự kiến nhà phố ARA từ 2,5 tỷ/căn 1 trệt 2 lầu, 4 phương án thanh toán chiết khấu tới 7,5%, vay Vietbank 70% lãi 7,2%/năm, ân hạn gốc 36 tháng.',
+    h1: 'Bảng Giá Khu Đô Thị ARA & Chính Sách Thanh Toán',
     ogImage: `${SITE_URL}/images/nha-pho-ara-1-tret-2-lau.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -108,10 +107,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/phap-ly': {
     path: '/phap-ly',
-    title: 'Pháp Lý Khu Đô Thị ARA Bình Minh | Quy Hoạch 1/500 & Sổ Hồng Lâu Dài',
+    title: 'Pháp Lý Khu Đô Thị ARA | Quy Hoạch 1/500 & Sổ Hồng Lâu Dài',
     description:
       'Thông tin pháp lý Khu Đô Thị ARA (tên pháp lý Khu nhà ở Bình Minh): quy hoạch 1/500, hạ tầng kỹ thuật hoàn thiện, sổ hồng riêng sở hữu lâu dài và quy trình kiểm tra hồ sơ.',
-    h1: 'Pháp Lý Khu Đô Thị ARA Bình Minh Gồm Những Gì?',
+    h1: 'Pháp Lý Khu Đô Thị ARA Gồm Những Gì?',
     ogImage: `${SITE_URL}/images/tien-do-xay-dung-ara-6.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -124,10 +123,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/chu-dau-tu': {
     path: '/chu-dau-tu',
-    title: 'Chủ Đầu Tư Khu Đô Thị ARA Bình Minh | Địa Ốc Bình Minh & Đối Tác',
+    title: 'Chủ Đầu Tư Khu Đô Thị ARA | Địa Ốc Bình Minh & Đối Tác',
     description:
       'Tìm hiểu chủ đầu tư Khu Đô Thị ARA là Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh, ngân hàng Vietbank đồng hành và đơn vị tư vấn phân phối dự án.',
-    h1: 'Chủ Đầu Tư Khu Đô Thị ARA Bình Minh Là Ai?',
+    h1: 'Chủ Đầu Tư Khu Đô Thị ARA Là Ai?',
     ogImage: `${SITE_URL}/images/khu-do-thi-ara-binh-minh.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -140,10 +139,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/mat-bang': {
     path: '/mat-bang',
-    title: 'Mặt Bằng Khu Đô Thị ARA Bình Minh | Sơ Đồ Quy Hoạch 19,3 ha Chi Tiết',
+    title: 'Mặt Bằng Khu Đô Thị ARA | Sơ Đồ Quy Hoạch 19,3 ha Chi Tiết',
     description:
       'Xem sơ đồ mặt bằng tổng thể Khu Đô Thị ARA quy mô 19,3 ha gồm 1.305 sản phẩm nhà phố, shophouse và 310 căn nhà ở xã hội, đường nội bộ bàn cờ 12m – 22m điện âm.',
-    h1: 'Mặt Bằng Tổng Thể Khu Đô Thị ARA Bình Minh (19,3 ha)',
+    h1: 'Mặt Bằng Tổng Thể Khu Đô Thị ARA (19,3 ha)',
     ogImage: `${SITE_URL}/images/mat-bang-khu-do-thi-ara.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -156,10 +155,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/nha-pho-ara': {
     path: '/nha-pho-ara',
-    title: 'Nhà Phố ARA Bình Minh 1 Trệt 2 Lầu | Thiết Kế, Diện Tích & Bàn Giao',
+    title: 'Nhà Phố ARA 1 Trệt 2 Lầu | Thiết Kế, Diện Tích & Bàn Giao',
     description:
-      'Chi tiết thiết kế nhà phố ARA Bình Minh 1 trệt 2 lầu hoàn thiện và shophouse thương mại: diện tích lô 60m² – 100m², công năng tối ưu ở thực và khai thác cho thuê.',
-    h1: 'Thiết Kế Nhà Phố ARA Bình Minh 1 Trệt 2 Lầu & Shophouse',
+      'Chi tiết thiết kế nhà phố ARA 1 trệt 2 lầu hoàn thiện và shophouse thương mại: diện tích lô 60m² – 100m², công năng tối ưu ở thực và khai thác cho thuê.',
+    h1: 'Thiết Kế Nhà Phố ARA 1 Trệt 2 Lầu & Shophouse',
     ogImage: `${SITE_URL}/images/nha-pho-ara-1-tret-2-lau.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -172,7 +171,7 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/tien-ich': {
     path: '/tien-ich',
-    title: 'Tiện Ích Khu Đô Thị ARA Bình Minh | Công Viên Xanh & Liên Kết 3–8 Phút',
+    title: 'Tiện Ích Khu Đô Thị ARA | Công Viên Xanh & Liên Kết 3–8 Phút',
     description:
       'Khám phá hệ thống tiện ích nội khu (công viên trung tâm, đại lộ shophouse, trường mầm non, điện âm 100%) và liên kết ngoại khu 3–8 phút quanh Khu Đô Thị ARA.',
     h1: 'Hệ Thống Tiện Ích Nội Khu & Ngoại Khu Khu Đô Thị ARA',
@@ -188,10 +187,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/tien-do': {
     path: '/tien-do',
-    title: 'Tiến Độ Khu Đô Thị ARA Bình Minh | Ảnh Thực Tế Hạ Tầng & Xây Dựng',
+    title: 'Tiến Độ Khu Đô Thị ARA | Ảnh Thực Tế Hạ Tầng & Xây Dựng',
     description:
-      'Cập nhật tiến độ xây dựng thực tế Khu Đô Thị ARA Bình Minh: hạ tầng đường nhựa 12m–22m, điện âm, công viên trung tâm hiện hữu và các dãy nhà phố đang thi công.',
-    h1: 'Tiến Độ Xây Dựng Thực Tế Khu Đô Thị ARA Bình Minh',
+      'Cập nhật tiến độ xây dựng thực tế Khu Đô Thị ARA: hạ tầng đường nhựa 12m–22m, điện âm, công viên trung tâm hiện hữu và các dãy nhà phố đang thi công.',
+    h1: 'Tiến Độ Xây Dựng Thực Tế Khu Đô Thị ARA',
     ogImage: `${SITE_URL}/images/tien-do-xay-dung-ara-1.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -204,10 +203,10 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/tin-tuc': {
     path: '/tin-tuc',
-    title: 'Tin Tức & Phân Tích Chuyên Sâu Khu Đô Thị ARA Bình Minh',
+    title: 'Tin Tức & Phân Tích Chuyên Sâu Khu Đô Thị ARA',
     description:
-      'Tổng hợp bài viết phân tích quy hoạch, vị trí, bảng giá, pháp lý, bài toán tài chính và tiến độ thực tế tại Khu Đô Thị ARA Bình Minh, Chánh Phú Hòa.',
-    h1: 'Tin Tức & Cẩm Nang Đầu Tư Khu Đô Thị ARA Bình Minh',
+      'Tổng hợp bài viết phân tích quy hoạch, vị trí, bảng giá, pháp lý, bài toán tài chính và tiến độ thực tế tại Khu Đô Thị ARA, Chánh Phú Hòa.',
+    h1: 'Tin Tức & Cẩm Nang Đầu Tư Khu Đô Thị ARA',
     ogImage: `${SITE_URL}/images/phoi-canh-ara-binh-minh.webp`,
     ogType: 'website',
     lastmod: SITE_LAST_UPDATED,
@@ -220,9 +219,9 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/lien-he': {
     path: '/lien-he',
-    title: 'Liên Hệ Tư Vấn & Đăng Ký Tham Quan Khu Đô Thị ARA Bình Minh',
+    title: 'Liên Hệ Tư Vấn & Đăng Ký Tham Quan Khu Đô Thị ARA',
     description:
-      'Liên hệ chuyên viên tư vấn Phạm Văn Dũng – Địa ốc Á Châu qua Hotline/Zalo 0972.114.877 để nhận bảng giá, sơ đồ mặt bằng và đăng ký tham quan thực tế dự án ARA.',
+      'Liên hệ chuyên viên tư vấn Phạm Văn Dũng qua Hotline/Zalo 0972.114.877 để nhận bảng giá, sơ đồ mặt bằng và đăng ký tham quan thực tế dự án Khu Đô Thị ARA.',
     h1: 'Liên Hệ Tư Vấn & Tham Quan Thực Tế Khu Đô Thị ARA',
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
@@ -252,9 +251,9 @@ export const ROUTE_SEO_META: Record<string, RouteSeoMeta> = {
   },
   '/404': {
     path: '/404',
-    title: 'Không Tìm Thấy Trang (404) | Khu Đô Thị ARA Bình Minh',
+    title: 'Không Tìm Thấy Trang (404) | Khu Đô Thị ARA',
     description:
-      'Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển. Vui lòng quay lại trang chủ Khu Đô Thị ARA Bình Minh.',
+      'Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển. Vui lòng quay lại trang chủ Khu Đô Thị ARA.',
     h1: 'Không Tìm Thấy Trang Yêu Cầu',
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
@@ -318,21 +317,21 @@ export function buildRouteJsonLd(meta: RouteSeoMeta, article?: ProjectArticle): 
     {
       '@type': ['Organization', 'RealEstateAgent'],
       '@id': `${SITE_URL}/#organization`,
-      name: 'Kênh Tư Vấn Dự Án Khu Đô Thị ARA Bình Minh – Phạm Văn Dũng',
-      alternateName: 'Khu Đô Thị ARA Bình Minh',
+      name: 'Kênh Tư Vấn Dự Án Khu Đô Thị ARA – Phạm Văn Dũng',
+      alternateName: 'Khu Đô Thị ARA',
       url: `${SITE_URL}/`,
       logo: {
         '@type': 'ImageObject',
         '@id': `${SITE_URL}/#logo`,
         url: SITE_LOGO_URL,
-        caption: 'Logo dự án Khu Đô Thị ARA Bình Minh',
+        caption: 'Logo dự án Khu Đô Thị ARA',
       },
       image: {
         '@type': 'ImageObject',
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 600,
-        caption: 'Phối cảnh đại lộ thương mại Khu Đô Thị ARA Bình Minh',
+        caption: 'Phối cảnh đại lộ thương mại Khu Đô Thị ARA',
       },
       telephone: '+84-972-114-877',
       priceRange: 'Từ 2,5 Tỷ VND (dự kiến)',

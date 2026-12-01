@@ -28,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
     { label: 'Vị Trí', path: '/vi-tri', homeHash: '#vi-tri' },
     { label: 'Mặt Bằng', path: '/mat-bang', homeHash: '#mat-bang' },
     { label: 'Bảng Giá', path: '/bang-gia', homeHash: '#chinh-sach' },
-    { label: 'Pháp Lý', path: '/phap-ly', homeHash: '#phap-ly' },
+    { label: 'Pháp Lý', path: '/phap-ly', homeHash: undefined },
     { label: 'Tiện Ích', path: '/tien-ich', homeHash: '#tien-ich' },
     { label: 'Tiến Độ', path: '/tien-do', homeHash: '#tien-do' },
     { label: 'Tin Tức', path: '/tin-tuc', homeHash: undefined },
@@ -68,11 +68,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
             className="flex items-center gap-2 whitespace-nowrap shrink-0 group py-0.5"
-            aria-label="Khu Đô Thị ARA Bình Minh - Về trang chủ"
+            aria-label="Khu Đô Thị ARA - Về trang chủ"
           >
             <img
               src="/images/logo-khu-do-thi-ara.webp"
-              alt="Logo Khu Đô Thị ARA Bình Minh - Kiến Tạo Giá Trị Sống"
+              alt="Logo Khu Đô Thị ARA - Kiến Tạo Giá Trị Sống"
               width={132}
               height={44}
               decoding="async"
@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, onNavigate }) => {
 
           {/* Zone 2: Single-line clean text nav links (real crawlable SEO URLs!) */}
           <nav
-            aria-label="Điều hướng chính Khu Đô Thị ARA Bình Minh"
+            aria-label="Điều hướng chính Khu Đô Thị ARA"
             className="hidden lg:flex items-center gap-4 xl:gap-5 text-xs font-semibold uppercase tracking-[0.06em]"
           >
             {navLinks.map((link) => {
