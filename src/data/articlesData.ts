@@ -39,7 +39,7 @@ export interface ProjectArticle {
   image: string;
   imageAlt: string;
   imageCaption: string;
-  imageType: 'render' | 'actual';
+  imageType: 'render' | 'actual' | 'event';
   seoTitle: string;
   seoDescription: string;
   keywords: string[];
@@ -61,13 +61,106 @@ export interface ContentPlanTopic {
 }
 
 const DEFAULT_AUTHOR: ArticleAuthor = {
-  name: 'Phạm Văn Dũng',
-  role: 'Phó Phòng Kinh Doanh – Tư vấn dự án Khu Đô Thị ARA',
+  name: 'Khu Đô Thị ARA',
+  role: 'Thông tin dự án Khu Đô Thị ARA',
   agency: '',
-  avatar: '/images/chuyen-gia-tu-van-ara-pham-van-dung.webp',
+  avatar: '',
 };
 
 export const ARA_ARTICLES: ProjectArticle[] = [
+  {
+    id: 'ara-su-kien-chia-se-goc-nhin-an-cu-dau-tu',
+    slug: 'su-kien-chia-se-goc-nhin-an-cu-dau-tu-khu-do-thi-ara',
+    status: 'published',
+    tag: '#SỰ KIỆN ARA',
+    categoryName: 'Sự Kiện & Ưu Đãi',
+    date: '',
+    isoDate: '2026-12-05',
+    updatedDate: '',
+    isoUpdatedDate: '2026-12-05',
+    readTime: '4 phút đọc',
+    title: 'Sự Kiện Khu Đô Thị ARA: Chia Sẻ Góc Nhìn An Cư – Đầu Tư & Bốc Thăm May Mắn',
+    excerpt:
+      'Trân trọng kính mời Quý khách hàng tham dự sự kiện Chia sẻ góc nhìn An Cư – Đầu Tư tại VPBH Khu Đô Thị ARA (08h00 – 12h00, Chủ Nhật 06/12/2026) cùng chương trình bốc thăm may mắn nhiều giải thưởng tiền mặt hấp dẫn.',
+    image:
+      '/assets/aistudio/1796433026398_2136848023347180162_g6194137925041367248_36c9612f2bcf72fe7ff551057c768d57_2ff34ebc.jpg',
+    imageAlt:
+      'Thư mời tham dự sự kiện Chia sẻ góc nhìn An Cư - Đầu Tư tại Khu Đô Thị ARA ngày 06/12/2026 với chương trình bốc thăm may mắn tiền mặt',
+    imageCaption:
+      'Thư mời sự kiện "Chia sẻ góc nhìn An Cư – Đầu Tư" diễn ra vào 08h00 – 12h00 Chủ Nhật ngày 06/12/2026 tại VPBH ARA, Phường Chánh Phú Hòa, TP. Hồ Chí Minh.',
+    imageType: 'event',
+    seoTitle: 'Sự Kiện Khu Đô Thị ARA 06/12/2026: Chia Sẻ Góc Nhìn An Cư – Đầu Tư',
+    seoDescription:
+      'Kính mời tham dự sự kiện Chia sẻ góc nhìn An Cư – Đầu Tư tại VPBH Khu Đô Thị ARA (08h00 – 12h00, 06/12/2026, Chánh Phú Hòa, TP.HCM). Cập nhật chính sách mới & bốc thăm tiền mặt lên tới 5 triệu đồng.',
+    keywords: [
+      'Sự kiện Khu đô thị ARA',
+      'Chia sẻ góc nhìn An Cư Đầu Tư',
+      'Khu đô thị ARA',
+      'VPBH ARA Chánh Phú Hòa',
+      'Bốc thăm may mắn Khu đô thị ARA',
+    ],
+    author: DEFAULT_AUTHOR,
+    relatedHubPath: '/tong-quan',
+    relatedHubLabel: 'Xem Tổng Quan Khu Đô Thị ARA',
+    sources: [
+      'Thông báo sự kiện chính thức tại Văn phòng Bán hàng (VPBH) Khu Đô Thị ARA – Phường Chánh Phú Hòa, TP. Hồ Chí Minh.',
+    ],
+    keyTakeaways: [
+      'Thời gian tổ chức: 08h00 – 12h00 | Chủ Nhật, Ngày 06/12/2026 tại VPBH ARA – Phường Chánh Phú Hòa, TP. Hồ Chí Minh.',
+      '3 nội dung trọng tâm: Giải pháp an cư bền vững cho gia đình, phân tích cơ hội đầu tư tiềm năng đón đầu thị trường và cập nhật thông tin, chính sách mới nhất của Khu Đô Thị ARA.',
+      'Chương trình Bốc Thăm May Mắn dành cho khách tham dự với 16 giải thưởng tiền mặt hấp dẫn, giải Đặc Biệt trị giá 5.000.000đ.',
+    ],
+    sections: [
+      {
+        id: 'thu-moi-su-kien-an-cu-dau-tu-ara',
+        heading: '1. Trân trọng kính mời tham dự sự kiện "Chia sẻ góc nhìn An Cư – Đầu Tư" tại Khu Đô Thị ARA',
+        paragraphs: [
+          'Bạn đang tìm kiếm một không gian sống lý tưởng, quy hoạch đồng bộ cho cả gia đình hay một kênh đầu tư bất động sản sinh lời bền vững? Sự kiện đặc biệt "Chia sẻ góc nhìn An Cư – Đầu Tư" tại Khu Đô Thị ARA vào cuối tuần này chính là dịp trực tiếp trải nghiệm thực tế dự án và cập nhật những góc nhìn thị trường chuyên sâu.',
+          'Chương trình được tổ chức trực tiếp tại Văn phòng Bán hàng (VPBH) ARA, giúp Quý khách hàng dễ dàng khảo sát thực địa hạ tầng khu đô thị 19,3 ha, đánh giá vị trí kết nối Chánh Phú Hòa – VSIP 2 và trao đổi trực tiếp các phương án tài chính phù hợp nhất.',
+        ],
+        bullets: [
+          'Thời gian: 08h00 – 12h00 | Chủ Nhật, Ngày 06/12/2026.',
+          'Địa điểm: VPBH ARA – Phường Chánh Phú Hòa, TP. Hồ Chí Minh.',
+          'Đối tượng tham dự: Khách hàng quan tâm mua ở thực, gia đình trẻ tìm nhà phố hoàn thiện và nhà đầu tư tìm kiếm tài sản gia tăng giá trị dài hạn.',
+        ],
+      },
+      {
+        id: 'noi-dung-noi-bat-tai-su-kien',
+        heading: '2. Những nội dung nổi bật tại sự kiện Khu Đô Thị ARA',
+        paragraphs: [
+          'Nhằm mang đến giá trị thiết thực và thông tin minh bạch cho khách tham dự, sự kiện tập trung vào 3 chuyên đề cốt lõi xoay quanh bài toán chọn nơi an cư chuẩn mực và chiến lược đầu tư an toàn trong giai đoạn thị trường mới:',
+        ],
+        bullets: [
+          'Giải pháp an cư bền vững cho cả gia đình: Khám phá thiết kế nhà phố 1 trệt 2 lầu hoàn thiện, hạ tầng điện âm, công viên trung tâm và hệ tiện ích đầy đủ ngay tại Khu Đô Thị ARA.',
+          'Phân tích cơ hội đầu tư tiềm năng, đón đầu thị trường: Đánh giá động lực tăng trưởng của khu vực Chánh Phú Hòa liền kề cụm khu công nghiệp VSIP 2 và các tuyến giao thông huyết mạch như ĐT741, trục NE3 và Vành Đai 4.',
+          'Cập nhật thông tin và chính sách mới nhất của dự án: Tiếp cận giỏ hàng, lịch thanh toán, phương án hỗ trợ tài chính ngân hàng và các chương trình ưu đãi mới nhất ngay tại sự kiện.',
+        ],
+        highlightBox: {
+          title: 'Trải nghiệm thực tế ngay tại Văn phòng Bán hàng ARA',
+          content:
+            'Bên cạnh phần chia sẻ chuyên đề, khách hàng tham dự được tham quan trực tiếp hạ tầng thực tế, xem sa bàn quy hoạch và nhận tư vấn phương án tài chính phù hợp theo nhu cầu an cư hoặc khai thác cho thuê.',
+        },
+      },
+      {
+        id: 'boc-tham-may-man-qua-tang-khach-tham-du',
+        heading: '3. Bốc thăm may mắn – Quà tặng tiền mặt hấp dẫn dành cho khách tham dự',
+        paragraphs: [
+          'Thay lời tri ân Quý khách hàng dành thời gian cuối tuần đến tham dự và tìm hiểu dự án, Ban Tổ Chức triển khai chương trình Bốc Thăm May Mắn ngay trong khuôn khổ sự kiện ngày 06/12/2026 với tổng cộng 16 giải thưởng tiền mặt hấp dẫn:',
+        ],
+        bullets: [
+          '01 Giải Đặc Biệt: Tiền mặt trị giá 5.000.000đ.',
+          '02 Giải Nhất: Tiền mặt trị giá 2.000.000đ/giải.',
+          '03 Giải Nhì: Tiền mặt trị giá 1.000.000đ/giải.',
+          '10 Giải Khuyến Khích: Tiền mặt trị giá 500.000đ/giải.',
+        ],
+        highlightBox: {
+          title: 'Đăng ký tham dự & giữ suất đón tiếp chu đáo',
+          content:
+            'Quý khách hàng có nhu cầu đăng ký tham dự sự kiện "Chia sẻ góc nhìn An Cư – Đầu Tư" vào Chủ Nhật ngày 06/12/2026 vui lòng liên hệ Hotline/Zalo 0972.114.877 để nhận thiệp mời, định vị đường đi đến VPBH ARA và hỗ trợ đặt lịch tham quan thực tế.',
+        },
+      },
+    ],
+  },
   {
     id: 'ara-quy-hoach-19-3ha',
     slug: 'khu-do-thi-ara-quy-mo-19-3ha-tam-diem-an-cu-dau-tu',
@@ -369,7 +462,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         heading: '3. Những hạng mục pháp lý khách hàng nên kiểm tra trực tiếp',
         paragraphs: [
           'Khu đô thị ARA có tên pháp lý là Khu nhà ở Bình Minh, do Công ty TNHH Tư Vấn Đầu Tư & Phát Triển Địa Ốc Bình Minh làm chủ đầu tư. Để hoàn toàn yên tâm trước khi đặt cọc hoặc ký hợp đồng, khách hàng nên trực tiếp xem bản sao công chứng các văn bản: quyết định phê duyệt quy hoạch 1/500, giấy phép xây dựng, tiến độ cấp sổ hồng riêng và mẫu hợp đồng mua bán.',
-          'Chuyên viên tư vấn Phạm Văn Dũng hỗ trợ đặt lịch tham quan thực địa công trường và đối chiếu tài liệu pháp lý minh bạch mỗi ngày qua Hotline/Zalo 0972.114.877.',
+          'Đội ngũ tư vấn Khu Đô Thị ARA hỗ trợ đặt lịch tham quan thực địa công trường và đối chiếu tài liệu pháp lý minh bạch mỗi ngày qua Hotline/Zalo 0972.114.877.',
         ],
         highlightBox: {
           title: 'Hỗ trợ khảo sát thực địa minh bạch',
@@ -484,7 +577,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
     relatedHubLabel: 'Xem chi tiết Thiết Kế Nhà Phố ARA 1 Trệt 2 Lầu',
     sources: [
       'Tổng hợp thông tin quy hoạch, hạ tầng thực địa và chính sách dự kiến Khu Đô Thị ARA.',
-      'Nhận định phân tích chuyên môn của Phạm Văn Dũng (mang tính tham khảo hỗ trợ ra quyết định).',
+      'Tổng hợp phân tích thị trường bất động sản khu vực Chánh Phú Hòa – VSIP 2 (mang tính tham khảo hỗ trợ ra quyết định).',
     ],
     keyTakeaways: [
       'Phù hợp cao với nhóm khách hàng làm việc tại VSIP 2, Mỹ Phước 3, Thành phố Mới muốn sở hữu nhà liền thổ 1 trệt 2 lầu trong tầm giá dự kiến từ 2,5 tỷ.',
@@ -523,7 +616,7 @@ export const ARA_ARTICLES: ProjectArticle[] = [
         highlightBox: {
           title: 'Tư vấn khách quan theo nhu cầu thực tế',
           content:
-            'Mỗi khách hàng có mức vốn tự có và mục tiêu khác nhau. Bạn có thể liên hệ trực tiếp Phạm Văn Dũng (0972.114.877) để nhận bảng tính dòng tiền cá nhân hóa và lịch đi xem dự án miễn phí.',
+            'Mỗi khách hàng có mức vốn tự có và mục tiêu khác nhau. Bạn có thể liên hệ trực tiếp qua Hotline/Zalo 0972.114.877 để nhận bảng tính dòng tiền cá nhân hóa và lịch đi xem dự án miễn phí.',
         },
       },
     ],

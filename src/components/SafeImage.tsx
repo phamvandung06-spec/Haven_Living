@@ -6,6 +6,7 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   allowZoom?: boolean;
   onZoom?: () => void;
   aspectRatioClass?: string;
+  imgClassName?: string;
 }
 
 export const SafeImage: React.FC<SafeImageProps> = ({
@@ -16,6 +17,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   onZoom,
   aspectRatioClass = 'aspect-video',
   className = '',
+  imgClassName = '',
   loading,
   ...props
 }) => {
@@ -49,7 +51,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
         loading={loading ?? 'lazy'}
         decoding="async"
         onError={() => setHasError(true)}
-        className={`w-full h-full object-cover transition-transform duration-700 ease-out ${
+        className={`w-full h-full ${imgClassName || 'object-cover'} transition-transform duration-700 ease-out ${
           allowZoom ? 'group-hover:scale-105 cursor-pointer' : ''
         }`}
         onClick={allowZoom && onZoom ? onZoom : undefined}

@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  Calendar,
   Clock,
   CheckCircle2,
   Phone,
@@ -14,11 +13,9 @@ import {
   BookOpen,
   ShieldCheck,
   List,
-  RefreshCw,
 } from 'lucide-react';
 import { PUBLISHED_ARTICLES, ProjectArticle } from '../data/articlesData';
 import { PROJECT_DETAILS } from '../data/projectData';
-import { ADVISOR_PROFILE } from '../data/seoConfig';
 import { SafeImage } from './SafeImage';
 import { trackSeoEvent } from '../utils/analytics';
 
@@ -104,18 +101,6 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                 {article.tag}
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#705B45] font-medium">
-                <Calendar className="w-3.5 h-3.5 text-[#9A7340]" />
-                <span>Đăng:</span>
-                <time dateTime={article.isoDate}>{article.date}</time>
-              </span>
-              {article.updatedDate && article.isoUpdatedDate && (
-                <span className="inline-flex items-center gap-1.5 text-[#705B45] font-medium">
-                  <RefreshCw className="w-3.5 h-3.5 text-[#9A7340]" />
-                  <span>Cập nhật:</span>
-                  <time dateTime={article.isoUpdatedDate}>{article.updatedDate}</time>
-                </span>
-              )}
-              <span className="inline-flex items-center gap-1.5 text-[#705B45] font-medium">
                 <Clock className="w-3.5 h-3.5 text-[#9A7340]" />
                 <span>{article.readTime}</span>
               </span>
@@ -148,23 +133,11 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
             {article.excerpt}
           </p>
 
-          {/* Compact Author Byline */}
+          {/* Related Hub Link */}
           <div className="mt-5 pt-4 border-t border-[#CDB083]/60 flex flex-wrap items-center justify-between gap-3 text-xs text-[#66513D]">
-            <div className="flex items-center gap-2.5">
-              <img
-                src={ADVISOR_PROFILE.avatar}
-                alt={`Chuyên viên tư vấn ${article.author.name}`}
-                width={32}
-                height={32}
-                loading="lazy"
-                decoding="async"
-                className="w-8 h-8 rounded-full object-cover object-top border border-[#CDB083]"
-              />
-              <div>
-                <span className="font-semibold text-[#3F2E1F]">{article.author.name}</span>
-                <span className="text-[#705B45]"> · {article.author.role}</span>
-              </div>
-            </div>
+            <span className="font-semibold uppercase tracking-wider text-[#705B45]">
+              Chuyên mục: {article.categoryName}
+            </span>
             <a
               href={article.relatedHubPath}
               onClick={(e) => handleInternalLink(e, article.relatedHubPath)}
@@ -178,22 +151,39 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
 
         {/* Featured Hero Image */}
         <figure className="mb-9">
-          <div className="relative rounded-2xl overflow-hidden border border-[#CDB083] shadow-lg bg-[#2C1F14] aspect-16/9">
-            <SafeImage
-              src={article.image}
-              alt={article.imageAlt}
-              fallbackTitle={article.title}
-              aspectRatioClass="aspect-16/9"
-              loading="eager"
-              fetchPriority="high"
-              width={1200}
-              height={675}
-              className="w-full h-full object-cover"
-            />
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2C1F14]/85 text-[#F4ECDD] text-[11px] font-semibold border border-[#D6B56A]/45">
-              {article.imageType === 'actual' ? 'Ảnh chụp thực tế' : 'Phối cảnh minh họa'}
-            </span>
-          </div>
+          {article.imageType === 'event' ? (
+            <div className="relative rounded-2xl overflow-hidden border border-[#CDB083] shadow-lg bg-gradient-to-b from-[#2C1F14] via-[#3B1710] to-[#2C1F14] p-3 sm:p-5 flex justify-center">
+              <SafeImage
+                src={article.image}
+                alt={article.imageAlt}
+                fallbackTitle={article.title}
+                loading="eager"
+                fetchPriority="high"
+                className="w-full max-w-xl rounded-xl shadow-md"
+                imgClassName="w-full h-auto object-contain"
+              />
+              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2C1F14]/85 text-[#F4ECDD] text-[11px] font-semibold border border-[#D6B56A]/45">
+                Thư mời sự kiện
+              </span>
+            </div>
+          ) : (
+            <div className="relative rounded-2xl overflow-hidden border border-[#CDB083] shadow-lg bg-[#2C1F14] aspect-16/9">
+              <SafeImage
+                src={article.image}
+                alt={article.imageAlt}
+                fallbackTitle={article.title}
+                aspectRatioClass="aspect-16/9"
+                loading="eager"
+                fetchPriority="high"
+                width={1200}
+                height={675}
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2C1F14]/85 text-[#F4ECDD] text-[11px] font-semibold border border-[#D6B56A]/45">
+                {article.imageType === 'actual' ? 'Ảnh chụp thực tế' : 'Phối cảnh minh họa'}
+              </span>
+            </div>
+          )}
           <figcaption className="mt-3 text-center text-xs text-[#705B45] italic">
             {article.imageCaption}
           </figcaption>
@@ -300,47 +290,6 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
               </ul>
             </div>
           )}
-
-          {/* Author E-E-A-T Card */}
-          <div className="p-5 sm:p-6 rounded-xl bg-[#E6D5B8]/45 border border-[#CDB083] flex flex-col sm:flex-row items-start gap-4">
-            <img
-              src={ADVISOR_PROFILE.avatar}
-              alt={`Tác giả ${article.author.name} - Chuyên viên tư vấn Khu Đô Thị ARA`}
-              width={64}
-              height={64}
-              loading="lazy"
-              decoding="async"
-              className="w-16 h-16 rounded-full object-cover object-top border-2 border-[#9A7340] shrink-0"
-            />
-            <div className="space-y-1.5">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#9A7340]">
-                Biên Tập &amp; Tư Vấn Chuyên Môn
-              </div>
-              <div className="font-serif text-xl font-semibold text-[#3F2E1F]">
-                {article.author.name}
-              </div>
-              <p className="text-xs text-[#574230] leading-relaxed">
-                {ADVISOR_PROFILE.role}. {ADVISOR_PROFILE.experience},{' '}
-                {ADVISOR_PROFILE.servedClients} và {ADVISOR_PROFILE.projectsDistributed}.
-              </p>
-              <div className="pt-1 flex flex-wrap items-center gap-4 text-xs">
-                <a
-                  href="/lien-he"
-                  onClick={(e) => handleInternalLink(e, '/lien-he')}
-                  className="font-semibold text-[#78572F] hover:text-[#3F2E1F] underline underline-offset-4"
-                >
-                  Xem thông tin liên hệ &amp; lịch tham quan
-                </a>
-                <a
-                  href="/chinh-sach-bao-mat"
-                  onClick={(e) => handleInternalLink(e, '/chinh-sach-bao-mat')}
-                  className="font-semibold text-[#78572F] hover:text-[#3F2E1F] underline underline-offset-4"
-                >
-                  Chính sách minh bạch thông tin
-                </a>
-              </div>
-            </div>
-          </div>
 
           {/* Article Consultation Banner */}
           <div className="mt-8 p-6 sm:p-8 rounded-xl bg-[#2C1F14] text-[#F4ECDD] border border-[#CDB083]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -453,7 +402,10 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                     aspectRatioClass="aspect-16/10"
                     width={640}
                     height={400}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full"
+                    imgClassName={`${
+                      item.imageType === 'event' ? 'object-cover object-[center_18%]' : 'object-cover'
+                    } group-hover:scale-105`}
                   />
                 </div>
                 <div className="p-5 flex flex-col flex-1">
@@ -461,12 +413,6 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                     <span className="font-semibold tracking-wider text-[#9A7340] uppercase">
                       {item.tag}
                     </span>
-                    <time
-                      dateTime={item.isoDate}
-                      className="font-medium text-[#705B45] tabular-nums"
-                    >
-                      {item.date}
-                    </time>
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-[#3F2E1F] group-hover:text-[#9A7340] transition-colors leading-snug mb-2 line-clamp-2">
                     {item.title}

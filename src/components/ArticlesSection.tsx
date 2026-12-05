@@ -62,23 +62,20 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onNavigate }) 
                       aspectRatioClass="aspect-16/10"
                       width={640}
                       height={400}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full"
+                      imgClassName={`${
+                        article.imageType === 'event' ? 'object-cover object-[center_18%]' : 'object-cover'
+                      } group-hover:scale-105`}
                     />
                   </div>
 
                   {/* Compact Editorial Body */}
                   <div className="p-4 sm:p-5 flex flex-col flex-1">
-                    {/* Meta row: #TAG + Date */}
+                    {/* Meta row: #TAG */}
                     <div className="flex items-center justify-between gap-2 mb-2.5 text-[11px]">
                       <span className="font-semibold tracking-wider text-[#9A7340] uppercase truncate">
                         {article.tag}
                       </span>
-                      <time
-                        dateTime={article.isoDate}
-                        className="font-medium text-[#705B45] tabular-nums shrink-0"
-                      >
-                        {article.date}
-                      </time>
                     </div>
 
                     {/* Serif Title */}

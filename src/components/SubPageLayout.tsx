@@ -368,13 +368,16 @@ export const SubPageLayout: React.FC<SubPageLayoutProps> = ({
                         src={art.image}
                         alt={art.imageAlt}
                         fallbackTitle={art.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full"
+                        imgClassName={`${
+                          art.imageType === 'event' ? 'object-cover object-[center_18%]' : 'object-cover'
+                        } group-hover:scale-105`}
                       />
                     </div>
                     <div className="p-4 flex flex-col justify-between flex-1">
                       <div>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9A7340]">
-                          {art.categoryName} · {art.date}
+                          {art.categoryName}
                         </span>
                         <h3 className="font-serif text-lg font-semibold text-[#3F2E1F] group-hover:text-[#9A7340] transition-colors mt-1 mb-1.5 leading-snug">
                           {art.title}

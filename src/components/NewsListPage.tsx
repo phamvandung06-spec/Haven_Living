@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronRight, ArrowRight, Calendar, Clock } from 'lucide-react';
+import { ChevronRight, ArrowRight, Clock } from 'lucide-react';
 import { PUBLISHED_ARTICLES } from '../data/articlesData';
 import { TOPIC_HUB_LINKS } from '../data/subPagesData';
 import { SafeImage } from './SafeImage';
@@ -89,10 +89,17 @@ export const NewsListPage: React.FC<NewsListPageProps> = ({ onNavigate }) => {
                     alt={article.imageAlt}
                     fallbackTitle={article.title}
                     aspectRatioClass="aspect-16/10"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full"
+                    imgClassName={`${
+                      article.imageType === 'event' ? 'object-cover object-[center_18%]' : 'object-cover'
+                    } group-hover:scale-105`}
                   />
                   <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#2C1F14]/80 text-[#F0D48C] text-[10px] font-semibold">
-                    {article.imageType === 'actual' ? 'Ảnh thực tế' : 'Phối cảnh minh họa'}
+                    {article.imageType === 'event'
+                      ? 'Sự kiện ARA'
+                      : article.imageType === 'actual'
+                        ? 'Ảnh thực tế'
+                        : 'Phối cảnh minh họa'}
                   </span>
                 </div>
 
@@ -101,16 +108,10 @@ export const NewsListPage: React.FC<NewsListPageProps> = ({ onNavigate }) => {
                     <span className="font-semibold tracking-wider text-[#9A7340] uppercase">
                       {article.categoryName}
                     </span>
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="w-3 h-3 text-[#9A7340]" />
-                        <time dateTime={article.isoDate}>{article.date}</time>
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-[#9A7340]" />
-                        <span>{article.readTime}</span>
-                      </span>
-                    </div>
+                    <span className="inline-flex items-center gap-1 shrink-0">
+                      <Clock className="w-3 h-3 text-[#9A7340]" />
+                      <span>{article.readTime}</span>
+                    </span>
                   </div>
 
                   <h2 className="font-serif text-xl font-semibold text-[#3F2E1F] group-hover:text-[#9A7340] transition-colors leading-snug mb-2.5">
@@ -121,10 +122,7 @@ export const NewsListPage: React.FC<NewsListPageProps> = ({ onNavigate }) => {
                     {article.excerpt}
                   </p>
 
-                  <div className="mt-auto flex items-center justify-between pt-3 border-t border-[#CDB083]/50">
-                    <span className="text-[11px] text-[#705B45] font-medium">
-                      Tác giả: {article.author.name}
-                    </span>
+                  <div className="mt-auto flex items-center justify-end pt-3 border-t border-[#CDB083]/50">
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#78572F] group-hover:text-[#3F2E1F]">
                       <span>Đọc bài</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -394,10 +394,9 @@ export function buildRouteJsonLd(meta: RouteSeoMeta, article?: ProjectArticle): 
       articleSection: article.categoryName,
       keywords: article.keywords.join(', '),
       author: {
-        '@type': 'Person',
-        name: article.author.name,
-        jobTitle: article.author.role,
-        url: `${SITE_URL}/lien-he`,
+        '@type': 'Organization',
+        name: SITE_NAME,
+        url: SITE_URL,
       },
       publisher: { '@id': `${SITE_URL}/#organization` },
       mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
