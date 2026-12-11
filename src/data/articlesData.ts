@@ -14,6 +14,11 @@ export interface ArticleSection {
     title: string;
     content: string;
   };
+  image?: {
+    src: string;
+    alt: string;
+    caption: string;
+  };
 }
 
 export interface ArticleAuthor {
@@ -68,6 +73,108 @@ const DEFAULT_AUTHOR: ArticleAuthor = {
 };
 
 export const ARA_ARTICLES: ProjectArticle[] = [
+  {
+    id: 'ara-nen-tang-su-nghiep-va-to-am-chuan-song-xung-tam',
+    slug: 'khu-do-thi-ara-chuan-song-an-cu-cho-nguoi-lao-dong-va-chuyen-gia',
+    status: 'published',
+    tag: '#KHU ĐÔ THỊ ARA',
+    categoryName: 'Thị Trường & An Cư',
+    date: '',
+    isoDate: '2026-12-11',
+    updatedDate: '',
+    isoUpdatedDate: '2026-12-11',
+    readTime: '6 phút đọc',
+    title: 'Khu Đô Thị ARA: Nền Tảng Sự Nghiệp Và Tổ Ấm Chuẩn Sống Xứng Tầm Quanh Nơi Làm Việc',
+    excerpt:
+      'Tại hành lang công nghiệp phía Bắc TP.HCM với hơn 550.000 lao động và chuyên gia quanh VSIP 2A, Mỹ Phước 3, Khu đô thị ARA (Dự án ARA) nổi lên như lựa chọn an cư đồng bộ từ 2,5 tỷ đồng/căn cùng gói vay 70%, ân hạn gốc 36 tháng.',
+    image: '/assets/aistudio/image_8a7d608e.png',
+    imageAlt:
+      'Không gian nhà liền kề 1 trệt 1 lửng 1 lầu cùng hạ tầng hoàn chỉnh tại Khu đô thị ARA, dự án ARA Chánh Phú Hòa',
+    imageCaption:
+      'Không gian nhà liền kề 1 trệt 1 lửng 1 lầu cùng hạ tầng hoàn chỉnh tại Khu đô thị ARA kiến tạo chuẩn sống thành đạt cho cộng đồng chuyên gia và gia đình trẻ.',
+    imageType: 'render',
+    seoTitle: 'Khu Đô Thị ARA – Dự Án ARA Kiến Tạo Chuẩn Sống An Cư Quanh VSIP 2A',
+    seoDescription:
+      'Tìm hiểu Khu đô thị ARA (Dự án ARA) quy mô 19,33 ha tại Chánh Phú Hòa, TP.HCM: gần VSIP 2A & Mỹ Phước 3, nhà phố hoàn thiện từ 2,5 tỷ, vay 70%, ân hạn gốc 36 tháng.',
+    keywords: [
+      'Khu đô thị ARA',
+      'Dự án ARA',
+      'Nhà phố Khu đô thị ARA',
+      'Khu đô thị ARA Chánh Phú Hòa',
+      'Nhà ở gần VSIP 2A Mỹ Phước 3',
+    ],
+    author: DEFAULT_AUTHOR,
+    relatedHubPath: '/tong-quan',
+    relatedHubLabel: 'Xem Tổng Quan Dự Án ARA',
+    sources: [
+      'Báo cáo thị trường bất động sản TP.HCM quý III/2026 do Savills Việt Nam công bố.',
+      'Thông tin quy hoạch và chính sách dự kiến Khu đô thị ARA (tên pháp lý: Khu nhà ở Bình Minh, quy mô 19,33 ha tại phường Chánh Phú Hòa, TP.HCM).',
+    ],
+    keyTakeaways: [
+      'Hơn 550.000 lao động cùng hàng chục nghìn chuyên gia, kỹ sư quanh VSIP 2A, VSIP II, Mỹ Phước 3 đang chuyển mạnh từ nhu cầu "ở tạm" sang cộng đồng đô thị quy hoạch đồng bộ.',
+      'Theo Savills Việt Nam (quý III/2026), khu vực Bình Dương cũ chiếm hơn 55% nguồn cung nhà ở mới đủ điều kiện mở bán toàn TP.HCM, đón dòng dịch chuyển an cư thực.',
+      'Dự án ARA (Khu đô thị ARA) quy mô 19,33 ha gồm khoảng 1.305 sản phẩm đa dạng: quỹ nhà ở xã hội cho người lao động và 221 căn nhà liền kề thương mại giai đoạn 1 giá tham khảo từ 2,5 tỷ đồng/căn.',
+      'Nhà phố thương mại 1 trệt 1 lửng 1 lầu (đất 65 – 150 m², sàn 128,3 – 220 m²) bàn giao hoàn thiện cả trong lẫn ngoài sau khoảng 18 tháng, hỗ trợ vay 70%, ân hạn gốc 36 tháng, lãi suất cố định 7,2%/năm trong 2 năm và cam kết thuê lại 12 triệu/tháng trong 24 tháng.',
+    ],
+    sections: [
+      {
+        id: 'xu-huong-chon-chuan-song-quanh-noi-lam-viec',
+        heading: '1. Khi người lao động và giới chuyên môn chọn chuẩn sống xứng tầm quanh nơi làm việc',
+        paragraphs: [
+          'Trong hành trình lập nghiệp, sở hữu một ngôi nhà khang trang không chỉ là cột mốc tích lũy tài chính mà còn là bước ngoặt định hình chất lượng sống cho cả gia đình. Tại hành lang công nghiệp – đô thị phía Bắc TP.HCM, nơi hội tụ hàng trăm nghìn công nhân kỹ thuật, kỹ sư, chuyên gia và quản lý, xu hướng an cư đang chuyển dịch rõ rệt từ tư duy "mua nơi ở tạm" sang lựa chọn các khu đô thị văn minh, quy hoạch bài bản.',
+          'Sự dịch chuyển này lý giải vì sao những khu đô thị tích hợp được đầu tư đồng bộ hạ tầng và tiện ích như Khu đô thị ARA (Dự án ARA) ngày càng thu hút sự quan tâm lớn của cả nhóm khách hàng mua ở thực lẫn nhà đầu tư dài hạn.',
+        ],
+      },
+      {
+        id: 'bai-toan-an-cu-tai-cho-giu-chan-nhan-luc',
+        heading: '2. Bài toán "an cư tại chỗ" để giữ chân nhân lực chất lượng cao tại phía Bắc TP.HCM',
+        paragraphs: [
+          'Sự phát triển bứt phá của các tổ hợp công nghệ cao như VSIP 2A, VSIP II, Mỹ Phước 3 cùng quần thể giáo dục, thương mại hiện đại tại phường Bình Dương đã quy tụ hơn 550.000 lao động cùng hàng chục nghìn chuyên gia, kỹ sư làm việc dài hạn. Khi thu nhập và sự nghiệp dần ổn định, tiêu chí chọn nhà của họ mở rộng sang môi trường sống trong lành, trường học và không gian phát triển an toàn cho con cái.',
+          'Theo báo cáo thị trường bất động sản TP.HCM quý III/2026 do Savills Việt Nam công bố, khu vực Bình Dương cũ chiếm hơn 55% tổng nguồn cung nhà ở mới đủ điều kiện mở bán toàn thành phố. Bộ phận nghiên cứu của Savills nhận định, mặt bằng giá sơ cấp tại khu vực trung tâm neo cao kéo dài trong khi khả năng chi trả của người mua ở thực có giới hạn đã thúc đẩy dòng vốn và nhu cầu an cư dịch chuyển mạnh về các đô thị vệ tinh có hạ tầng thuận lợi, gắn liền cụm việc làm lớn.',
+          'Thực tế cho thấy chất lượng không gian sống tại địa phương chính là yếu tố then chốt giữ chân người lao động gắn bó lâu dài với doanh nghiệp. Chị Minh Thư (36 tuổi, trưởng phòng nhân sự một doanh nghiệp FDI tại khu công nghiệp Mỹ Phước 3) chia sẻ: nhiều công nhân kỹ thuật, kỹ sư và quản lý cấp trung từng gặp khó khi thuê hoặc mua nhà tại các khu dân cư tự phát thiếu quy hoạch vì môi trường xô bồ và thiếu khu vui chơi an toàn cho trẻ nhỏ. Một khu đô thị chỉn chu với cảnh quan sạch đẹp và nhịp sống văn minh chính là điểm tựa giúp họ an tâm cống hiến.',
+        ],
+        image: {
+          src: '/assets/aistudio/image_b1b27c1d.png',
+          alt: 'Cộng đồng cư dân văn minh và không gian nội khu xanh mát tại Khu đô thị ARA cho gia đình trẻ',
+          caption:
+            'Cộng đồng cư dân văn minh, không gian nội khu xanh mát và quy hoạch đồng bộ là nền tảng giúp người lao động và gia đình ổn định cuộc sống lâu dài.',
+        },
+      },
+      {
+        id: 'khu-do-thi-ara-dau-an-an-cu-nang-tam-vi-the',
+        heading: '3. Khu đô thị ARA – Dự án ARA: Dấu ấn an cư nâng tầm vị thế gia đình quanh cụm việc làm',
+        paragraphs: [
+          'Đáp ứng kỳ vọng về một chốn đi về vừa thuận tiện công việc, vừa nuôi dưỡng chất lượng sống bền vững cho nhiều thế hệ, Khu đô thị ARA (tên pháp lý: Khu nhà ở Bình Minh) tại phường Chánh Phú Hòa, TP.HCM đang trở thành tâm điểm nổi bật ngay vùng giao thoa giữa phường Bình Dương với các khu công nghiệp VSIP 2A và Mỹ Phước 3.',
+          'Với quy mô 19,33 ha gồm khoảng 1.305 sản phẩm, Dự án ARA được giới chuyên môn phát triển đô thị đánh giá cao nhờ định hướng tích hợp đa dạng phân khúc — kết hợp hài hòa giữa quỹ nhà ở xã hội hỗ trợ công nhân an cư và dòng nhà liền kề thương mại dành cho kỹ sư, chuyên gia, quản lý ngay sát cụm công nghiệp trọng điểm.',
+          'Riêng giai đoạn 1 của Khu đô thị ARA giới thiệu 221 căn nhà liền kề thương mại định vị tầm trung dưới 3 tỷ đồng (giá tham khảo từ 2,5 tỷ đồng/căn), tạo sự khác biệt rõ rệt về quy hoạch, cảnh quan và chất lượng xây dựng so với các khu phân lô tự phát có mức giá quanh 1,7 tỷ đồng/căn.',
+        ],
+        bullets: [
+          'Tên pháp lý & quy mô: Khu nhà ở Bình Minh (Khu đô thị ARA), quy mô 19,33 ha với khoảng 1.305 sản phẩm tại phường Chánh Phú Hòa, TP.HCM.',
+          'Thiết kế nhà phố thương mại: 1 trệt, 1 lửng, 1 lầu với diện tích đất 65 – 150 m², tổng diện tích sàn sử dụng 128,3 – 220 m².',
+          'Tiêu chuẩn bàn giao: Hoàn thiện cả trong lẫn ngoài sau khoảng 18 tháng triển khai — giúp gia đình chủ động ngân sách, không phát sinh gánh nặng thi công, chỉ cần sắm nội thất rời là vào ở ngay.',
+        ],
+      },
+      {
+        id: 'giai-phap-tai-chinh-va-gia-tri-song-ben-vung-tai-du-an-ara',
+        heading: '4. Giải pháp tài chính linh hoạt và chuẩn sống cân bằng tại Dự án ARA',
+        paragraphs: [
+          'Nhằm đồng hành thiết thực cùng các gia đình trẻ và nhân sự chuyên môn đang tích lũy sự nghiệp, Dự án ARA xây dựng đòn bẩy tài chính tối ưu giúp giảm áp lực dòng tiền trong những năm đầu sở hữu nhà liền thổ.',
+          'Song song với nhu cầu ở thực, khách hàng mua tích sản hoặc chưa có nhu cầu chuyển về ở ngay còn có thể tận dụng chính sách khai thác cho thuê để tạo nguồn thu đều đặn ngay khi nhận bàn giao nhà.',
+          'Từ tọa độ chiến lược của Khu đô thị ARA, mỗi thành viên trong gia đình đều tìm thấy nhịp sống cân bằng: bố mẹ chỉ mất vài phút di chuyển đến nơi làm việc tại VSIP 2A hay Mỹ Phước 3, con cái tiếp cận hệ thống giáo dục chất lượng tại phường Bình Dương, còn cả nhà tận hưởng những buổi chiều thư thái giữa khuôn viên cây xanh nội khu. Khi sự nghiệp thăng hoa song hành cùng tổ ấm trọn vẹn, Khu đô thị ARA đang từng bước định hình biểu tượng sống thành đạt, bền vững tại cực tăng trưởng phía Bắc TP.HCM.',
+        ],
+        bullets: [
+          'Hỗ trợ vay ngân hàng đến 70% giá trị căn nhà.',
+          'Ân hạn nợ gốc suốt 36 tháng đầu và cố định lãi suất ưu đãi 7,2%/năm trong 2 năm.',
+          'Chính sách cam kết thuê lại 12 triệu đồng/tháng kéo dài 24 tháng (áp dụng cho 50 căn đủ điều kiện hoàn thiện nội thất sớm).',
+        ],
+        highlightBox: {
+          title: 'Trải nghiệm thực tế Dự án ARA & nhận bảng tính tài chính chi tiết',
+          content:
+            'Quý khách hàng quan tâm bảng giá nhà liền kề giai đoạn 1 từ 2,5 tỷ đồng/căn, chính sách vay 70% – ân hạn gốc 36 tháng và lịch tham quan thực địa Khu đô thị ARA có thể liên hệ Hotline/Zalo 0972.114.877 để được hỗ trợ nhanh chóng.',
+        },
+      },
+    ],
+  },
   {
     id: 'ara-su-kien-chia-se-goc-nhin-an-cu-dau-tu',
     slug: 'su-kien-chia-se-goc-nhin-an-cu-dau-tu-khu-do-thi-ara',

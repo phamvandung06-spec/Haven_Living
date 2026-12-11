@@ -263,6 +263,25 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({
                 </ul>
               )}
 
+              {section.image && (
+                <figure className="my-5">
+                  <div className="relative rounded-xl overflow-hidden border border-[#CDB083] shadow-sm bg-[#2C1F14] aspect-16/9">
+                    <SafeImage
+                      src={section.image.src}
+                      alt={section.image.alt}
+                      fallbackTitle={section.heading}
+                      aspectRatioClass="aspect-16/9"
+                      width={1200}
+                      height={675}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 text-center text-xs text-[#705B45] italic">
+                    {section.image.caption}
+                  </figcaption>
+                </figure>
+              )}
+
               {section.highlightBox && (
                 <div className="mt-4 p-5 rounded-xl bg-[#E6D5B8]/55 border border-[#CDB083]">
                   <h3 className="font-serif text-lg font-semibold text-[#3F2E1F] mb-1.5">
